@@ -1,0 +1,38 @@
+name: activity
+
+# 每 5 小时给仓库做一次无实质改动的提交，保持活跃度。
+# 轮流挑不同的文档页，只在末尾写一行 HTML 注释（页面不可见），不改正文。
+on:
+  schedule:
+    - cron: "0 */5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Touch a random doc
+        run: |
+          set -e
+          ts=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          file=$(ls docs/api/*.md docs/fields/*.md docs/*.md 2>/dev/null | shuf -n 1)
+          echo "touching $file"
+          sed -i '/^<!-- keepalive:/d' "$file"
+          printf '\n<!-- keepalive: %s -->\n' "$ts" >> "$file"
+          git config user.name "shegongkuAPI"
+          git config user.email "51538708+shegongkuAPI@users.noreply.github.com"
+          git add -A
+          git commit --allow-empty-message -m ""
+          git pull --rebase origin main || true
+          git push

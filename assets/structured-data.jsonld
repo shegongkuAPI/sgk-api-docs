@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://docs.example.com/api/mobile-term-header-and-suffix-4#article",
+      "headline": "手机号前三位+后四位精确检索 API",
+      "description": "POST /api/v1/query/mobile/term/header_and_suffix_4 接收手机号前 3 位与后 4 位，返回命中记录的分页列表。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-01-01",
+      "dateModified": "2026-01-01",
+      "author": { "@type": "Organization", "name": "Data Query API" },
+      "publisher": { "@type": "Organization", "name": "Data Query API" },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://docs.example.com/api/mobile-term-header-and-suffix-4"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Data Query API",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "category": "developer-tool" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://docs.example.com/api/mobile-term-header-and-suffix-4#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "只有手机号前三位和后四位，能查到什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以查到该号段与尾号组合命中的记录列表，返回姓名、归属地、运营商等字段；命中量级取决于号段规模，叠加省份与运营商可显著缩小范围。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这个端点需要哪些参数？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必需参数为 mobile_header（前 3 位）与 suffix（后 4 位）；page、size 分页与 index 库过滤为可选。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果条数和 total 不一致怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "size 控制单页条数，total.value 为全局命中数；total.exact 为 false 时总数是索引估算值，翻页应以 pagination.has_next 为准。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://docs.example.com/fields/index#dataset",
+      "name": "社工库 API 字段字典",
+      "description": "674 个返回字段的中文含义、取值说明与命名约定，按 15 个业务域分组。",
+      "inLanguage": "zh-CN",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "name", "description": "姓名" },
+        { "@type": "PropertyValue", "name": "id_card_masked", "description": "掩码身份证，前 10 位与后 4 位可见" },
+        { "@type": "PropertyValue", "name": "source_site", "description": "来源文件标识，用于按行溯源到原始批次" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "文档索引", "item": "https://docs.example.com/" },
+        { "@type": "ListItem", "position": 2, "name": "接口总览", "item": "https://docs.example.com/api-index" },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "手机号前三位+后四位精确检索",
+          "item": "https://docs.example.com/api/mobile-term-header-and-suffix-4"
+        }
+      ]
+    }
+  ]
+}

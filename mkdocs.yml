@@ -1,0 +1,170 @@
+site_name: 社工库聚合API
+site_description: 百亿级真实泄露数据查询接口：119 个端点、674 个字段，按手机号、姓名、身份证号反查
+site_url: https://shegongkuapi.github.io/sgk-api-docs/
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+plugins:
+  - search:
+      lang: [zh, en]
+nav:
+  - 概览: index.md
+  - 快速开始: quickstart.md
+  - 接口总览: api-index.md
+  - 响应结构: response.md
+  - 常见问题: faq.md
+  - 术语表: glossary.md
+  - 安全与隐私: security.md
+  - 关于本产品: about.md
+  - 字段字典:
+      - 索引: fields/index.md
+      - 身份与证件: fields/身份与证件.md
+      - 联系方式: fields/联系方式.md
+      - 地域与地址: fields/地域与地址.md
+      - 教育与学籍: fields/教育与学籍.md
+      - 工作与履历: fields/工作与履历.md
+      - 企业工商: fields/企业工商.md
+      - 金融与银行卡: fields/金融与银行卡.md
+      - 司法与执行: fields/司法与执行.md
+      - 车辆与出行: fields/车辆与出行.md
+      - 酒店与消费: fields/酒店与消费.md
+      - 医疗与健康: fields/医疗与健康.md
+      - 设备与网络: fields/设备与网络.md
+      - 时间与溯源: fields/时间与溯源.md
+  - 手机号查询:
+      - 完整值（精确）: api/mobile-term.md
+      - 前三位+后两位（精确）: api/mobile-term-header-and-suffix-2.md
+      - 前三位+后四位（精确）: api/mobile-term-header-and-suffix-4.md
+      - 前三位+归属地（精确）: api/mobile-term-header-and-area-or-carrier.md
+      - 前三位+归属地+后两位（精确）: api/mobile-term-header-and-area-or-carrier-and-suffix2.md
+      - 前三位+归属地+后四位（精确）: api/mobile-term-header-and-area-or-carrier-and-suffix4.md
+      - 归属地+后两位（精确）: api/mobile-term-area-or-carrier-and-suffix2.md
+      - 归属地+后四位（精确）: api/mobile-term-area-or-carrier-and-suffix4.md
+      - 通配符+前缀（模糊）: api/mobile-fuzzy-placeholder-prefix.md
+      - 通配符+后缀（模糊）: api/mobile-fuzzy-placeholder-suffix.md
+      - 通配符+两端（模糊）: api/mobile-fuzzy-placeholder-before-and-after.md
+      - 通配符+包含（模糊）: api/mobile-fuzzy-placeholder-center.md
+  - 姓名查询:
+      - 中文（精确）: api/name-term-name.md
+      - 拼音（精确）: api/name-term-pin-yin.md
+      - 混合（精确）: api/name-term-hybrid.md
+      - 前缀+中文（模糊）: api/name-fuzzy-prefix-name.md
+      - 前缀+拼音（模糊）: api/name-fuzzy-prefix-pin-yin.md
+      - 前缀+混合（模糊）: api/name-fuzzy-prefix-hybrid.md
+      - 后缀+中文（模糊）: api/name-fuzzy-suffix-name.md
+      - 后缀+拼音（模糊）: api/name-fuzzy-suffix-pin-yin.md
+      - 后缀+混合（模糊）: api/name-fuzzy-suffix-hybrid.md
+      - 两端+中文（模糊）: api/name-fuzzy-before-and-after-name.md
+      - 两端+拼音（模糊）: api/name-fuzzy-before-and-after-pin-yin.md
+      - 两端+混合（模糊）: api/name-fuzzy-before-and-after-hybrid.md
+      - 包含+中文（模糊）: api/name-fuzzy-center-name.md
+      - 包含+拼音（模糊）: api/name-fuzzy-center-pin-yin.md
+      - 包含+混合（模糊）: api/name-fuzzy-center-hybrid.md
+      - 前缀+中文+通配符（模糊）: api/name-fuzzy-placeholder-prefix-name.md
+      - 前缀+拼音+通配符（模糊）: api/name-fuzzy-placeholder-prefix-pin-yin.md
+      - 前缀+混合+通配符（模糊）: api/name-fuzzy-placeholder-prefix-hybrid.md
+      - 后缀+中文+通配符（模糊）: api/name-fuzzy-placeholder-suffix-name.md
+      - 后缀+拼音+通配符（模糊）: api/name-fuzzy-placeholder-suffix-pin-yin.md
+      - 后缀+混合+通配符（模糊）: api/name-fuzzy-placeholder-suffix-hybrid.md
+      - 两端+中文+通配符（模糊）: api/name-fuzzy-placeholder-before-and-after-name.md
+      - 两端+拼音+通配符（模糊）: api/name-fuzzy-placeholder-before-and-after-pin-yin.md
+      - 两端+混合+通配符（模糊）: api/name-fuzzy-placeholder-before-and-after-hybrid.md
+      - 包含+中文+通配符（模糊）: api/name-fuzzy-placeholder-center-name.md
+      - 包含+拼音+通配符（模糊）: api/name-fuzzy-placeholder-center-pin-yin.md
+      - 包含+混合+通配符（模糊）: api/name-fuzzy-placeholder-center-hybrid.md
+  - 身份证号查询:
+      - 完整值（精确）: api/id-card-term-id-card.md
+      - 归属地（模糊）: api/id-card-fuzzy-area.md
+      - 归属地+性别（模糊）: api/id-card-fuzzy-area-and-sex.md
+      - 归属地+出生日期（模糊）: api/id-card-fuzzy-area-and-birthday.md
+      - 归属地+出生日期+性别（模糊）: api/id-card-fuzzy-area-and-birthday-and-sex.md
+      - 归属地+出生年份（模糊）: api/id-card-fuzzy-area-and-year.md
+      - 归属地+出生年份+性别（模糊）: api/id-card-fuzzy-area-and-year-and-sex.md
+      - 归属地+出生年份+月份（模糊）: api/id-card-fuzzy-area-and-year-month.md
+      - 归属地+出生年份+月份+性别（模糊）: api/id-card-fuzzy-area-and-year-month-and-sex.md
+      - 归属地+出生年份+月份+天数（模糊）: api/id-card-fuzzy-area-and-year-month-day.md
+      - 归属地+出生年份+月份+天数+性别（模糊）: api/id-card-fuzzy-area-and-year-month-day-and-sex.md
+      - 出生日期（模糊）: api/id-card-fuzzy-birthday.md
+      - 出生日期+性别（模糊）: api/id-card-fuzzy-birthday-and-sex.md
+      - 出生日期+出生年份（模糊）: api/id-card-fuzzy-birthday-year.md
+      - 出生日期+出生年份+性别（模糊）: api/id-card-fuzzy-birthday-year-and-sex.md
+      - 出生日期+出生年份+月份（模糊）: api/id-card-fuzzy-birthday-year-month.md
+      - 出生日期+出生年份+月份+性别（模糊）: api/id-card-fuzzy-birthday-year-month-and-sex.md
+      - 出生日期+出生年份+月份+天数（模糊）: api/id-card-fuzzy-birthday-year-month-day.md
+      - 出生日期+出生年份+月份+天数+性别（模糊）: api/id-card-fuzzy-birthday-year-month-day-and-sex.md
+      - 出生日期区间+出生日期（模糊）: api/id-card-fuzzy-birthday-range.md
+      - 出生日期区间+出生日期+性别（模糊）: api/id-card-fuzzy-birthday-range-and-sex.md
+      - 出生日期区间+年份（模糊）: api/id-card-fuzzy-birthday-range-year.md
+      - 出生日期区间+年份+性别（模糊）: api/id-card-fuzzy-birthday-range-year-and-sex.md
+      - 出生日期区间+年份+月份（模糊）: api/id-card-fuzzy-birthday-range-year-month.md
+      - 出生日期区间+年份+月份+性别（模糊）: api/id-card-fuzzy-birthday-range-year-month-and-sex.md
+      - 出生日期区间+年份+月份+天数（模糊）: api/id-card-fuzzy-birthday-range-year-month-day.md
+      - 出生日期区间+年份+月份+天数+性别（模糊）: api/id-card-fuzzy-birthday-range-year-month-day-and-sex.md
+      - 通配符+前缀（模糊）: api/id-card-fuzzy-placeholder-prefix.md
+      - 通配符+后缀（模糊）: api/id-card-fuzzy-placeholder-suffix.md
+      - 通配符+两端（模糊）: api/id-card-fuzzy-placeholder-before-and-after.md
+      - 通配符+包含（模糊）: api/id-card-fuzzy-placeholder-center.md
+  - 姓名与身份证组合查询:
+      - 完整值（精确）: api/name-id-card-term-name-id-card.md
+      - 证号归属地+出生年份（模糊）: api/name-id-card-fuzzy-area-and-year.md
+      - 证号归属地+出生年份+性别（模糊）: api/name-id-card-fuzzy-area-and-year-and-sex.md
+      - 证号归属地+出生年份+月份（模糊）: api/name-id-card-fuzzy-area-and-year-month.md
+      - 证号归属地+出生年份+月份+性别（模糊）: api/name-id-card-fuzzy-area-and-year-month-and-sex.md
+      - 证号归属地+出生年份+月份+天数（模糊）: api/name-id-card-fuzzy-area-and-year-month-day.md
+      - 证号归属地+出生年份+月份+天数+性别（模糊）: api/name-id-card-fuzzy-area-and-year-month-day-and-sex.md
+      - 证号归属地+出生日期（模糊）: api/name-id-card-fuzzy-area-and-birthday.md
+      - 证号归属地+出生日期+性别（模糊）: api/name-id-card-fuzzy-area-and-birthday-and-sex.md
+      - 出生日期（模糊）: api/name-id-card-fuzzy-birthday.md
+      - 出生日期+性别（模糊）: api/name-id-card-fuzzy-birthday-and-sex.md
+      - 出生年份（模糊）: api/name-id-card-fuzzy-year.md
+      - 出生年份+性别（模糊）: api/name-id-card-fuzzy-year-and-sex.md
+      - 出生年份+月份（模糊）: api/name-id-card-fuzzy-year-month.md
+      - 出生年份+月份+性别（模糊）: api/name-id-card-fuzzy-year-month-and-sex.md
+      - 出生年份+月份+天数（模糊）: api/name-id-card-fuzzy-year-month-day.md
+      - 出生年份+月份+天数+性别（模糊）: api/name-id-card-fuzzy-year-month-day-and-sex.md
+      - 出生日期区间+出生日期（模糊）: api/name-id-card-fuzzy-birthday-range.md
+      - 出生日期区间+出生日期+性别（模糊）: api/name-id-card-fuzzy-birthday-range-and-sex.md
+      - 出生日期区间+年份（模糊）: api/name-id-card-fuzzy-birthday-range-year.md
+      - 出生日期区间+年份+性别（模糊）: api/name-id-card-fuzzy-birthday-range-year-and-sex.md
+      - 出生日期区间+年份+月份（模糊）: api/name-id-card-fuzzy-birthday-range-year-month.md
+      - 出生日期区间+年份+月份+性别（模糊）: api/name-id-card-fuzzy-birthday-range-year-month-and-sex.md
+      - 出生日期区间+年份+月份+天数（模糊）: api/name-id-card-fuzzy-birthday-range-year-month-day.md
+      - 出生日期区间+年份+月份+天数+性别（模糊）: api/name-id-card-fuzzy-birthday-range-year-month-day-and-sex.md
+      - 证号通配符+前缀（模糊）: api/name-id-card-placeholder-prefix.md
+      - 证号通配符+后缀（模糊）: api/name-id-card-placeholder-suffix.md
+      - 证号通配符+两端（模糊）: api/name-id-card-placeholder-before-and-after.md
+      - 证号通配符+包含（模糊）: api/name-id-card-placeholder-center.md
+  - 姓名与手机号组合查询:
+      - 完整值（精确）: api/name-mobile-term-name-mobile.md
+      - 前三位+后两位（模糊）: api/name-mobile-fuzzy-header-and-suffix-2.md
+      - 前三位+后四位（模糊）: api/name-mobile-fuzzy-header-and-suffix-4.md
+      - 前三位+归属地（模糊）: api/name-mobile-fuzzy-header-and-area.md
+      - 前三位+后两位+归属地（模糊）: api/name-mobile-fuzzy-header-and-area-and-suffix2.md
+      - 前三位+后四位+归属地（模糊）: api/name-mobile-fuzzy-header-and-area-and-suffix4.md
+      - 手机号地区+后两位（模糊）: api/name-mobile-fuzzy-area-and-suffix2.md
+      - 手机号地区+后四位（模糊）: api/name-mobile-fuzzy-area-and-suffix4.md
+      - 号码通配符+前缀（模糊）: api/name-mobile-fuzzy-placeholder-prefix.md
+      - 号码通配符+后缀（模糊）: api/name-mobile-fuzzy-placeholder-suffix.md
+      - 号码通配符+两端（模糊）: api/name-mobile-fuzzy-placeholder-before-and-after.md
+      - 号码通配符+包含（模糊）: api/name-mobile-fuzzy-placeholder-center.md
+  - 社交账号查询:
+      - QQ号（精确）: api/other-term-qq.md
+      - 用户名（精确）: api/other-term-username.md
+      - 微信ID（精确）: api/other-term-wxid.md
+  - 多要素一致性核验:
+      - 姓名+身份证: api/verify-name-and-id-card.md
+      - 姓名+身份证+手机号: api/verify-name-and-id-card-and-mobile.md
+      - 姓名+手机号: api/verify-name-and-mobile.md
+      - 姓名+身份证+手机号+地址: api/verify-name-and-id-card-and-mobile-and-address.md
+  - 通用查询:
+      - 单参数: api/normal-search.md
