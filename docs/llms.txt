@@ -1,0 +1,188 @@
+# 社工库聚合API
+
+> 百亿级真实泄露数据查询接口：119 个端点、674 个字段。所有端点都是 `POST /api/v1/query/**`，请求与响应结构统一——请求用 `page`/`size`/`index` 分页与库过滤，响应是 `{code,msg,data}` 外壳，`data.items` 为记录数组，`data.pagination` 为分页信息。
+
+字段名统一使用 `field_id`（英文小写下划线），中文含义见字段字典。含 `x_` 前缀的字段是来源列直通字段，语义在字典的「说明」列。
+
+## 核心文档
+
+- [快速开始](docs/quickstart.md): 申请 Token、设置 API_URL、发出第一个请求
+- [接口总览](docs/api-index.md): 全部端点的方法、路径与说明
+- [响应结构](docs/response.md): 外壳、分页、计费字段与错误码
+- [常见问题](docs/faq.md): 参数组合、分页、通配符、计费
+- [安全与隐私](docs/security.md): 社工库是什么、如何避免被社工
+- [关于本产品](docs/about.md): 产品背景、技术、数据规模
+
+## 接口族
+
+### 手机号查询（12 个端点）
+
+- [完整值（精确）](docs/api/mobile-term.md): `POST /api/v1/query/mobile/term`
+- [前三位+后两位（精确）](docs/api/mobile-term-header-and-suffix-2.md): `POST /api/v1/query/mobile/term/header_and_suffix_2`
+- [前三位+后四位（精确）](docs/api/mobile-term-header-and-suffix-4.md): `POST /api/v1/query/mobile/term/header_and_suffix_4`
+- [前三位+归属地（精确）](docs/api/mobile-term-header-and-area-or-carrier.md): `POST /api/v1/query/mobile/term/header_and_area_or_carrier`
+- [前三位+归属地+后两位（精确）](docs/api/mobile-term-header-and-area-or-carrier-and-suffix2.md): `POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix2`
+- [前三位+归属地+后四位（精确）](docs/api/mobile-term-header-and-area-or-carrier-and-suffix4.md): `POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix4`
+- [归属地+后两位（精确）](docs/api/mobile-term-area-or-carrier-and-suffix2.md): `POST /api/v1/query/mobile/term/area_or_carrier_and_suffix2`
+- [归属地+后四位（精确）](docs/api/mobile-term-area-or-carrier-and-suffix4.md): `POST /api/v1/query/mobile/term/area_or_carrier_and_suffix4`
+- [通配符+前缀（模糊）](docs/api/mobile-fuzzy-placeholder-prefix.md): `POST /api/v1/query/mobile/fuzzy/placeholder/prefix`
+- [通配符+后缀（模糊）](docs/api/mobile-fuzzy-placeholder-suffix.md): `POST /api/v1/query/mobile/fuzzy/placeholder/suffix`
+- [通配符+两端（模糊）](docs/api/mobile-fuzzy-placeholder-before-and-after.md): `POST /api/v1/query/mobile/fuzzy/placeholder/before_and_after`
+- [通配符+包含（模糊）](docs/api/mobile-fuzzy-placeholder-center.md): `POST /api/v1/query/mobile/fuzzy/placeholder/center`
+
+### 姓名查询（27 个端点）
+
+- [中文（精确）](docs/api/name-term-name.md): `POST /api/v1/query/name/term/name`
+- [拼音（精确）](docs/api/name-term-pin-yin.md): `POST /api/v1/query/name/term/pin_yin`
+- [混合（精确）](docs/api/name-term-hybrid.md): `POST /api/v1/query/name/term/hybrid`
+- [前缀+中文（模糊）](docs/api/name-fuzzy-prefix-name.md): `POST /api/v1/query/name/fuzzy/prefix/name`
+- [前缀+拼音（模糊）](docs/api/name-fuzzy-prefix-pin-yin.md): `POST /api/v1/query/name/fuzzy/prefix/pin_yin`
+- [前缀+混合（模糊）](docs/api/name-fuzzy-prefix-hybrid.md): `POST /api/v1/query/name/fuzzy/prefix/hybrid`
+- [后缀+中文（模糊）](docs/api/name-fuzzy-suffix-name.md): `POST /api/v1/query/name/fuzzy/suffix/name`
+- [后缀+拼音（模糊）](docs/api/name-fuzzy-suffix-pin-yin.md): `POST /api/v1/query/name/fuzzy/suffix/pin_yin`
+- [后缀+混合（模糊）](docs/api/name-fuzzy-suffix-hybrid.md): `POST /api/v1/query/name/fuzzy/suffix/hybrid`
+- [两端+中文（模糊）](docs/api/name-fuzzy-before-and-after-name.md): `POST /api/v1/query/name/fuzzy/before_and_after/name`
+- [两端+拼音（模糊）](docs/api/name-fuzzy-before-and-after-pin-yin.md): `POST /api/v1/query/name/fuzzy/before_and_after/pin_yin`
+- [两端+混合（模糊）](docs/api/name-fuzzy-before-and-after-hybrid.md): `POST /api/v1/query/name/fuzzy/before_and_after/hybrid`
+- [包含+中文（模糊）](docs/api/name-fuzzy-center-name.md): `POST /api/v1/query/name/fuzzy/center/name`
+- [包含+拼音（模糊）](docs/api/name-fuzzy-center-pin-yin.md): `POST /api/v1/query/name/fuzzy/center/pin_yin`
+- [包含+混合（模糊）](docs/api/name-fuzzy-center-hybrid.md): `POST /api/v1/query/name/fuzzy/center/hybrid`
+- [前缀+中文+通配符（模糊）](docs/api/name-fuzzy-placeholder-prefix-name.md): `POST /api/v1/query/name/fuzzy/placeholder/prefix/name`
+- [前缀+拼音+通配符（模糊）](docs/api/name-fuzzy-placeholder-prefix-pin-yin.md): `POST /api/v1/query/name/fuzzy/placeholder/prefix/pin_yin`
+- [前缀+混合+通配符（模糊）](docs/api/name-fuzzy-placeholder-prefix-hybrid.md): `POST /api/v1/query/name/fuzzy/placeholder/prefix/hybrid`
+- [后缀+中文+通配符（模糊）](docs/api/name-fuzzy-placeholder-suffix-name.md): `POST /api/v1/query/name/fuzzy/placeholder/suffix/name`
+- [后缀+拼音+通配符（模糊）](docs/api/name-fuzzy-placeholder-suffix-pin-yin.md): `POST /api/v1/query/name/fuzzy/placeholder/suffix/pin_yin`
+- [后缀+混合+通配符（模糊）](docs/api/name-fuzzy-placeholder-suffix-hybrid.md): `POST /api/v1/query/name/fuzzy/placeholder/suffix/hybrid`
+- [两端+中文+通配符（模糊）](docs/api/name-fuzzy-placeholder-before-and-after-name.md): `POST /api/v1/query/name/fuzzy/placeholder/before_and_after/name`
+- [两端+拼音+通配符（模糊）](docs/api/name-fuzzy-placeholder-before-and-after-pin-yin.md): `POST /api/v1/query/name/fuzzy/placeholder/before_and_after/pin_yin`
+- [两端+混合+通配符（模糊）](docs/api/name-fuzzy-placeholder-before-and-after-hybrid.md): `POST /api/v1/query/name/fuzzy/placeholder/before_and_after/hybrid`
+- [包含+中文+通配符（模糊）](docs/api/name-fuzzy-placeholder-center-name.md): `POST /api/v1/query/name/fuzzy/placeholder/center/name`
+- [包含+拼音+通配符（模糊）](docs/api/name-fuzzy-placeholder-center-pin-yin.md): `POST /api/v1/query/name/fuzzy/placeholder/center/pin_yin`
+- [包含+混合+通配符（模糊）](docs/api/name-fuzzy-placeholder-center-hybrid.md): `POST /api/v1/query/name/fuzzy/placeholder/center/hybrid`
+
+### 身份证号查询（31 个端点）
+
+- [完整值（精确）](docs/api/id-card-term-id-card.md): `POST /api/v1/query/id_card/term/id_card`
+- [归属地（模糊）](docs/api/id-card-fuzzy-area.md): `POST /api/v1/query/id_card/fuzzy/area`
+- [归属地+性别（模糊）](docs/api/id-card-fuzzy-area-and-sex.md): `POST /api/v1/query/id_card/fuzzy/area_and_sex`
+- [归属地+出生日期（模糊）](docs/api/id-card-fuzzy-area-and-birthday.md): `POST /api/v1/query/id_card/fuzzy/area_and_birthday`
+- [归属地+出生日期+性别（模糊）](docs/api/id-card-fuzzy-area-and-birthday-and-sex.md): `POST /api/v1/query/id_card/fuzzy/area_and_birthday_and_sex`
+- [归属地+出生年份（模糊）](docs/api/id-card-fuzzy-area-and-year.md): `POST /api/v1/query/id_card/fuzzy/area_and_year`
+- [归属地+出生年份+性别（模糊）](docs/api/id-card-fuzzy-area-and-year-and-sex.md): `POST /api/v1/query/id_card/fuzzy/area_and_year_and_sex`
+- [归属地+出生年份+月份（模糊）](docs/api/id-card-fuzzy-area-and-year-month.md): `POST /api/v1/query/id_card/fuzzy/area_and_year_month`
+- [归属地+出生年份+月份+性别（模糊）](docs/api/id-card-fuzzy-area-and-year-month-and-sex.md): `POST /api/v1/query/id_card/fuzzy/area_and_year_month_and_sex`
+- [归属地+出生年份+月份+天数（模糊）](docs/api/id-card-fuzzy-area-and-year-month-day.md): `POST /api/v1/query/id_card/fuzzy/area_and_year_month_day`
+- [归属地+出生年份+月份+天数+性别（模糊）](docs/api/id-card-fuzzy-area-and-year-month-day-and-sex.md): `POST /api/v1/query/id_card/fuzzy/area_and_year_month_day_and_sex`
+- [出生日期（模糊）](docs/api/id-card-fuzzy-birthday.md): `POST /api/v1/query/id_card/fuzzy/birthday`
+- [出生日期+性别（模糊）](docs/api/id-card-fuzzy-birthday-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_and_sex`
+- [出生日期+出生年份（模糊）](docs/api/id-card-fuzzy-birthday-year.md): `POST /api/v1/query/id_card/fuzzy/birthday_year`
+- [出生日期+出生年份+性别（模糊）](docs/api/id-card-fuzzy-birthday-year-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_year_and_sex`
+- [出生日期+出生年份+月份（模糊）](docs/api/id-card-fuzzy-birthday-year-month.md): `POST /api/v1/query/id_card/fuzzy/birthday_year_month`
+- [出生日期+出生年份+月份+性别（模糊）](docs/api/id-card-fuzzy-birthday-year-month-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_year_month_and_sex`
+- [出生日期+出生年份+月份+天数（模糊）](docs/api/id-card-fuzzy-birthday-year-month-day.md): `POST /api/v1/query/id_card/fuzzy/birthday_year_month_day`
+- [出生日期+出生年份+月份+天数+性别（模糊）](docs/api/id-card-fuzzy-birthday-year-month-day-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_year_month_day_and_sex`
+- [出生日期区间+出生日期（模糊）](docs/api/id-card-fuzzy-birthday-range.md): `POST /api/v1/query/id_card/fuzzy/birthday_range`
+- [出生日期区间+出生日期+性别（模糊）](docs/api/id-card-fuzzy-birthday-range-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_and_sex`
+- [出生日期区间+年份（模糊）](docs/api/id-card-fuzzy-birthday-range-year.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year`
+- [出生日期区间+年份+性别（模糊）](docs/api/id-card-fuzzy-birthday-range-year-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year_and_sex`
+- [出生日期区间+年份+月份（模糊）](docs/api/id-card-fuzzy-birthday-range-year-month.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year_month`
+- [出生日期区间+年份+月份+性别（模糊）](docs/api/id-card-fuzzy-birthday-range-year-month-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_and_sex`
+- [出生日期区间+年份+月份+天数（模糊）](docs/api/id-card-fuzzy-birthday-range-year-month-day.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day`
+- [出生日期区间+年份+月份+天数+性别（模糊）](docs/api/id-card-fuzzy-birthday-range-year-month-day-and-sex.md): `POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day_and_sex`
+- [通配符+前缀（模糊）](docs/api/id-card-fuzzy-placeholder-prefix.md): `POST /api/v1/query/id_card/fuzzy/placeholder/prefix`
+- [通配符+后缀（模糊）](docs/api/id-card-fuzzy-placeholder-suffix.md): `POST /api/v1/query/id_card/fuzzy/placeholder/suffix`
+- [通配符+两端（模糊）](docs/api/id-card-fuzzy-placeholder-before-and-after.md): `POST /api/v1/query/id_card/fuzzy/placeholder/before_and_after`
+- [通配符+包含（模糊）](docs/api/id-card-fuzzy-placeholder-center.md): `POST /api/v1/query/id_card/fuzzy/placeholder/center`
+
+### 姓名与身份证组合查询（29 个端点）
+
+- [完整值（精确）](docs/api/name-id-card-term-name-id-card.md): `POST /api/v1/query/name_id_card/term/name_id_card`
+- [证号归属地+出生年份（模糊）](docs/api/name-id-card-fuzzy-area-and-year.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year`
+- [证号归属地+出生年份+性别（模糊）](docs/api/name-id-card-fuzzy-area-and-year-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year_and_sex`
+- [证号归属地+出生年份+月份（模糊）](docs/api/name-id-card-fuzzy-area-and-year-month.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year_month`
+- [证号归属地+出生年份+月份+性别（模糊）](docs/api/name-id-card-fuzzy-area-and-year-month-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_and_sex`
+- [证号归属地+出生年份+月份+天数（模糊）](docs/api/name-id-card-fuzzy-area-and-year-month-day.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day`
+- [证号归属地+出生年份+月份+天数+性别（模糊）](docs/api/name-id-card-fuzzy-area-and-year-month-day-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day_and_sex`
+- [证号归属地+出生日期（模糊）](docs/api/name-id-card-fuzzy-area-and-birthday.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_birthday`
+- [证号归属地+出生日期+性别（模糊）](docs/api/name-id-card-fuzzy-area-and-birthday-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/area_and_birthday_and_sex`
+- [出生日期（模糊）](docs/api/name-id-card-fuzzy-birthday.md): `POST /api/v1/query/name_id_card/fuzzy/birthday`
+- [出生日期+性别（模糊）](docs/api/name-id-card-fuzzy-birthday-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_and_sex`
+- [出生年份（模糊）](docs/api/name-id-card-fuzzy-year.md): `POST /api/v1/query/name_id_card/fuzzy/year`
+- [出生年份+性别（模糊）](docs/api/name-id-card-fuzzy-year-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/year_and_sex`
+- [出生年份+月份（模糊）](docs/api/name-id-card-fuzzy-year-month.md): `POST /api/v1/query/name_id_card/fuzzy/year_month`
+- [出生年份+月份+性别（模糊）](docs/api/name-id-card-fuzzy-year-month-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/year_month_and_sex`
+- [出生年份+月份+天数（模糊）](docs/api/name-id-card-fuzzy-year-month-day.md): `POST /api/v1/query/name_id_card/fuzzy/year_month_day`
+- [出生年份+月份+天数+性别（模糊）](docs/api/name-id-card-fuzzy-year-month-day-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/year_month_day_and_sex`
+- [出生日期区间+出生日期（模糊）](docs/api/name-id-card-fuzzy-birthday-range.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range`
+- [出生日期区间+出生日期+性别（模糊）](docs/api/name-id-card-fuzzy-birthday-range-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_and_sex`
+- [出生日期区间+年份（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year`
+- [出生日期区间+年份+性别（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_and_sex`
+- [出生日期区间+年份+月份（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year-month.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month`
+- [出生日期区间+年份+月份+性别（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year-month-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_and_sex`
+- [出生日期区间+年份+月份+天数（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year-month-day.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day`
+- [出生日期区间+年份+月份+天数+性别（模糊）](docs/api/name-id-card-fuzzy-birthday-range-year-month-day-and-sex.md): `POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day_and_sex`
+- [证号通配符+前缀（模糊）](docs/api/name-id-card-placeholder-prefix.md): `POST /api/v1/query/name_id_card/placeholder/prefix`
+- [证号通配符+后缀（模糊）](docs/api/name-id-card-placeholder-suffix.md): `POST /api/v1/query/name_id_card/placeholder/suffix`
+- [证号通配符+两端（模糊）](docs/api/name-id-card-placeholder-before-and-after.md): `POST /api/v1/query/name_id_card/placeholder/before_and_after`
+- [证号通配符+包含（模糊）](docs/api/name-id-card-placeholder-center.md): `POST /api/v1/query/name_id_card/placeholder/center`
+
+### 姓名与手机号组合查询（12 个端点）
+
+- [完整值（精确）](docs/api/name-mobile-term-name-mobile.md): `POST /api/v1/query/name_mobile/term/name_mobile`
+- [前三位+后两位（模糊）](docs/api/name-mobile-fuzzy-header-and-suffix-2.md): `POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_2`
+- [前三位+后四位（模糊）](docs/api/name-mobile-fuzzy-header-and-suffix-4.md): `POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_4`
+- [前三位+归属地（模糊）](docs/api/name-mobile-fuzzy-header-and-area.md): `POST /api/v1/query/name_mobile/fuzzy/header_and_area`
+- [前三位+后两位+归属地（模糊）](docs/api/name-mobile-fuzzy-header-and-area-and-suffix2.md): `POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix2`
+- [前三位+后四位+归属地（模糊）](docs/api/name-mobile-fuzzy-header-and-area-and-suffix4.md): `POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix4`
+- [手机号地区+后两位（模糊）](docs/api/name-mobile-fuzzy-area-and-suffix2.md): `POST /api/v1/query/name_mobile/fuzzy/area_and_suffix2`
+- [手机号地区+后四位（模糊）](docs/api/name-mobile-fuzzy-area-and-suffix4.md): `POST /api/v1/query/name_mobile/fuzzy/area_and_suffix4`
+- [号码通配符+前缀（模糊）](docs/api/name-mobile-fuzzy-placeholder-prefix.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/prefix`
+- [号码通配符+后缀（模糊）](docs/api/name-mobile-fuzzy-placeholder-suffix.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/suffix`
+- [号码通配符+两端（模糊）](docs/api/name-mobile-fuzzy-placeholder-before-and-after.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/before_and_after`
+- [号码通配符+包含（模糊）](docs/api/name-mobile-fuzzy-placeholder-center.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/center`
+
+### 社交账号查询（3 个端点）
+
+- [QQ号（精确）](docs/api/other-term-qq.md): `POST /api/v1/query/other/term/qq`
+- [用户名（精确）](docs/api/other-term-username.md): `POST /api/v1/query/other/term/username`
+- [微信ID（精确）](docs/api/other-term-wxid.md): `POST /api/v1/query/other/term/wxid`
+
+### 多要素一致性核验（4 个端点）
+
+- [姓名+身份证](docs/api/verify-name-and-id-card.md): `POST /api/v1/query/verify/name_and_id_card`
+- [姓名+身份证+手机号](docs/api/verify-name-and-id-card-and-mobile.md): `POST /api/v1/query/verify/name_and_id_card_and_mobile`
+- [姓名+手机号](docs/api/verify-name-and-mobile.md): `POST /api/v1/query/verify/name_and_mobile`
+- [姓名+身份证+手机号+地址](docs/api/verify-name-and-id-card-and-mobile-and-address.md): `POST /api/v1/query/verify/name_and_id_card_and_mobile_and_address`
+
+### 通用查询（1 个端点）
+
+- [单参数](docs/api/normal-search.md): `POST /api/v1/query/normal/search`
+
+## 字段字典
+
+- [未归类 / 来源列直通·第 3 组（54 字段）](docs/fields/未归类-来源列直通-第-3-组.md)
+- [未归类 / 来源列直通·第 2 组（54 字段）](docs/fields/未归类-来源列直通-第-2-组.md)
+- [未归类 / 来源列直通·第 1 组（54 字段）](docs/fields/未归类-来源列直通-第-1-组.md)
+- [未归类 / 来源列直通·第 5 组（54 字段）](docs/fields/未归类-来源列直通-第-5-组.md)
+- [未归类 / 来源列直通·第 4 组（54 字段）](docs/fields/未归类-来源列直通-第-4-组.md)
+- [未归类 / 来源列直通·第 7 组（53 字段）](docs/fields/未归类-来源列直通-第-7-组.md)
+- [未归类 / 来源列直通·第 6 组（53 字段）](docs/fields/未归类-来源列直通-第-6-组.md)
+- [未归类 / 来源列直通·第 8 组（53 字段）](docs/fields/未归类-来源列直通-第-8-组.md)
+- [地域与地址（30 字段）](docs/fields/地域与地址.md)
+- [身份与证件（29 字段）](docs/fields/身份与证件.md)
+- [工作与履历（25 字段）](docs/fields/工作与履历.md)
+- [企业工商（25 字段）](docs/fields/企业工商.md)
+- [酒店与消费（22 字段）](docs/fields/酒店与消费.md)
+- [联系方式（20 字段）](docs/fields/联系方式.md)
+- [金融与银行卡（19 字段）](docs/fields/金融与银行卡.md)
+- [教育与学籍（18 字段）](docs/fields/教育与学籍.md)
+- [车辆与出行（18 字段）](docs/fields/车辆与出行.md)
+- [医疗与健康（17 字段）](docs/fields/医疗与健康.md)
+- [设备与网络（11 字段）](docs/fields/设备与网络.md)
+- [司法与执行（9 字段）](docs/fields/司法与执行.md)
+- [时间与溯源（2 字段）](docs/fields/时间与溯源.md)
+
+## Optional
+
+- [字段字典索引](docs/fields/index.md): 全部字段域入口
+- [llms-full.txt](llms-full.txt): 全量单文件版，适合一次性抓取

@@ -1,0 +1,3507 @@
+opencollection: 1.0.0
+info:
+  name: API
+  version: v1.0.1
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: v1
+      type: folder
+      seq: 1
+    request:
+      auth: inherit
+    docs:
+      content: <br/>
+      type: text/markdown
+    items:
+      - info:
+          name: query
+          type: folder
+          seq: 1
+        request:
+          auth: inherit
+        items:
+          - info:
+              name: mobile
+              type: folder
+              seq: 1
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 精确搜索-手机号
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile": "13113228165", // 精确手机号: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+                docs: |-
+                  # 精确搜索
+
+                  - 使用手机号码精确搜索手机号
+              - info:
+                  name: 精确搜索-前3位-后2位
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/header_and_suffix_2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile_header": "138", // 手机号前3位: 必填
+                        "suffix": "19", // 手机号后2位: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-前3位-后4位
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/header_and_suffix_4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile_header": "138", // 手机号前3位: 必填
+                        "suffix": "7183", // 手机号后4位: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-前3位-地区
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/header_and_area_or_carrier'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile_header": "177", // 手机号前3位: 必填
+                        "province": "甘肃", // 省份: 必填
+                        "city": "嘉峪关", // 市区: 可选
+                        "carrier": "电信", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-前3位-地区-后2位
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile_header": "181", // 手机号前3位: 必填
+                        "suffix": "18", // 手机号后2位: 必填
+                        "province": "甘肃", // 省份: 必填
+                        "city": "嘉峪关", // 市区: 可选
+                        "carrier": "电信", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-前3位-地区-后4位
+                  type: http
+                  seq: 6
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "mobile_header": "181", // 手机号前3位: 必填
+                        "suffix": "1818", // 手机号后4位: 必填
+                        "province": "甘肃", // 省份: 必填
+                        "city": "嘉峪关", // 市区: 可选
+                        "carrier": "电信", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-地区-后2位
+                  type: http
+                  seq: 7
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/area_or_carrier_and_suffix2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "suffix": "18", // 手机号后2位: 必填
+                        "province": "甘肃", // 省份: 必填
+                        "city": "嘉峪关", // 市区: 可选
+                        "carrier": "电信", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-地区-后4位
+                  type: http
+                  seq: 8
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/term/area_or_carrier_and_suffix4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "suffix": "1826", // 手机号后2位: 必填
+                        "province": "甘肃", // 省份: 必填
+                        "city": "嘉峪关", // 市区: 可选
+                        "carrier": "电信", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-开头
+                  type: http
+                  seq: 9
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/fuzzy/placeholder/prefix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 3, // 开头占位符数量: 必填
+                        "mobile_suffix": "93778926", // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-结尾
+                  type: http
+                  seq: 10
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/fuzzy/placeholder/suffix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 3, // 结尾占位符数量: 必填
+                        "mobile_prefix": "15093778", // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-前后
+                  type: http
+                  seq: 11
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/fuzzy/placeholder/before_and_after'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders_prefix": 3, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 2, // 结尾占位符数量: 必填
+                        "mobile_center": "937789",  // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-中间
+                  type: http
+                  seq: 12
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/mobile/fuzzy/placeholder/center'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 4, // 中间占位符数量: 必填
+                        "mobile_prefix": "181",  // 手机号开头部分: 必填
+                        "mobile_suffix": "8926",  // 手机号结尾部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: name
+              type: folder
+              seq: 2
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 中文-精确搜索
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/term/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 中文精确搜索: 必填,仅中文
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 拼音-精确搜索
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/term/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "pin_yin": "liufusheng", // 拼音精确搜索: 必填,仅拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 混合-精确搜索
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/term/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "query": "liufusheng", // 混合精确搜索: 必填,自适应中文/拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-中文-模糊搜索
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/prefix/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "*三林", // 中文-开头-模糊搜索: 必填,仅中文,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-拼音-模糊搜索
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/prefix/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "pin_yin": "*fusheng", // 拼音-开头-模糊搜索: 必填,仅拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-混合-模糊搜索
+                  type: http
+                  seq: 6
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/prefix/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "query": "*三林", // 混合-开头-模糊搜索: 必填,自中文/拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-中文-模糊搜索
+                  type: http
+                  seq: 7
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/suffix/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "刘三*", // 中文-结尾-模糊搜索: 必填,仅中文,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-拼音-模糊搜索
+                  type: http
+                  seq: 8
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/suffix/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "pin_yin": "liufu*", // 拼音-结尾-模糊搜索: 必填,仅拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-混合-模糊搜索
+                  type: http
+                  seq: 9
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/suffix/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "query": "刘福*", // 混合-结尾-模糊搜索: 必填,自适应中文/拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-中文-模糊搜索
+                  type: http
+                  seq: 10
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/before_and_after/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "*三林*", // 中文-前后-模糊搜索: 必填,仅中文,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-拼音-模糊搜索
+                  type: http
+                  seq: 11
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/before_and_after/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "pin_yin": "*fu*", // 拼音-前后-模糊搜索: 必填,仅拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-混合-模糊搜索
+                  type: http
+                  seq: 12
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/before_and_after/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "query": "*fusheng*", // 混合-前后-模糊搜索: 必填,自适应中文/拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-中文-模糊搜索
+                  type: http
+                  seq: 13
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/center/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "prefix": "张*", // 中文-中间-模糊搜索: 必填,仅中文,可省略星号
+                        "suffix": "*林", // 中文-中间-模糊搜索: 必填,仅中文,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-拼音-模糊搜索
+                  type: http
+                  seq: 14
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/center/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "prefix": "zhang*", // 拼音-中间-模糊搜索: 必填,仅拼音,可省略星号
+                        "suffix": "*ling", // 拼音-中间-模糊搜索: 必填,仅拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-混合-模糊搜索
+                  type: http
+                  seq: 15
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/center/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "prefix": "zhang*", // 混合-中间-模糊搜索: 必填,自适应中文/拼音,可省略星号
+                        "suffix": "*ling", // 混合-中间-模糊搜索: 必填,自适应中文/拼音,可省略星号
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-中文-模糊搜索-占位符
+                  type: http
+                  seq: 16
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/prefix/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 开头占位符数量: 必填
+                        "name": "灵", // 结尾部分: 必填,仅中文
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-拼音-模糊搜索-占位符
+                  type: http
+                  seq: 17
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/prefix/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 开头占位符数量: 必填
+                        "pin_yin": "ling", // 结尾部分: 必填,仅拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 开头-混合-模糊搜索-占位符
+                  type: http
+                  seq: 18
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/prefix/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 开头占位符数量: 必填
+                        "query": "雪", // 结尾部分: 必填,自适应中文/拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-中文-模糊搜索-占位符
+                  type: http
+                  seq: 19
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/suffix/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 结尾占位符数量: 必填
+                        "name": "张", // 开头部分: 必填,仅中文
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-拼音-模糊搜索-占位符
+                  type: http
+                  seq: 20
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/suffix/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 结尾占位符数量: 必填
+                        "pin_yin": "zhang", // 开头部分: 必填,仅拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 结尾-混合-模糊搜索-占位符
+                  type: http
+                  seq: 21
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/suffix/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 2, // 结尾占位符数量: 必填
+                        "query": "张", // 开头部分: 必填,自适应中文/拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-中文-模糊搜索-占位符
+                  type: http
+                  seq: 22
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/before_and_after/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders_prefix": 1, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 1, // 结尾占位符数量: 必填
+                        "name": "林", // 中间部分: 必填,仅中文
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-拼音-模糊搜索-占位符
+                  type: http
+                  seq: 23
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/before_and_after/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders_prefix": 2, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 2, // 结尾占位符数量: 必填
+                        "pin_yin": "lin", // 中间部分: 必填,仅拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 前后-混合-模糊搜索-占位符
+                  type: http
+                  seq: 24
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/before_and_after/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders_prefix": 1, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 1, // 结尾占位符数量: 必填
+                        "query": "林", // 中间部分: 必填,自适应中文/拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-中文-模糊搜索-占位符
+                  type: http
+                  seq: 25
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/center/name'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 1, // 中间占位符数量: 必填
+                        "prefix_name": "张", // 开头部分: 必填,仅中文
+                        "suffix_name": "雪", // 结尾部分: 必填,仅中文
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-拼音-模糊搜索-占位符
+                  type: http
+                  seq: 26
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/center/pin_yin'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 3, // 中间占位符数量: 必填
+                        "prefix_pin_yin": "zhang", // 开头部分: 必填,仅拼音
+                        "suffix_pin_yin": "xue", // 结尾部分: 必填,仅拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 中间-混合-模糊搜索-占位符
+                  type: http
+                  seq: 27
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name/fuzzy/placeholder/center/hybrid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 1, // 中间占位符数量: 必填
+                        "prefix": "张", // 开头部分: 必填,自适应中文/拼音
+                        "suffix": "雪", // 结尾部分: 必填,自适应中文/拼音
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: id_card
+              type: folder
+              seq: 3
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 精确搜索-身份证号
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/term/id_card'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "id_card": "310227197811042665", // 身份证号码: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "province": "新疆省", // 省份,必填
+                        "city": "乌鲁木齐", // 市区,可选
+                        "district": "沙依巴克", // 县,可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-性别
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-生日
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_birthday'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "birthday": "2006-01-03", // 生日: 必填
+                        "province": "河南省", // 省份: 必填
+                        "city": "郑州", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-生日-性别
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_birthday_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "birthday": "2006-01-03", // 生日: 必填
+                        "province": "河南省", // 省份: 必填
+                        "city": "郑州", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份
+                  type: http
+                  seq: 6
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份+性别
+                  type: http
+                  seq: 7
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份+月份
+                  type: http
+                  seq: 8
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份+月份+性别
+                  type: http
+                  seq: 9
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份+月份+天数
+                  type: http
+                  seq: 10
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 8, // 出生天数: 必填
+                        "province": "新疆省", // 省份: 必填
+                        "city": "乌鲁木齐", // 市区: 可选
+                        "district": "沙依巴克", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-地区-出生年份+月份+天数+性别
+                  type: http
+                  seq: 11
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/area_and_year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 1, // 出生天数: 必填
+                        "province": "河南省", // 省份: 必填
+                        "city": "郑州", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日
+                  type: http
+                  seq: 12
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "birthday": "2006-01-03", // 生日: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日+性别
+                  type: http
+                  seq: 13
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "birthday": "2006-01-03", // 生日: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份
+                  type: http
+                  seq: 14
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份+性别
+                  type: http
+                  seq: 15
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份+月份
+                  type: http
+                  seq: 16
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份+月份+性别
+                  type: http
+                  seq: 17
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份+月份+天数
+                  type: http
+                  seq: 18
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 8, // 出生天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日-出生年份+月份+天数+性别
+                  type: http
+                  seq: 19
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 8, // 出生天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-生日
+                  type: http
+                  seq: 20
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "birthday_start": "2006-01-03", // 开始日期: 必填
+                        "birthday_end": "2006-01-05", // 结束日期: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-生日-性别
+                  type: http
+                  seq: 21
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "birthday_start": "2006-01-03", // 开始日期: 必填
+                        "birthday_end": "2006-01-05", // 结束日期: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份
+                  type: http
+                  seq: 22
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份-性别
+                  type: http
+                  seq: 23
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份-月份
+                  type: http
+                  seq: 24
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份-月份-性别
+                  type: http
+                  seq: 25
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份-月份-天数
+                  type: http
+                  seq: 26
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "day_start": 6, // 开始天数: 必填
+                        "day_end": 31, // 结束天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-生日范围-年份-月份-天数-性别
+                  type: http
+                  seq: 27
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/birthday_range_year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "day_start": 6, // 开始天数: 必填
+                        "day_end": 31, // 结束天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-开头
+                  type: http
+                  seq: 28
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/placeholder/prefix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 17, // 开头占位符数量: 必填
+                        "id_card_suffix": "X", // 结尾部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-结尾
+                  type: http
+                  seq: 29
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/placeholder/suffix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 8, // 结尾占位符数量: 必填
+                        "id_card_prefix": "4453231994", // 开头部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-前后
+                  type: http
+                  seq: 30
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/placeholder/before_and_after'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders_prefix": 6, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 8, // 结尾占位符数量: 必填
+                        "id_card_center": "1994", // 中间部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-占位符-中间
+                  type: http
+                  seq: 31
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/id_card/fuzzy/placeholder/center'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "number_of_placeholders": 8, // 中间占位符数量: 必填
+                        "id_card_prefix": "445323", // 开头部分: 必填,仅英文数字
+                        "id_card_suffix": "241X", // 结尾部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: name_and_id_card
+              type: folder
+              seq: 4
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 精确搜索-姓名-身份证号
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/term/name_id_card'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "id_card": "150221197411234715", // 身份证号码: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2006, // 出生年份: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "郑州", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份-性别
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "郑州", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份-月份
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2001, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份-月份-性别
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2001, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份-月份-天数
+                  type: http
+                  seq: 6
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2001, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 1, // 出生天数: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-出生年份-月份-天数-性别
+                  type: http
+                  seq: 7
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2001, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 1, // 出生天数: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-生日
+                  type: http
+                  seq: 8
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_birthday'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "birthday": "2001-01-03", // 生日: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证地区-生日-性别
+                  type: http
+                  seq: 9
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/area_and_birthday_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "birthday": "2001-01-03", // 生日: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "", // 市区: 可选
+                        "district": "", // 县: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日
+                  type: http
+                  seq: 10
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "birthday": "2001-01-03", // 生日: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日-性别
+                  type: http
+                  seq: 11
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "birthday": "2001-01-03", // 生日: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份
+                  type: http
+                  seq: 12
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2006, // 出生年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份-性别
+                  type: http
+                  seq: 13
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份-月份
+                  type: http
+                  seq: 14
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份-月份-性别
+                  type: http
+                  seq: 15
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份-月份-天数
+                  type: http
+                  seq: 16
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 1, // 出生天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-出生年份-月份-天数-性别
+                  type: http
+                  seq: 17
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "sex": 1, // 性别: 必填,0=女,1=男
+                        "year": 2006, // 出生年份: 必填
+                        "month": 1, // 出生月份: 必填
+                        "day": 1, // 出生天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-生日
+                  type: http
+                  seq: 18
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "birthday_start": "2006-01-03", // 开始日期: 必填
+                        "birthday_end": "2006-01-05", // 结束日期: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-生日-性别
+                  type: http
+                  seq: 19
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "birthday_start": "2006-01-03", // 开始日期: 必填
+                        "birthday_end": "2006-01-05", // 结束日期: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份
+                  type: http
+                  seq: 20
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份-性别
+                  type: http
+                  seq: 21
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份-月份
+                  type: http
+                  seq: 22
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year_month'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份-月份-性别
+                  type: http
+                  seq: 23
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year_month_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份-月份-天数
+                  type: http
+                  seq: 24
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 6, // 开始月份: 必填
+                        "month_end": 8, // 结束月份: 必填
+                        "day_start": 6, // 开始天数: 必填
+                        "day_end": 31, // 结束天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-生日范围-年份-月份-天数-性别
+                  type: http
+                  seq: 25
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day_and_sex'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "sex": 0, // 性别: 必填,0=女,1=男
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "year_start": 2006, // 开始年份: 必填
+                        "year_end": 2007, // 结束年份: 必填
+                        "month_start": 8, // 开始月份: 必填
+                        "month_end": 9, // 结束月份: 必填
+                        "day_start": 30, // 开始天数: 必填
+                        "day_end": 31, // 结束天数: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证占位符-开头
+                  type: http
+                  seq: 26
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/placeholder/prefix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "张伟", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 17, // 开头占位符数量: 必填
+                        "id_card_suffix": "X", // 结尾部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证占位符-结尾
+                  type: http
+                  seq: 27
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/placeholder/suffix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 8, // 结尾占位符数量: 必填
+                        "id_card_prefix": "1502211974", // 开头部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证占位符-前后
+                  type: http
+                  seq: 28
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/placeholder/before_and_after'
+                  body:
+                    type: json
+                    data: |
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders_prefix": 6, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 8, // 结尾占位符数量: 必填
+                        "id_card_center": "1974", // 中间部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-身份证占位符-中间
+                  type: http
+                  seq: 29
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_id_card/placeholder/center'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 8, // 中间占位符数量: 必填
+                        "id_card_prefix": "150221", // 开头部分: 必填,仅英文数字
+                        "id_card_suffix": "4715", // 结尾部分: 必填,仅英文数字
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: name_and_mobile
+              type: folder
+              seq: 5
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 精确搜索-姓名-手机号
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/term/name_mobile'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile": "15848320023", // 精确手机号: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号-前3-后2
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/header_and_suffix_2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile_header": "158", // 手机号前3位: 必填
+                        "suffix": "23", // 手机号后2位: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号-前3-后4
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/header_and_suffix_4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "杨向前", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile_header": "158", // 手机号前3位: 必填
+                        "suffix": "0023", // 手机号后2位: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号-前3-地区
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/header_and_area'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile_header": "150", // 手机号前3位: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "商丘", // 市区: 可选
+                        "carrier": "移动", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号-前3-后2-地区
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile_header": "150", // 手机号前3位: 必填
+                        "suffix": "77", // 手机号后2位: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "商丘", // 市区: 可选
+                        "carrier": "移动", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号-前3-后4-地区
+                  type: http
+                  seq: 6
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "mobile_header": "150", // 手机号前3位: 必填
+                        "suffix": "0877", // 手机号后2位: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "商丘", // 市区: 可选
+                        "carrier": "移动", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号地区-后2
+                  type: http
+                  seq: 7
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/area_and_suffix2'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "suffix": "77", // 手机号后2位: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "商丘", // 市区: 可选
+                        "carrier": "移动", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号地区-后4
+                  type: http
+                  seq: 8
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/area_and_suffix4'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "suffix": "0877", // 手机号后2位: 必填
+                        "province": "河南", // 省份: 必填
+                        "city": "商丘", // 市区: 可选
+                        "carrier": "移动", // 运营商: 可选
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号占位符-开头
+                  type: http
+                  seq: 9
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/placeholder/prefix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 3, // 开头占位符数量: 必填
+                        "mobile_suffix": "90680877", // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号占位符-结尾
+                  type: http
+                  seq: 10
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/placeholder/suffix'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 8, // 结尾占位符数量: 必填
+                        "mobile_prefix": "150", // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号占位符-前后
+                  type: http
+                  seq: 11
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/placeholder/before_and_after'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders_prefix": 3, // 开头占位符数量: 必填
+                        "number_of_placeholders_suffix": 2, // 结尾占位符数量: 必填
+                        "mobile_center": "906808",  // 手机号剩余部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 模糊搜索-姓名-手机号占位符-中间
+                  type: http
+                  seq: 12
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/name_mobile/fuzzy/placeholder/center'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "李凯亮", // 混合精确搜索: 必填,自适应中文/拼音
+                        "number_of_placeholders": 4, // 中间占位符数量: 必填
+                        "mobile_prefix": "150",  // 手机号开头部分: 必填
+                        "mobile_suffix": "0877",  // 手机号结尾部分: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: name_and_mobile_and_id_card
+              type: folder
+              seq: 6
+            request:
+              auth: inherit
+          - info:
+              name: other
+              type: folder
+              seq: 7
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 精确搜索-QQ号
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/other/term/qq'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "qq": "3195546390", // QQ账号精确搜索: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-用户名
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/other/term/username'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "username": "michaelyang", // 用户名精确搜索: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 精确搜索-微信ID
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/other/term/wxid'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "wxid": "wxid_doi8miax9a2law", // wxid精确搜索: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: verify
+              type: folder
+              seq: 8
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 验证搜索-姓名-身份证
+                  type: http
+                  seq: 1
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/verify/name_and_id_card'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "罗学灿", // 验证-姓名: 必填,仅中文
+                        "id_card": "350182198503122910", // 验证-身份证: 必填
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 验证搜索-姓名-身份证-手机号
+                  type: http
+                  seq: 2
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/verify/name_and_id_card_and_mobile'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "姚钧扬", // 验证-姓名: 必填,仅中文
+                        "id_card": "442000199912208379", // 验证-身份证: 必填
+                        "mobile": "18022089135", // 验证-手机号: 必填
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 验证搜索-姓名-手机号
+                  type: http
+                  seq: 3
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/verify/name_and_mobile'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "范庆期", // 验证-姓名: 必填,仅中文
+                        "mobile": "13416862588", // 验证-手机号: 必填
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+              - info:
+                  name: 验证搜索-姓名-身份证-手机号-地址
+                  type: http
+                  seq: 4
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/verify/name_and_id_card_and_mobile_and_address'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "name": "冯广强", // 验证-姓名: 必填,仅中文
+                        "id_card": "44172319991110131X", // 验证-身份证: 必填
+                        "mobile": "17825936848", // 验证-手机号: 必填
+                        "address": "广东省阳江市阳东区广东阳江市阳东县裕东一路裕东雅筑8栋702", // 验证-地址: 必填
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+          - info:
+              name: normal
+              type: folder
+              seq: 9
+            request:
+              auth: inherit
+            items:
+              - info:
+                  name: 通用查询-单参数
+                  type: http
+                  seq: 5
+                http:
+                  method: POST
+                  url: '{{API_URL}}/api/v1/query/normal/search'
+                  body:
+                    type: json
+                    data: |-
+                      {
+                        "query": "wxid_doi8miax9a2law", // 通用查询: 必填
+                        "page": 1, // 页码: 可选,默认=1
+                        "size": 10, // 条数: 可选,默认=100
+                        "index": [] // 只查询指定数据库列表: 可选,默认=所有
+                      }
+                  auth: inherit
+                settings:
+                  encodeUrl: true
+                  timeout: 0
+                  followRedirects: true
+                  maxRedirects: 5
+                  forwardAuthorizationHeader: false
+                docs: |-
+                  ## 已实现的预测算法列表
+
+                  - 手机号
+                  - 姓名
+                  - 身份证
+                  - QQ号<br/>
+
+                  ## 
+
+                  扣费倍率 - 20X
+
+                  当算法预测规则命中时调用单一接口查询,如 query=15213419329 时候系统自动判断为手机号查询,则自动调用手机号相关接口路由
+
+                  <br/>
+
+                  ## 扣费倍率 - 125X
+
+                  当算法预测规则无法命中时则使用全库查询,也就是查询所有字段的所有数据进行兜底
+
+                  <br/>
+
+                  ## 注意事项
+
+                  全库扫描性能消耗比较高,所以倍率较高
+request:
+  headers:
+    - name: API-UID
+      value: '{{API_UID}}'
+      description: 账户UID
+    - name: API-KEY
+      value: '{{API_KEY}}'
+      description: API密钥
+  variables:
+    - name: API_URL
+      value: https://api.023d676d.com
+      description: API地址
+    - name: API_UID
+      value: '12345678910'
+      description: 账户UID
+    - name: API_KEY
+      value: F980A208F47157BA
+      description: API密钥
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '200'
+        method: jsonq
+      variable:
+        name: code
+        scope: runtime
+      description: 响应状态码
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: success
+        method: jsonq
+      variable:
+        name: msg
+        scope: runtime
+      description: 响应错误信息
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: object
+        method: jsonq
+      variable:
+        name: data
+        scope: runtime
+      description: 数据对象
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '1'
+        method: jsonq
+      variable:
+        name: data.page
+        scope: runtime
+      description: 当前页
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '10'
+        method: jsonq
+      variable:
+        name: data.size
+        scope: runtime
+      description: 数据数量
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '100'
+        method: jsonq
+      variable:
+        name: data.took_ms
+        scope: runtime
+      description: 查询耗时(ms)
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '300'
+        method: jsonq
+      variable:
+        name: data.token_estimate
+        scope: runtime
+      description: 输出Token数量
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '0.1537'
+        method: jsonq
+      variable:
+        name: data.token_amount
+        scope: runtime
+      description: 单次返回token的消耗金额
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '10'
+        method: jsonq
+      variable:
+        name: data.magnification
+        scope: runtime
+      description: 消耗倍率
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: object
+        method: jsonq
+      variable:
+        name: data.total
+        scope: runtime
+      description: 总计对象
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '100'
+        method: jsonq
+      variable:
+        name: data.total.value
+        scope: runtime
+      description: 查到总条数
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: 'false'
+        method: jsonq
+      variable:
+        name: data.total.exact
+        scope: runtime
+      description: 是否为精确数值
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '[]object'
+        method: jsonq
+      variable:
+        name: data.items
+        scope: runtime
+      description: 数据内容列表
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: object
+        method: jsonq
+      variable:
+        name: data.pagination
+        scope: runtime
+      description: 分页信息
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '1'
+        method: jsonq
+      variable:
+        name: data.pagination.current_page
+        scope: runtime
+      description: 当前页码
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '10'
+        method: jsonq
+      variable:
+        name: data.pagination.page_size
+        scope: runtime
+      description: 页条数
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: 'null'
+        method: jsonq
+      variable:
+        name: data.pagination.prev_page
+        scope: runtime
+      description: 上一页页码(如没有上一页则为null)
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '2'
+        method: jsonq
+      variable:
+        name: data.pagination.next_page
+        scope: runtime
+      description: 下一页页码(如没有下一页则为null)
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: 'false'
+        method: jsonq
+      variable:
+        name: data.pagination.has_prev
+        scope: runtime
+      description: 是否有上一页
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: 'true'
+        method: jsonq
+      variable:
+        name: data.pagination.has_next
+        scope: runtime
+      description: 是否有下一页
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: '10'
+        method: jsonq
+      variable:
+        name: data.pagination.total_pages
+        scope: runtime
+      description: 最大页数,分数总计
+docs:
+  content: |-
+    # SearchEngine 引擎API文档
+
+    <br/>
+
+    ## API介绍
+
+    是一个高速查询引擎,支持全功能查询及功能定制服务
+
+    <br/>
+
+    ## API请求头参数
+
+    **API-UID**: 账户的UID
+
+    **API-KEY**: \[API信息\] 里的密钥<br/>
+
+    <br/>
+
+    ## API分页参数
+
+    ```json
+    {
+      "page": 1, // 页码
+      "size": 10 // 条数
+    }
+    ```
+
+    ### page
+
+    - 页码参数,默认=1,最大值不允许超过 **账户最大返回数量** \* page
+    - 该参数的 next_page、has_next 控制,当不存在下一页时has_next=false, next_page=null
+    - 当 page &lt; 1 时自动重置为1
+
+    ### **size**
+
+    - **单次查询返回数量,最大值不允许超过 账户最大返回数量**
+    - **建议单次查询使用 size = 10,size过大会导致token量增加,加速余额消耗**
+
+    <br/>
+
+    ## API指定数据库
+
+    ```json
+    // 只查询指定数据库列表
+    "index": [
+      "data_0001",
+      "data_0002",
+      "data_0003"
+    ]
+    ```
+
+    - 类型: \[\]string
+    - 限制: 最多允许同时指定10个数据库查询,单个**index**只字符数量最大允许10个,元素内容仅支持英文、数字、下划线
+
+    <br/>
+
+    ## API响应体
+
+    ```json
+    // response sample:
+    {
+      "code": 200,
+      "msg": "success",
+      "data": {
+        "page": 1,
+        "size": 10,
+        "took_ms": 345,
+        "token_estimate": 92,
+        "total": {
+          "Value": 9,
+          "Exact": true
+        },
+        "items": [
+          {
+            "id": "xIvN3aABcESK73aARoMl",
+            "index": {
+              "id": "A3E83D32",
+              "index_name": "QQ邦数据"
+            },
+            "fields": [
+              {
+                "field_id": "qq_id",
+                "value": "1651453610"
+              },
+              {
+                "field_id": "mobile",
+                "value": "18687877423"
+              }
+            ]
+          }
+        ],
+        "pagination": {
+          "current_page": 1,
+          "page_size": 10,
+          "prev_page": null,
+          "next_page": null,
+          "has_prev": false,
+          "has_next": false,
+          "total_pages": 1
+        }
+      }
+    }
+    ```
+
+    | 字段名称 | 数据类型 | 属性 |
+    | --- | --- | --- |
+    | code | int | 响应代码,200为响应正常 |
+    | msg | string | 错误信息,如果存在 |
+    | data | object | 数据集合 |
+    | data.total | object | 数据统计信息 |
+    | data.items | \[\]object | 数据列表 |
+    | data.pagination | object | 分页信息 |
+
+    | 字段名称 | 数据类型 | 属性 |
+    | --- | --- | --- |
+    | data.page | int | 当前页 |
+    | data.size | int | 当前条数 |
+    | data.took_ms | int | 查询耗时(毫秒) |
+    | data.token_estimate | int | token总计(用于余额扣费计算) |
+    | data.total | object | 数据信息总计 |
+
+    | 字段名称 | 数据类型 | 属性 |
+    | --- | --- | --- |
+    | data.total.value | int | 查询到的数据总条数 |
+    | data.total.exact | bool | 是否为精确值,如果查询结果总条数超过了\[**最大返回量**\]则该值为**false** |
+
+    | 字段名称 | 数据类型 | 属性 |
+    | --- | --- | --- |
+    | data.items\[0\].id | string | 数据ID,仅跟踪错误使用,无实际意义 |
+    | data.items\[0\].index | object | 归属数据库信息 |
+    | data.items\[0\].index.index_id | string | 数据库ID |
+    | data.items\[0\].index.index_name | string | 数据库名称 |
+    | data.items\[0\].fields | \[\]object | 单条数据信息列表 |
+    | data.items\[0\].fields\[0\].field_id | string | 字段名称 |
+    | data.items\[0\].fields\[0\].value | string | 数据内容 |
+
+    | 字段名称 | 数据类型 | 属性 |
+    | --- | --- | --- |
+    | data.pagination.current_page | int | 当前页 |
+    | data.pagination.page_size | int | 当前条数 |
+    | data.pagination.prev_page | int/null | 上一页 页码,如上一页不存在则=null |
+    | data.pagination.next_page | int/null | 下一页 页码,如下一页不存在则=null |
+    | data.pagination.has_prev | bool | 是否有上一页 |
+    | data.pagination.has_next | bool | 是否有下一页 |
+    | data.pagination.total_pages | int | 总页数 |
+
+    <br/>
+
+    ## 字段映射表
+
+    - JSON: <https://api.023d676d.com/field.json>
+    - CSV: wait...
+    - XLSX: wait...
+
+    <br/>
+
+    ## API注意事项
+
+    - 请求速率应控制在 **180次/分钟** 之内,超过将返回429
+    - 部分请求参数可能会被防火墙拦截请联系管理员解封IP,默认**30分钟**后自动解除
+    - 最大返回条数默认为**100条**,如有特殊需求请联系管理员增加
+    - IP白名单默认有效期**30天**,到期需**重新设置**白名单IP
+    - 使用python请求时请修改 **User-Agent** 否则有可能被防火墙拦截
+  type: text/markdown
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-09T12:46:52.024Z'
+    exportedUsing: Bruno/4.3.0

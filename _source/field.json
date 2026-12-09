@@ -1,0 +1,3376 @@
+{
+  "code": 200,
+  "msg": "success",
+  "data": [
+    {
+      "id": "9B2D2A8A",
+      "field_id": "name",
+      "field_name": "姓名",
+      "description": "姓名"},
+    {
+      "id": "0BDF0DA0",
+      "field_id": "id_card",
+      "field_name": "身份证号码",
+      "description": "身份证号码"},
+    {
+      "id": "9CB52B3D",
+      "field_id": "source_site",
+      "field_name": "来源站点",
+      "description": "来源站点文件标识SQL dump 合并库按行溯源"},
+    {
+      "id": "588D204C",
+      "field_id": "marital_status",
+      "field_name": "婚姻状态",
+      "description": "婚姻状态"},
+    {
+      "id": "B00B4109",
+      "field_id": "ethnic_group",
+      "field_name": "政治面貌",
+      "description": "政治面貌"},
+    {
+      "id": "4C39B831",
+      "field_id": "job_type",
+      "field_name": "工作类型",
+      "description": "工作类型"},
+    {
+      "id": "3D3ED163",
+      "field_id": "address",
+      "field_name": "地址",
+      "description": "地址"},
+    {
+      "id": "296172A2",
+      "field_id": "school",
+      "field_name": "学校",
+      "description": "学校"},
+    {
+      "id": "90A95474",
+      "field_id": "guardian_name",
+      "field_name": "监护人姓名",
+      "description": "监护人姓名"},
+    {
+      "id": "3C5D99FF",
+      "field_id": "guardian_mobile",
+      "field_name": "监护人手机号",
+      "description": "监护人手机号"},
+    {
+      "id": "89154680",
+      "field_id": "guardian_id_card",
+      "field_name": "监护人身份证号",
+      "description": "监护人身份证号"},
+    {
+      "id": "714F6D82",
+      "field_id": "email",
+      "field_name": "邮箱",
+      "description": "邮箱"},
+    {
+      "id": "B701AD0B",
+      "field_id": "username",
+      "field_name": "登录用户名",
+      "description": "登录用户名"},
+    {
+      "id": "BBEB7B7F",
+      "field_id": "birth_date",
+      "field_name": "出生日期",
+      "description": "出生日期"},
+    {
+      "id": "99828EB6",
+      "field_id": "company",
+      "field_name": "公司",
+      "description": "公司名称"},
+    {
+      "id": "65FD6E3C",
+      "field_id": "company_phone",
+      "field_name": "公司电话",
+      "description": "公司联系电话"},
+    {
+      "id": "E6D998C1",
+      "field_id": "company_address",
+      "field_name": "公司地址",
+      "description": "公司地址"},
+    {
+      "id": "D93A4B35",
+      "field_id": "order_time",
+      "field_name": "订单时间",
+      "description": "订单时间"},
+    {
+      "id": "E21FCC09",
+      "field_id": "nickname",
+      "field_name": "昵称",
+      "description": "微信昵称"},
+    {
+      "id": "5996E9E2",
+      "field_id": "sex",
+      "field_name": "性别",
+      "description": "性别"},
+    {
+      "id": "109AA043",
+      "field_id": "carrier",
+      "field_name": "运营商",
+      "description": "手机运营商"},
+    {
+      "id": "5CFED206",
+      "field_id": "province",
+      "field_name": "省份",
+      "description": "省份"},
+    {
+      "id": "FED271B9",
+      "field_id": "city",
+      "field_name": "城市",
+      "description": "城市"},
+    {
+      "id": "7D746A18",
+      "field_id": "district",
+      "field_name": "区县",
+      "description": "区县"},
+    {
+      "id": "0C1909A9",
+      "field_id": "signature",
+      "field_name": "个性签名",
+      "description": "个性签名"},
+    {
+      "id": "EA2731BB",
+      "field_id": "avatar_url",
+      "field_name": "头像URL",
+      "description": "头像URL"},
+    {
+      "id": "98884922",
+      "field_id": "pay_password",
+      "field_name": "支付密码",
+      "description": "支付密码历史归档原始值"},
+    {
+      "id": "5ACB7BDE",
+      "field_id": "security_question",
+      "field_name": "密保问题",
+      "description": "密保问题"},
+    {
+      "id": "752724FF",
+      "field_id": "security_answer",
+      "field_name": "密保答案",
+      "description": "密保答案"},
+    {
+      "id": "F7043954",
+      "field_id": "b_id",
+      "field_name": "B站账号ID",
+      "description": "Bilibili 账号 ID"},
+    {
+      "id": "D6E547DE",
+      "field_id": "student_id",
+      "field_name": "学籍号",
+      "description": "学籍号G18位数字国标学籍号格式"},
+    {
+      "id": "60E1E7B9",
+      "field_id": "unit",
+      "field_name": "单位",
+      "description": "单位机构名称"},
+    {
+      "id": "063BE18C",
+      "field_id": "unique_id",
+      "field_name": "唯一编号",
+      "description": "源数据唯一编号8位数字为主"},
+    {
+      "id": "39400738",
+      "field_id": "uscc_code",
+      "field_name": "统一社会信用代码",
+      "description": "统一社会信用代码含旧式注册号组织机构代码变体"},
+    {
+      "id": "1CFF8E80",
+      "field_id": "age",
+      "field_name": "年龄",
+      "description": "年龄"},
+    {
+      "id": "BFC6447D",
+      "field_id": "hometowns",
+      "field_name": "家乡",
+      "description": "家乡籍贯"},
+    {
+      "id": "4444B595",
+      "field_id": "id_type",
+      "field_name": "证件类型",
+      "description": "证件类型"},
+    {
+      "id": "637BEEA8",
+      "field_id": "industry",
+      "field_name": "行业",
+      "description": "行业"},
+    {
+      "id": "0BB53E11",
+      "field_id": "phone_attribution",
+      "field_name": "号码归属地",
+      "description": "手机号归属地"},
+    {
+      "id": "9B82C0AE",
+      "field_id": "first_hotel_name",
+      "field_name": "首次入住酒店",
+      "description": "首次入住酒店门店"},
+    {
+      "id": "00744A92",
+      "field_id": "first_visit_date",
+      "field_name": "首次入住日期",
+      "description": "首次入住日期"},
+    {
+      "id": "86E09961",
+      "field_id": "last_hotel_name",
+      "field_name": "最近入住酒店",
+      "description": "最近入住酒店门店"},
+    {
+      "id": "00828831",
+      "field_id": "last_visit_date",
+      "field_name": "最近入住日期",
+      "description": "最近入住日期"},
+    {
+      "id": "11D0A371",
+      "field_id": "times_in",
+      "field_name": "入住次数",
+      "description": "累计入住次数"},
+    {
+      "id": "51E69707",
+      "field_id": "total_cost",
+      "field_name": "累计消费",
+      "description": "累计消费金额"},
+    {
+      "id": "6548C97E",
+      "field_id": "resume_summary",
+      "field_name": "简历摘要",
+      "description": "简历摘要履历文本来源为极乱批次内容混杂"},
+    {
+      "id": "80F8C7D8",
+      "field_id": "wechat_id",
+      "field_name": "微信ID",
+      "description": "微信内部账号IDwxid"},
+    {
+      "id": "E7C6DB83",
+      "field_id": "domain",
+      "field_name": "域名",
+      "description": "网站域名URLCNZZ website 表 domain 列"},
+    {
+      "id": "DF17376F",
+      "field_id": "owner_id",
+      "field_name": "站长ID",
+      "description": "CNZZ website 表 owner_id站点归属账号"},
+    {
+      "id": "2EE9AB9A",
+      "field_id": "ip",
+      "field_name": "IP地址",
+      "description": "登录注册IP来源为二进制归档按 IPv4 形状提取"},
+    {
+      "id": "809F2530",
+      "field_id": "mobile_2",
+      "field_name": "备用手机号",
+      "description": "第二联系电话约 28 为 0 占位"},
+    {
+      "id": "7B2D759E",
+      "field_id": "xuexi",
+      "field_name": "学习信息",
+      "description": "学籍班级教育备注来源合并批次内容混杂"},
+    {
+      "id": "FE1D608F",
+      "field_id": "user_id",
+      "field_name": "用户ID",
+      "description": "源系统用户ID数字序号"},
+    {
+      "id": "EE4C3880",
+      "field_id": "record_time",
+      "field_name": "记录时间",
+      "description": "来源记录时间戳unix秒原始值保留"},
+    {
+      "id": "BDAEFB61",
+      "field_id": "phone",
+      "field_name": "固话",
+      "description": "固定电话座机号"},
+    {
+      "id": "C96A96EA",
+      "field_id": "education",
+      "field_name": "学历",
+      "description": "教育程度如 硕士研究生"},
+    {
+      "id": "A7BDACCB",
+      "field_id": "qq_id",
+      "field_name": "QQ号",
+      "description": "QQ账号数字IDcanonical 字段取代已废弃的 qq"},
+    {
+      "id": "BCB73221",
+      "field_id": "source_channel",
+      "field_name": "来源渠道",
+      "description": "数据来源渠道标记仅允许 IOSAndroid 等平台取值见 issue7"},
+    {
+      "id": "2FC23755",
+      "field_id": "major",
+      "field_name": "专业",
+      "description": "院系专业名称"},
+    {
+      "id": "87895D92",
+      "field_id": "enrollment_year",
+      "field_name": "入学年份",
+      "description": "入学年份源值保留"},
+    {
+      "id": "A256494C",
+      "field_id": "salt",
+      "field_name": "密码Salt",
+      "description": "UCenterDiscuz 密码加盐值salt"},
+    {
+      "id": "DA9DFA02",
+      "field_id": "plate_no",
+      "field_name": "车牌号",
+      "description": "机动车号牌号码"},
+    {
+      "id": "E97EBD78",
+      "field_id": "vin",
+      "field_name": "车架号",
+      "description": "车辆识别代号车架号"},
+    {
+      "id": "C4360F8B",
+      "field_id": "engine_no",
+      "field_name": "发动机号",
+      "description": "机动车发动机号"},
+    {
+      "id": "98882F5A",
+      "field_id": "other_1",
+      "field_name": "其他字段1来源含义未明确",
+      "description": "其他字段1来源含义未明确 DEPRECATED 禁止新用"},
+    {
+      "id": "1FFA495A",
+      "field_id": "qq",
+      "field_name": "QQ号已废弃",
+      "description": "已废弃字段仅历史索引data_0041004500590068在用新导入建议使用 qq_id"},
+    {
+      "id": "20A0B87A",
+      "field_id": "other_2",
+      "field_name": "其他字段2来源含义未明确",
+      "description": "其他字段2来源含义未明确 DEPRECATED 禁止新用"},
+    {
+      "id": "10AF0CBE",
+      "field_id": "password",
+      "field_name": "密码字段历史归档原始值",
+      "description": "密码字段历史归档原始值"},
+    {
+      "id": "D63D3268",
+      "field_id": "x_670b73ff",
+      "field_name": "制造厂名称",
+      "description": "制造厂名称"},
+    {
+      "id": "1D1D3798",
+      "field_id": "x_d28fa80b",
+      "field_name": "出厂日期",
+      "description": "出厂日期"},
+    {
+      "id": "94FE1E91",
+      "field_id": "x_a7d7e5a6",
+      "field_name": "品牌",
+      "description": "品牌"},
+    {
+      "id": "3A9F4962",
+      "field_id": "x_2d829da7",
+      "field_name": "银行类别",
+      "description": "银行类别"},
+    {
+      "id": "F9EFEFF5",
+      "field_id": "x_34943c40",
+      "field_name": "金额",
+      "description": "金额"},
+    {
+      "id": "E2687ED4",
+      "field_id": "sms_content",
+      "field_name": "短信内容",
+      "description": "短信内容"},
+    {
+      "id": "325642A9",
+      "field_id": "arrears_status",
+      "field_name": "欠费状态",
+      "description": "欠费状态"},
+    {
+      "id": "8E3F9136",
+      "field_id": "createtime",
+      "field_name": "创建时间createtime",
+      "description": "创建时间createtime"},
+    {
+      "id": "21425E81",
+      "field_id": "cnname",
+      "field_name": "中文名cnname",
+      "description": "中文名cnname"},
+    {
+      "id": "1B170DC3",
+      "field_id": "vehicle_type",
+      "field_name": "车辆类型",
+      "description": "机动车类型如轻便二轮摩托车"},
+    {
+      "id": "87760306",
+      "field_id": "vehicle_color",
+      "field_name": "车身颜色",
+      "description": "机动车车身颜色"},
+    {
+      "id": "EF12B0A1",
+      "field_id": "use_nature",
+      "field_name": "使用性质",
+      "description": "机动车使用性质营运非营运"},
+    {
+      "id": "2A7BACDE",
+      "field_id": "reg_date",
+      "field_name": "登记日期",
+      "description": "机动车登记日期"},
+    {
+      "id": "D19C6600",
+      "field_id": "vehicle_status",
+      "field_name": "车辆状态",
+      "description": "机动车状态正常注销等"},
+    {
+      "id": "903EE7C8",
+      "field_id": "community_id",
+      "field_name": "社区账号ID",
+      "description": "微信开放社区账号IDsi_ 前缀"},
+    {
+      "id": "255E610B",
+      "field_id": "follow_list",
+      "field_name": "关注列表",
+      "description": "关注的公众号话题ID列表分隔原始值"},
+    {
+      "id": "03F2577C",
+      "field_id": "class_info",
+      "field_name": "班级信息",
+      "description": "就读年级班级如高中三年级04班"},
+    {
+      "id": "76D310CC",
+      "field_id": "postal_code",
+      "field_name": "邮政编码",
+      "description": "邮政编码"},
+    {
+      "id": "2E12D1B2",
+      "field_id": "job_location",
+      "field_name": "意向工作城市",
+      "description": "求职意向工作城市"},
+    {
+      "id": "FF4A1B7F",
+      "field_id": "annual_salary",
+      "field_name": "期望年薪",
+      "description": "求职期望年薪区间原始值"},
+    {
+      "id": "1A368C56",
+      "field_id": "monthly_salary",
+      "field_name": "期望月薪",
+      "description": "求职期望月薪区间原始值"},
+    {
+      "id": "CCB91FA1",
+      "field_id": "work_years",
+      "field_name": "工作年限",
+      "description": "工作年限如五年以上"},
+    {
+      "id": "82346A41",
+      "field_id": "job_category",
+      "field_name": "职位类别",
+      "description": "求职职位职能类别"},
+    {
+      "id": "D8729327",
+      "field_id": "reg_authority",
+      "field_name": "登记机关",
+      "description": "工商登记机关"},
+    {
+      "id": "569BF1D3",
+      "field_id": "company_type",
+      "field_name": "企业类型",
+      "description": "企业登记类型个体工商户私营企业等"},
+    {
+      "id": "0C23EF64",
+      "field_id": "est_date",
+      "field_name": "成立日期",
+      "description": "企业成立登记日期"},
+    {
+      "id": "B18BAEC7",
+      "field_id": "reg_capital",
+      "field_name": "注册资本",
+      "description": "企业注册资本原始值"},
+    {
+      "id": "8D35A3C3",
+      "field_id": "biz_status",
+      "field_name": "经营状态",
+      "description": "企业经营状态存续注销等"},
+    {
+      "id": "7BFE98A8",
+      "field_id": "approval_date",
+      "field_name": "核准日期",
+      "description": "工商核准日期"},
+    {
+      "id": "CFB778D5",
+      "field_id": "staff_count",
+      "field_name": "员工人数",
+      "description": "企业从业员工人数"},
+    {
+      "id": "4E616539",
+      "field_id": "legal_representative",
+      "field_name": "法人代表",
+      "description": "企业法定代表人姓名"},
+    {
+      "id": "DBC941C7",
+      "field_id": "main_products",
+      "field_name": "主营产品",
+      "description": "企业主营产品分隔"},
+    {
+      "id": "BF93F435",
+      "field_id": "biz_model",
+      "field_name": "经营模式",
+      "description": "企业经营模式生产厂家经销批发等"},
+    {
+      "id": "1B3603FE",
+      "field_id": "company_intro",
+      "field_name": "公司简介",
+      "description": "公司简介文本"},
+    {
+      "id": "30C79979",
+      "field_id": "geo_lat",
+      "field_name": "纬度",
+      "description": "地址纬度坐标"},
+    {
+      "id": "643E9956",
+      "field_id": "geo_lon",
+      "field_name": "经度",
+      "description": "地址经度坐标"},
+    {
+      "id": "B9AD195B",
+      "field_id": "mobile_other",
+      "field_name": "其他类型号码",
+      "description": "混在号码字段中的非手机号类型号码固定电话等用于区分展示"},
+    {
+      "id": "609FCDEC",
+      "field_id": "imei",
+      "field_name": "IMEI",
+      "description": "设备国际移动识别码与手机号绑定的设备标识同一手机号可对应多条换机记录"},
+    {
+      "id": "8A98D48C",
+      "field_id": "bank_card",
+      "field_name": "银行卡号",
+      "description": "银行卡号"},
+    {
+      "id": "BA8F9F3A",
+      "field_id": "bank_card_type",
+      "field_name": "卡类型",
+      "description": "卡类型"},
+    {
+      "id": "ECE74187",
+      "field_id": "bank_card_location",
+      "field_name": "卡归属地",
+      "description": "卡归属地"},
+    {
+      "id": "DF7ED266",
+      "field_id": "wei_bo_id",
+      "field_name": "微博ID",
+      "description": "微博ID"},
+    {
+      "id": "434553DD",
+      "field_id": "uid16",
+      "field_name": "16位UID",
+      "description": "16位UID与手机号绑定的平台用户标识"},
+    {
+      "id": "63819170",
+      "field_id": "loan_time",
+      "field_name": "放款时间",
+      "description": "网贷放款时间格式 YYYY-MM-DD HH:MM:SS"},
+    {
+      "id": "0C043059",
+      "field_id": "loan_amount",
+      "field_name": "合同金额",
+      "description": "网贷合同金额元原始字符串保留"},
+    {
+      "id": "3C670387",
+      "field_id": "bank_name",
+      "field_name": "开户行名",
+      "description": "收款账户开户行名称"},
+    {
+      "id": "B2A2AA85",
+      "field_id": "bank_card_repay",
+      "field_name": "还款银行卡号",
+      "description": "还款账户银行账号"},
+    {
+      "id": "254A5744",
+      "field_id": "bank_name_repay",
+      "field_name": "还款开户行名",
+      "description": "还款账户开户行名称"},
+    {
+      "id": "3A81EDAB",
+      "field_id": "ip_location",
+      "field_name": "IP归属地",
+      "description": "IP 归属地登录操作来源地省市级"},
+    {
+      "id": "F15CFB86",
+      "field_id": "order_no",
+      "field_name": "订单号",
+      "description": "订单编号"},
+    {
+      "id": "4F516ACB",
+      "field_id": "phone_other",
+      "field_name": "其他电话",
+      "description": "同一主体的附加电话多个以分号连接"},
+    {
+      "id": "89830689",
+      "field_id": "account_reg_date",
+      "field_name": "账号注册日期",
+      "description": "账号注册日期A 组源列注册日期形如 YYYY-MM-DD"},
+    {
+      "id": "7C50653A",
+      "field_id": "account_reg_time",
+      "field_name": "账号注册时间",
+      "description": "账号注册时间A 组源列注册时间形如 HH:MM:SS"},
+    {
+      "id": "E8CE470D",
+      "field_id": "service_plan",
+      "field_name": "套餐",
+      "description": "资费套餐服务计划名称运营商侧"},
+    {
+      "id": "EA1FC092",
+      "field_id": "nation",
+      "field_name": "民族",
+      "description": "民族"},
+    {
+      "id": "211083C6",
+      "field_id": "policy_no",
+      "field_name": "保单号",
+      "description": "保单号投保单号合同号"},
+    {
+      "id": "19D8F2DA",
+      "field_id": "policy_type",
+      "field_name": "险种",
+      "description": "险种名称险种代码产品名称"},
+    {
+      "id": "E0D80D1F",
+      "field_id": "channel",
+      "field_name": "渠道",
+      "description": "业务渠道销售方式交易类别"},
+    {
+      "id": "7AF27B0F",
+      "field_id": "premium",
+      "field_name": "保费",
+      "description": "保险费首年保费标准保费"},
+    {
+      "id": "2006D4F5",
+      "field_id": "insured_amount",
+      "field_name": "保额",
+      "description": "保险金额基本保额风险保额"},
+    {
+      "id": "06E8329A",
+      "field_id": "commission",
+      "field_name": "佣金与手续费",
+      "description": "佣金手续费代理费服务费"},
+    {
+      "id": "A441F528",
+      "field_id": "salary",
+      "field_name": "工资薪酬",
+      "description": "工资薪酬应发实发"},
+    {
+      "id": "9D0167F6",
+      "field_id": "bonus",
+      "field_name": "奖金津贴",
+      "description": "奖金津贴补贴绩效"},
+    {
+      "id": "599FA432",
+      "field_id": "amount_other",
+      "field_name": "其他金额",
+      "description": "未能归类的金额比率份数等数值列兜底保证不丢列"},
+    {
+      "id": "8C00E309",
+      "field_id": "recharge",
+      "field_name": "充值金额",
+      "description": "博彩彩票平台会员充值额度或存款总额用户裁决 2026-10-13 新增"},
+    {
+      "id": "B47D2F2A",
+      "field_id": "balance",
+      "field_name": "账户余额",
+      "description": "博彩彩票平台会员账户余额用户裁决 2026-10-13 新增"},
+    {
+      "id": "C230CB8A",
+      "field_id": "title_series",
+      "field_name": "职称系列",
+      "description": "职称评审系列专业名称如 快递工程"},
+    {
+      "id": "B808E19A",
+      "field_id": "title_name",
+      "field_name": "资格名称",
+      "description": "取得的专业技术资格职称名称"},
+    {
+      "id": "84A8C976",
+      "field_id": "review_date",
+      "field_name": "评审时间",
+      "description": "职称评审通过时间"},
+    {
+      "id": "D517DB9A",
+      "field_id": "cert_no",
+      "field_name": "证书编号",
+      "description": "资格证书编号"},
+    {
+      "id": "F58F8843",
+      "field_id": "review_committee",
+      "field_name": "评审委员会",
+      "description": "职称评审委员会名称"},
+    {
+      "id": "C5EADAB8",
+      "field_id": "verify_code",
+      "field_name": "在线验证码",
+      "description": "证书在线查验验证码"},
+    {
+      "id": "60C3C9F8",
+      "field_id": "publish_doc_no",
+      "field_name": "公布文号",
+      "description": "职称结果公布文号"},
+    {
+      "id": "5D941746",
+      "field_id": "mobile",
+      "field_name": "手机号",
+      "description": "手机号"},
+    {
+      "id": "9701F992",
+      "field_id": "x_08fdaf53",
+      "field_name": "企业中文名",
+      "description": "企业中文名"},
+    {
+      "id": "A7A633B9",
+      "field_id": "x_fb69b1ae",
+      "field_name": "住所",
+      "description": "住所"},
+    {
+      "id": "F59AB3D4",
+      "field_id": "x_7b4fbd55",
+      "field_name": "负责人证件名称",
+      "description": "负责人证件名称"},
+    {
+      "id": "34B63A2C",
+      "field_id": "x_f36a7ee9",
+      "field_name": "经营者姓名",
+      "description": "经营者姓名"},
+    {
+      "id": "0E95AA76",
+      "field_id": "x_2eb3b031",
+      "field_name": "经营场所",
+      "description": "经营场所"},
+    {
+      "id": "976977B4",
+      "field_id": "x_67cabae5",
+      "field_name": "与户主关系",
+      "description": "与户主关系"},
+    {
+      "id": "981B6E08",
+      "field_id": "publish_date",
+      "field_name": "公布时间",
+      "description": "职称结果公布时间"},
+    {
+      "id": "8C1B4580",
+      "field_id": "vehicle_brand",
+      "field_name": "车辆品牌",
+      "description": "机动车品牌源列 BRAND"},
+    {
+      "id": "D41D7969",
+      "field_id": "vehicle_series",
+      "field_name": "车系",
+      "description": "机动车车系"},
+    {
+      "id": "E33A61F5",
+      "field_id": "vehicle_model",
+      "field_name": "车型",
+      "description": "机动车销售车型"},
+    {
+      "id": "8134CE86",
+      "field_id": "vehicle_config",
+      "field_name": "车辆配置",
+      "description": "机动车配置版本"},
+    {
+      "id": "9E3C2721",
+      "field_id": "court",
+      "field_name": "执行法院",
+      "description": "法院执行案件承办法院"},
+    {
+      "id": "6061D3F4",
+      "field_id": "case_no",
+      "field_name": "案号",
+      "description": "法院执行案件案号"},
+    {
+      "id": "01A6764D",
+      "field_id": "doc_no",
+      "field_name": "执行依据文号",
+      "description": "法院执行依据判决裁定文号"},
+    {
+      "id": "A36F68C6",
+      "field_id": "case_time",
+      "field_name": "立案时间",
+      "description": "法院执行案件立案时间"},
+    {
+      "id": "52DCAB21",
+      "field_id": "record_type",
+      "field_name": "记录类型",
+      "description": "法院名单类型被执行人  限制消费人员"},
+    {
+      "id": "634B79FB",
+      "field_id": "final_date",
+      "field_name": "结案日期",
+      "description": "法院执行案件结案终本日期"},
+    {
+      "id": "F96FE285",
+      "field_id": "unpaid_amount",
+      "field_name": "未履行金额",
+      "description": "法院执行案件未履行金额"},
+    {
+      "id": "307B76A8",
+      "field_id": "exec_target",
+      "field_name": "执行标的",
+      "description": "法院执行案件执行标的"},
+    {
+      "id": "AE106C84",
+      "field_id": "publish_time",
+      "field_name": "发布日期",
+      "description": "法院名单发布日期"},
+    {
+      "id": "7EB2341A",
+      "field_id": "stat_time",
+      "field_name": "户籍统计时间",
+      "description": "户籍数据统计时间源列统计时间形如 20160105 11:19:58"},
+    {
+      "id": "12FDF820",
+      "field_id": "cur_city",
+      "field_name": "现居城市",
+      "description": "现居地址-市级源列现居地址市"},
+    {
+      "id": "02C04892",
+      "field_id": "cur_town",
+      "field_name": "现居乡镇",
+      "description": "现居地址-乡镇源列现居地址乡"},
+    {
+      "id": "5F3A4A8E",
+      "field_id": "cur_village",
+      "field_name": "现居村",
+      "description": "现居地址-村源列现居地址村"},
+    {
+      "id": "19444997",
+      "field_id": "prof",
+      "field_name": "职业prof",
+      "description": "职业prof"},
+    {
+      "id": "5A25698D",
+      "field_id": "unit_type",
+      "field_name": "机构类型",
+      "description": "机构类型村民委员会居民委员会等"},
+    {
+      "id": "A386C8B1",
+      "field_id": "org_name",
+      "field_name": "组织名称",
+      "description": "组织机构全称源列组织名称"},
+    {
+      "id": "43BC9CAB",
+      "field_id": "police_no",
+      "field_name": "警号",
+      "description": "警务人员警号源列YHM11-12 位数字不等于登录账号故不复用 username"},
+    {
+      "id": "90721973",
+      "field_id": "edegree",
+      "field_name": "学历edegree",
+      "description": "学历edegree"},
+    {
+      "id": "645CD3ED",
+      "field_id": "introduction",
+      "field_name": "introduction",
+      "description": "introduction"},
+    {
+      "id": "061EDAEC",
+      "field_id": "chain",
+      "field_name": "chain",
+      "description": "chain"},
+    {
+      "id": "002E5D6B",
+      "field_id": "chain_node",
+      "field_name": "chain_node",
+      "description": "chain_node"},
+    {
+      "id": "630FB026",
+      "field_id": "product_node",
+      "field_name": "product_node",
+      "description": "product_node"},
+    {
+      "id": "E03E3D27",
+      "field_id": "business_start",
+      "field_name": "营业期限起",
+      "description": "营业期限起始日期"},
+    {
+      "id": "8ACFC4B4",
+      "field_id": "business_end",
+      "field_name": "营业期限止",
+      "description": "营业期限截止日期"},
+    {
+      "id": "575A10EB",
+      "field_id": "profit",
+      "field_name": "利润",
+      "description": "利润带单位的可读文本"},
+    {
+      "id": "B143E502",
+      "field_id": "tag",
+      "field_name": "tag",
+      "description": "tag"},
+    {
+      "id": "177E474A",
+      "field_id": "raw_tag",
+      "field_name": "企业标签",
+      "description": "企业标签可读文本如高新技术企业"},
+    {
+      "id": "769D9729",
+      "field_id": "reg_capital_currency",
+      "field_name": "注册资本币种",
+      "description": "注册资本的币种如人民币元"},
+    {
+      "id": "78CEA0B8",
+      "field_id": "business_scope",
+      "field_name": "经营范围",
+      "description": "企业经营范围"},
+    {
+      "id": "501D9A85",
+      "field_id": "shareholder",
+      "field_name": "shareholder",
+      "description": "shareholder"},
+    {
+      "id": "AB0B8246",
+      "field_id": "professional_title",
+      "field_name": "professional_title",
+      "description": "professional_title"},
+    {
+      "id": "99B01F42",
+      "field_id": "subject",
+      "field_name": "subject",
+      "description": "subject"},
+    {
+      "id": "CF4E6176",
+      "field_id": "research_field",
+      "field_name": "research_field",
+      "description": "research_field"},
+    {
+      "id": "F1BA20D5",
+      "field_id": "personal_experience",
+      "field_name": "personal_experience",
+      "description": "personal_experience"},
+    {
+      "id": "2ED774EB",
+      "field_id": "award_experience",
+      "field_name": "award_experience",
+      "description": "award_experience"},
+    {
+      "id": "49C9A48E",
+      "field_id": "paper",
+      "field_name": "paper",
+      "description": "paper"},
+    {
+      "id": "29B796AC",
+      "field_id": "tech_achievement",
+      "field_name": "tech_achievement",
+      "description": "tech_achievement"},
+    {
+      "id": "A048EB97",
+      "field_id": "email_other",
+      "field_name": "其他邮箱",
+      "description": "同一条记录里第 2 个及以后的邮箱多个用  连接"},
+    {
+      "id": "A1B80C5E",
+      "field_id": "fax",
+      "field_name": "传真",
+      "description": "传真号码"},
+    {
+      "id": "AA4F3045",
+      "field_id": "remark",
+      "field_name": "备注",
+      "description": "备注自由文本"},
+    {
+      "id": "DEE6161B",
+      "field_id": "revenue",
+      "field_name": "营收",
+      "description": "营收"},
+    {
+      "id": "41F4AC82",
+      "field_id": "record_date",
+      "field_name": "record_date",
+      "description": "record_date"},
+    {
+      "id": "CD2D9BE5",
+      "field_id": "workplace",
+      "field_name": "workplace",
+      "description": "workplace"},
+    {
+      "id": "4610B977",
+      "field_id": "big_source",
+      "field_name": "BIG_SOURCE",
+      "description": "BIG_SOURCE"},
+    {
+      "id": "5DEA8A32",
+      "field_id": "identity_type",
+      "field_name": "IDENTITY_TYPE",
+      "description": "IDENTITY_TYPE"},
+    {
+      "id": "D4C3675C",
+      "field_id": "src_address",
+      "field_name": "SRC_ADDRESS",
+      "description": "SRC_ADDRESS"},
+    {
+      "id": "C2E005BC",
+      "field_id": "x_ed9f6d4d",
+      "field_name": "类别",
+      "description": "类别"},
+    {
+      "id": "F950D073",
+      "field_id": "x_f3ea6d34",
+      "field_name": "操作",
+      "description": "操作"},
+    {
+      "id": "35722D65",
+      "field_id": "x_64066429",
+      "field_name": "安徽省芜湖市无为市石涧镇柴林村民委员会",
+      "description": "安徽省芜湖市无为市石涧镇柴林村民委员会"},
+    {
+      "id": "4803BBD6",
+      "field_id": "x_95e19f5e",
+      "field_name": "安徽省芜湖市繁昌县繁阳镇范马村村民委员会",
+      "description": "安徽省芜湖市繁昌县繁阳镇范马村村民委员会"},
+    {
+      "id": "BBD1217E",
+      "field_id": "id_card_masked",
+      "field_name": "掩码身份证",
+      "description": "前10位4星号后4位 的掩码身份证合法形态非坏值"},
+    {
+      "id": "031D1A89",
+      "field_id": "order_amount",
+      "field_name": "订单金额",
+      "description": "订单总金额"},
+    {
+      "id": "0EE04CF3",
+      "field_id": "order_state",
+      "field_name": "订单状态",
+      "description": "订单状态如已完成"},
+    {
+      "id": "72EA99C4",
+      "field_id": "tracking_no",
+      "field_name": "快递单号",
+      "description": "快递物流运单号"},
+    {
+      "id": "A8E2DA37",
+      "field_id": "ship_time",
+      "field_name": "发货时间",
+      "description": "订单发货时间"},
+    {
+      "id": "CAB0E033",
+      "field_id": "pay_time",
+      "field_name": "支付时间",
+      "description": "订单支付时间"},
+    {
+      "id": "A17821CF",
+      "field_id": "person_identity",
+      "field_name": "个人身份",
+      "description": "工人干部无其它"},
+    {
+      "id": "C2BDBC86",
+      "field_id": "order_date",
+      "field_name": "订单日期order_date",
+      "description": "订单日期order_date"},
+    {
+      "id": "D6C65681",
+      "field_id": "goods",
+      "field_name": "商品goods",
+      "description": "商品goods"},
+    {
+      "id": "4E83D01E",
+      "field_id": "data_avatarurl",
+      "field_name": "头像链接data_avatarurl",
+      "description": "头像链接data_avatarurl"},
+    {
+      "id": "B3DE29E8",
+      "field_id": "data_group_state",
+      "field_name": "拼团状态data_group_state",
+      "description": "拼团状态data_group_state"},
+    {
+      "id": "81C1CAA1",
+      "field_id": "data_front_end_time",
+      "field_name": "定金结束时间data_front_end_time",
+      "description": "定金结束时间data_front_end_time"},
+    {
+      "id": "28B149F4",
+      "field_id": "data_tail_start_time",
+      "field_name": "尾款开始时间data_tail_start_time",
+      "description": "尾款开始时间data_tail_start_time"},
+    {
+      "id": "EA40F24A",
+      "field_id": "data_tail_end_time",
+      "field_name": "尾款结束时间data_tail_end_time",
+      "description": "尾款结束时间data_tail_end_time"},
+    {
+      "id": "C1C53AE6",
+      "field_id": "data_remark_image_urls",
+      "field_name": "备注图片链接data_remark_image_urls",
+      "description": "备注图片链接data_remark_image_urls"},
+    {
+      "id": "DAD7DFB2",
+      "field_id": "data_tail_pay_time",
+      "field_name": "尾款支付时间data_tail_pay_time",
+      "description": "尾款支付时间data_tail_pay_time"},
+    {
+      "id": "FB07689F",
+      "field_id": "intl_phone",
+      "field_name": "境外电话",
+      "description": "非大陆号码原样保留台湾9 位疑为去掉前导 0 的台湾手机8 位疑为新加坡香港"},
+    {
+      "id": "C088A335",
+      "field_id": "tw_id_no",
+      "field_name": "台湾身份证号",
+      "description": "台湾身份证字号1 个字母9 位数字"},
+    {
+      "id": "86659E29",
+      "field_id": "cp",
+      "field_name": "车辆厂牌cp",
+      "description": "车辆厂牌cp"},
+    {
+      "id": "C9B62B33",
+      "field_id": "zt",
+      "field_name": "状态zt",
+      "description": "状态zt"},
+    {
+      "id": "1D14538C",
+      "field_id": "x_5f14652e",
+      "field_name": "户型",
+      "description": "户型"},
+    {
+      "id": "B79E314E",
+      "field_id": "x_c6b9a8cf",
+      "field_name": "付款方式",
+      "description": "付款方式"},
+    {
+      "id": "1D27A2B8",
+      "field_id": "x_105d6502",
+      "field_name": "芬腾生活旗舰店",
+      "description": "芬腾生活旗舰店"},
+    {
+      "id": "C86A626A",
+      "field_id": "f_1",
+      "field_name": "第1剂次接种时间",
+      "description": "第1剂次接种时间"},
+    {
+      "id": "233FD6CE",
+      "field_id": "f_2",
+      "field_name": "第2剂次接种时间",
+      "description": "第2剂次接种时间"},
+    {
+      "id": "680F2EFF",
+      "field_id": "f_3",
+      "field_name": "第3剂次接种时间",
+      "description": "第3剂次接种时间"},
+    {
+      "id": "923268D1",
+      "field_id": "x_77c64529",
+      "field_name": "统计时间",
+      "description": "统计时间"},
+    {
+      "id": "CD0E8CB2",
+      "field_id": "x_af44cf50",
+      "field_name": "编码编号",
+      "description": "编码编号"},
+    {
+      "id": "5CBCE971",
+      "field_id": "x_500d9eb9",
+      "field_name": "用户姓名",
+      "description": "用户姓名"},
+    {
+      "id": "0C007B1E",
+      "field_id": "x_05d327e6",
+      "field_name": "学生姓名",
+      "description": "学生姓名"},
+    {
+      "id": "BDC860E0",
+      "field_id": "x_cd2d0613",
+      "field_name": "学生年级",
+      "description": "学生年级"},
+    {
+      "id": "889C2149",
+      "field_id": "x_4ff98b0a",
+      "field_name": "班级名称",
+      "description": "班级名称"},
+    {
+      "id": "903F8E67",
+      "field_id": "x_dbc78236",
+      "field_name": "院系名称",
+      "description": "院系名称"},
+    {
+      "id": "1D998E06",
+      "field_id": "x_cec3af3e",
+      "field_name": "省份城市",
+      "description": "省份城市"},
+    {
+      "id": "AFE5C847",
+      "field_id": "x_b623cd18",
+      "field_name": "行业关键词",
+      "description": "行业关键词"},
+    {
+      "id": "6A553777",
+      "field_id": "house_no",
+      "field_name": "房号",
+      "description": "房屋房号"},
+    {
+      "id": "D9678835",
+      "field_id": "house_layout",
+      "field_name": "户型格局",
+      "description": "户型格局形如 322"},
+    {
+      "id": "9BEA86AC",
+      "field_id": "house_area",
+      "field_name": "房屋面积",
+      "description": "房屋面积单位平方米"},
+    {
+      "id": "9868B706",
+      "field_id": "building_no",
+      "field_name": "楼栋",
+      "description": "楼栋号"},
+    {
+      "id": "C231FDAA",
+      "field_id": "x_b396d5ab",
+      "field_name": "暂停参保日期",
+      "description": "暂停参保日期"},
+    {
+      "id": "DA6A8E91",
+      "field_id": "x_8abd1f95",
+      "field_name": "开始参保日期",
+      "description": "开始参保日期"},
+    {
+      "id": "89647C5F",
+      "field_id": "site",
+      "field_name": "拼接地址信息",
+      "description": "台湾户籍表 site 列出生日期年龄地址邮编等用冒号拼成的一串原样保留未拆分"},
+    {
+      "id": "1C98D9DE",
+      "field_id": "name_other",
+      "field_name": "其他姓名",
+      "description": "同一行的第二第三个人名联系人共有人等"},
+    {
+      "id": "CC27D153",
+      "field_id": "agent_name",
+      "field_name": "经纪人姓名",
+      "description": "经纪人姓名"},
+    {
+      "id": "D7F5C8B2",
+      "field_id": "x_0170f2fd",
+      "field_name": "使用人",
+      "description": "使用人"},
+    {
+      "id": "21ECAD7E",
+      "field_id": "x_bf2fb315",
+      "field_name": "车牌号码",
+      "description": "车牌号码"},
+    {
+      "id": "599AB098",
+      "field_id": "type",
+      "field_name": "操作类型",
+      "description": "记录的类型工单数据中指流转动作"},
+    {
+      "id": "6429976B",
+      "field_id": "operatewebsit",
+      "field_name": "操作网点",
+      "description": "经办的服务网点或中心名称可能带网点编码"},
+    {
+      "id": "D6DFD462",
+      "field_id": "workerorderstatus",
+      "field_name": "工单状态",
+      "description": "工单所处的处理环节"},
+    {
+      "id": "86AE2CD6",
+      "field_id": "workerordertype",
+      "field_name": "工单类型",
+      "description": "工单业务类别"},
+    {
+      "id": "205D6BFB",
+      "field_id": "feedback",
+      "field_name": "反馈结果",
+      "description": "工单的反馈短语"},
+    {
+      "id": "75B015BD",
+      "field_id": "notes",
+      "field_name": "附注",
+      "description": "记录附带的文字说明"},
+    {
+      "id": "C9A90A51",
+      "field_id": "returned_at",
+      "field_name": "退回时间",
+      "description": "记录被退回的时间"},
+    {
+      "id": "9D34CBF0",
+      "field_id": "scantime",
+      "field_name": "扫描时间scantime",
+      "description": "扫描时间scantime"},
+    {
+      "id": "AC6FC0AD",
+      "field_id": "bz",
+      "field_name": "备注bz",
+      "description": "备注bz"},
+    {
+      "id": "6AF1DAA0",
+      "field_id": "xtly",
+      "field_name": "系统来源xtly",
+      "description": "系统来源xtly"},
+    {
+      "id": "0D9AA193",
+      "field_id": "color",
+      "field_name": "颜色color",
+      "description": "颜色color"},
+    {
+      "id": "C892FD26",
+      "field_id": "scanmethod",
+      "field_name": "扫描方式scanmethod",
+      "description": "扫描方式scanmethod"},
+    {
+      "id": "3A5D29C4",
+      "field_id": "member_name",
+      "field_name": "会员姓名member_name",
+      "description": "会员姓名member_name"},
+    {
+      "id": "9FA8762A",
+      "field_id": "prov",
+      "field_name": "省份prov",
+      "description": "省份prov"},
+    {
+      "id": "F4074B38",
+      "field_id": "region",
+      "field_name": "地区region",
+      "description": "地区region"},
+    {
+      "id": "79557236",
+      "field_id": "sdate",
+      "field_name": "业务日期sdate",
+      "description": "业务日期sdate"},
+    {
+      "id": "75A35BDB",
+      "field_id": "cardname",
+      "field_name": "卡名称cardname",
+      "description": "卡名称cardname"},
+    {
+      "id": "AD223D61",
+      "field_id": "tenantid",
+      "field_name": "租户编号tenantid",
+      "description": "租户编号tenantid"},
+    {
+      "id": "485A47A9",
+      "field_id": "channelname",
+      "field_name": "渠道名称channelname",
+      "description": "渠道名称channelname"},
+    {
+      "id": "980671EF",
+      "field_id": "constellation",
+      "field_name": "星座constellation",
+      "description": "星座constellation"},
+    {
+      "id": "98FDCE8C",
+      "field_id": "headimgurl",
+      "field_name": "头像链接headimgurl",
+      "description": "头像链接headimgurl"},
+    {
+      "id": "2E210E8D",
+      "field_id": "citynm",
+      "field_name": "城市名称citynm",
+      "description": "城市名称citynm"},
+    {
+      "id": "CC2EE2FC",
+      "field_id": "bplace",
+      "field_name": "出生地bplace",
+      "description": "出生地bplace"},
+    {
+      "id": "EC950413",
+      "field_id": "hhplace",
+      "field_name": "户籍地hhplace",
+      "description": "户籍地hhplace"},
+    {
+      "id": "14854FA3",
+      "field_id": "query_string",
+      "field_name": "查询字符串query_string",
+      "description": "查询字符串query_string"},
+    {
+      "id": "7B84FB45",
+      "field_id": "marr",
+      "field_name": "婚姻状况marr",
+      "description": "婚姻状况marr"},
+    {
+      "id": "04DC8EBA",
+      "field_id": "avatar",
+      "field_name": "头像avatar",
+      "description": "头像avatar"},
+    {
+      "id": "49A3A4C3",
+      "field_id": "permanent_address",
+      "field_name": "常住地址permanent_address",
+      "description": "常住地址permanent_address"},
+    {
+      "id": "13D85EA5",
+      "field_id": "acceptdate",
+      "field_name": "受理日期acceptdate",
+      "description": "受理日期acceptdate"},
+    {
+      "id": "84C7B632",
+      "field_id": "duration",
+      "field_name": "有效期限duration",
+      "description": "有效期限duration"},
+    {
+      "id": "636E8CAD",
+      "field_id": "validdate",
+      "field_name": "有效期截止日validdate",
+      "description": "有效期截止日validdate"},
+    {
+      "id": "50E9837A",
+      "field_id": "recipient_name",
+      "field_name": "收件人姓名recipient_name",
+      "description": "收件人姓名recipient_name"},
+    {
+      "id": "96D186AF",
+      "field_id": "postman_name",
+      "field_name": "投递员姓名postman_name",
+      "description": "投递员姓名postman_name"},
+    {
+      "id": "88CF6312",
+      "field_id": "systemeditingdate",
+      "field_name": "系统编辑日期systemeditingdate",
+      "description": "系统编辑日期systemeditingdate"},
+    {
+      "id": "31FCEC0D",
+      "field_id": "time",
+      "field_name": "时间time",
+      "description": "时间time"},
+    {
+      "id": "CCB362B8",
+      "field_id": "regtime",
+      "field_name": "登记时间regtime",
+      "description": "登记时间regtime"},
+    {
+      "id": "E0EDE730",
+      "field_id": "cardtype",
+      "field_name": "卡类型cardtype",
+      "description": "卡类型cardtype"},
+    {
+      "id": "E21A3521",
+      "field_id": "hkdz",
+      "field_name": "户口地址hkdz",
+      "description": "户口地址hkdz"},
+    {
+      "id": "E67ED4E7",
+      "field_id": "open_day",
+      "field_name": "开户日期open_day",
+      "description": "开户日期open_day"},
+    {
+      "id": "535F6A01",
+      "field_id": "give_day",
+      "field_name": "发放日期give_day",
+      "description": "发放日期give_day"},
+    {
+      "id": "90370E82",
+      "field_id": "add",
+      "field_name": "地址add",
+      "description": "地址add"},
+    {
+      "id": "9827A9AA",
+      "field_id": "owner",
+      "field_name": "所有人owner",
+      "description": "所有人owner"},
+    {
+      "id": "D65D296F",
+      "field_id": "dwelling_place",
+      "field_name": "住所地dwelling_place",
+      "description": "住所地dwelling_place"},
+    {
+      "id": "A912DE5D",
+      "field_id": "manufacturer_model",
+      "field_name": "厂牌型号manufacturer_model",
+      "description": "厂牌型号manufacturer_model"},
+    {
+      "id": "24854FEB",
+      "field_id": "first_work_date",
+      "field_name": "首次参加工作日期",
+      "description": "首次参加工作日期"},
+    {
+      "id": "C035E943",
+      "field_id": "hukou_type",
+      "field_name": "户口性质",
+      "description": "户口性质"},
+    {
+      "id": "C869995A",
+      "field_id": "insured_person_type",
+      "field_name": "参保人员类型",
+      "description": "参保人员类型"},
+    {
+      "id": "A2EE3E0E",
+      "field_id": "hukou_district",
+      "field_name": "户籍行政区划",
+      "description": "户口所在行政区划名称或区划代码不是居住区县"},
+    {
+      "id": "14240CEA",
+      "field_id": "contact_name",
+      "field_name": "联系人姓名",
+      "description": "同一行的关联人联系人姓名"},
+    {
+      "id": "3EE81F6D",
+      "field_id": "contact_phone",
+      "field_name": "联系人电话",
+      "description": "联系人的电话非本人号码不占本人手机槽位"},
+    {
+      "id": "BE69FB1E",
+      "field_id": "hospital_1",
+      "field_name": "定点医院1",
+      "description": "医保定点医院 1"},
+    {
+      "id": "C4B190AC",
+      "field_id": "hospital_2",
+      "field_name": "定点医院2",
+      "description": "医保定点医院 2"},
+    {
+      "id": "0144BB4C",
+      "field_id": "hospital_3",
+      "field_name": "定点医院3",
+      "description": "医保定点医院 3"},
+    {
+      "id": "BCBD57DD",
+      "field_id": "hospital_4",
+      "field_name": "定点医院4",
+      "description": "医保定点医院 4"},
+    {
+      "id": "C9DE7189",
+      "field_id": "hospital_5",
+      "field_name": "定点医院5",
+      "description": "医保定点医院 5"},
+    {
+      "id": "70549650",
+      "field_id": "bank_account",
+      "field_name": "银行账户号",
+      "description": "非银行卡形态的账号存折号账户号银行卡号在 bank_card"},
+    {
+      "id": "F1FED761",
+      "field_id": "src_id",
+      "field_name": "来源编号",
+      "description": "本地来源字典ledger src_dict里的编号对应哪个源文件表与清洗规则版本用于整文件纠错重做"},
+    {
+      "id": "9A3A6141",
+      "field_id": "other_id_no",
+      "field_name": "其他证件号",
+      "description": "非身份证证件号护照通行证等及未通过校验的身份证号原样保存类型见 id_type"},
+    {
+      "id": "425FE61B",
+      "field_id": "id_card_invalid",
+      "field_name": "校验未通过身份证号",
+      "description": "声明为身份证但校验位日期段位数不对的号原样保存不能当有效身份证号"},
+    {
+      "id": "E1507957",
+      "field_id": "passport_no",
+      "field_name": "护照号",
+      "description": "护照号码原样保存"},
+    {
+      "id": "3647A083",
+      "field_id": "hk_macao_permit_no",
+      "field_name": "港澳通行证号",
+      "description": "港澳居民来往内地通行证号码原样保存"},
+    {
+      "id": "8CB7FEE1",
+      "field_id": "hk_macao_id_no",
+      "field_name": "港澳身份证号",
+      "description": "香港澳门居民身份证号码原样保存"},
+    {
+      "id": "A19D3BEF",
+      "field_id": "foreigner_permit_no",
+      "field_name": "外国人永居证号",
+      "description": "外国人永久居留身份证号码原样保存"},
+    {
+      "id": "FEA244DB",
+      "field_id": "residence_permit_no",
+      "field_name": "港澳台居住证号",
+      "description": "港澳台居民居住证号码原样保存"},
+    {
+      "id": "87B30197",
+      "field_id": "related_mobile",
+      "field_name": "关联手机号",
+      "description": "被关联的一方数据主人的手机号同一行里的人是与其有关联关系的人"},
+    {
+      "id": "E8836F9D",
+      "field_id": "related_info",
+      "field_name": "关联信息",
+      "description": "被关联一方带的说明如同校同学的学校"},
+    {
+      "id": "B3E53F63",
+      "field_id": "x_9a2dba3c",
+      "field_name": "支付",
+      "description": "支付"},
+    {
+      "id": "2F56A41E",
+      "field_id": "store_name",
+      "field_name": "门店名称",
+      "description": "门店名称"},
+    {
+      "id": "97C7CF78",
+      "field_id": "created_at",
+      "field_name": "创建时间",
+      "description": "创建时间"},
+    {
+      "id": "A1C677E5",
+      "field_id": "updated_at",
+      "field_name": "更新时间",
+      "description": "更新时间"},
+    {
+      "id": "71A5BF94",
+      "field_id": "product_spec",
+      "field_name": "商品规格",
+      "description": "商品规格"},
+    {
+      "id": "F511BA1C",
+      "field_id": "x_c81cfde5",
+      "field_name": "物流",
+      "description": "物流"},
+    {
+      "id": "A7DA6381",
+      "field_id": "delivery_note",
+      "field_name": "快递通知内容",
+      "description": "快递通知内容"},
+    {
+      "id": "A09BF3DA",
+      "field_id": "related_ref",
+      "field_name": "关联编号",
+      "description": "被关联的一方数据主人的编号10 位数字含义不明原样保留"},
+    {
+      "id": "2BE856D9",
+      "field_id": "relation",
+      "field_name": "关联关系",
+      "description": "与数据主人的关系标签如同事1"},
+    {
+      "id": "6C10CDDC",
+      "field_id": "x_e4e6cebb",
+      "field_name": "搬迁农户基本信息",
+      "description": "搬迁农户基本信息"},
+    {
+      "id": "887A915A",
+      "field_id": "x_00da3a6f",
+      "field_name": "安置点",
+      "description": "安置点"},
+    {
+      "id": "617ED757",
+      "field_id": "x_0ff85993",
+      "field_name": "贵宾姓名",
+      "description": "贵宾姓名"},
+    {
+      "id": "C07B3DD6",
+      "field_id": "x_ff24eaa4",
+      "field_name": "通信地址",
+      "description": "通信地址"},
+    {
+      "id": "7CCC6047",
+      "field_id": "x_25b04758",
+      "field_name": "开户银行",
+      "description": "开户银行"},
+    {
+      "id": "C71CDEF1",
+      "field_id": "loan_product",
+      "field_name": "贷款产品",
+      "description": "贷款产品"},
+    {
+      "id": "2379DB41",
+      "field_id": "x_821f93e8",
+      "field_name": "真实姓名",
+      "description": "真实姓名"},
+    {
+      "id": "70A06167",
+      "field_id": "x_ef64d8b7",
+      "field_name": "就诊医院",
+      "description": "就诊医院"},
+    {
+      "id": "A769937F",
+      "field_id": "x_3eba6397",
+      "field_name": "服务类型",
+      "description": "服务类型"},
+    {
+      "id": "11615A6E",
+      "field_id": "x_6251dfbb",
+      "field_name": "诊断类型",
+      "description": "诊断类型"},
+    {
+      "id": "D8A51309",
+      "field_id": "x_89b4aa63",
+      "field_name": "时间",
+      "description": "时间"},
+    {
+      "id": "41D2D0AC",
+      "field_id": "customer",
+      "field_name": "客户名称",
+      "description": "工单客户的姓名或单位名称"},
+    {
+      "id": "D211207E",
+      "field_id": "operator",
+      "field_name": "操作人",
+      "description": "执行该操作的人员或单位可能带账号编码"},
+    {
+      "id": "48385C5B",
+      "field_id": "archived_at",
+      "field_name": "归档时间",
+      "description": "记录被归档的时间"},
+    {
+      "id": "981F18D3",
+      "field_id": "last_login_time",
+      "field_name": "最后登录时间",
+      "description": "最后登录时间"},
+    {
+      "id": "77B9233E",
+      "field_id": "x_766b0a19",
+      "field_name": "安装日期",
+      "description": "安装日期"},
+    {
+      "id": "AF8E1114",
+      "field_id": "reg_no",
+      "field_name": "工商注册号",
+      "description": "工商注册号"},
+    {
+      "id": "74E9348A",
+      "field_id": "x_128f9f7f",
+      "field_name": "户籍地址",
+      "description": "户籍地址"},
+    {
+      "id": "F2B3DA0D",
+      "field_id": "street",
+      "field_name": "街道",
+      "description": "街道"},
+    {
+      "id": "FC9789A6",
+      "field_id": "product_name",
+      "field_name": "商品名称",
+      "description": "商品名称"},
+    {
+      "id": "04D7EDC2",
+      "field_id": "product_price",
+      "field_name": "商品价格",
+      "description": "商品价格"},
+    {
+      "id": "0C610725",
+      "field_id": "specification",
+      "field_name": "规格",
+      "description": "规格"},
+    {
+      "id": "CD626717",
+      "field_id": "x_e0f24e6d",
+      "field_name": "预约医院名称",
+      "description": "预约医院名称"},
+    {
+      "id": "5652CDCA",
+      "field_id": "x_96b865d2",
+      "field_name": "体检登记日期",
+      "description": "体检登记日期"},
+    {
+      "id": "C7A89F00",
+      "field_id": "x_5aba1b68",
+      "field_name": "健康证号",
+      "description": "健康证号"},
+    {
+      "id": "8CE95BCF",
+      "field_id": "x_fd0604e6",
+      "field_name": "发证日期",
+      "description": "发证日期"},
+    {
+      "id": "F9E21FC0",
+      "field_id": "x_ab75e129",
+      "field_name": "证书有效期范围",
+      "description": "证书有效期范围"},
+    {
+      "id": "663B08F5",
+      "field_id": "x_b70c2d28",
+      "field_name": "价格",
+      "description": "价格"},
+    {
+      "id": "CFD3C79D",
+      "field_id": "x_831a854d",
+      "field_name": "年级名称",
+      "description": "年级名称"},
+    {
+      "id": "075F84E5",
+      "field_id": "x_ac1459f0",
+      "field_name": "所属区域",
+      "description": "所属区域"},
+    {
+      "id": "4B807101",
+      "field_id": "x_f49ffe29",
+      "field_name": "计划运作区域",
+      "description": "计划运作区域"},
+    {
+      "id": "8EA13362",
+      "field_id": "shop_name",
+      "field_name": "店铺名称",
+      "description": "店铺名称"},
+    {
+      "id": "D1829F92",
+      "field_id": "input_date",
+      "field_name": "录入日期input_date",
+      "description": "录入日期input_date"},
+    {
+      "id": "B8B404F0",
+      "field_id": "update_date",
+      "field_name": "更新日期update_date",
+      "description": "更新日期update_date"},
+    {
+      "id": "79A765EE",
+      "field_id": "position",
+      "field_name": "职位position",
+      "description": "职位position"},
+    {
+      "id": "6C7CEB86",
+      "field_id": "relationship",
+      "field_name": "关系relationship",
+      "description": "关系relationship"},
+    {
+      "id": "146EE6D0",
+      "field_id": "data_message",
+      "field_name": "数据内容留言data_message",
+      "description": "数据内容留言data_message"},
+    {
+      "id": "BF585061",
+      "field_id": "work_place",
+      "field_name": "工作地点work_place",
+      "description": "工作地点work_place"},
+    {
+      "id": "C884C4A3",
+      "field_id": "contact",
+      "field_name": "联系人contact",
+      "description": "联系人contact"},
+    {
+      "id": "9481A851",
+      "field_id": "address1",
+      "field_name": "地址二address1",
+      "description": "地址二address1"},
+    {
+      "id": "11FD7AA6",
+      "field_id": "shippername",
+      "field_name": "发货人姓名shippername",
+      "description": "发货人姓名shippername"},
+    {
+      "id": "967FD7AF",
+      "field_id": "household_member_1",
+      "field_name": "家庭成员1与户主关系姓名身份证号",
+      "description": "家庭成员1与户主关系姓名身份证号"},
+    {
+      "id": "5A112F31",
+      "field_id": "household_member_2",
+      "field_name": "家庭成员2与户主关系姓名身份证号",
+      "description": "家庭成员2与户主关系姓名身份证号"},
+    {
+      "id": "380A725D",
+      "field_id": "household_member_3",
+      "field_name": "家庭成员3与户主关系姓名身份证号",
+      "description": "家庭成员3与户主关系姓名身份证号"},
+    {
+      "id": "CEAA8174",
+      "field_id": "household_member_4",
+      "field_name": "家庭成员4与户主关系姓名身份证号",
+      "description": "家庭成员4与户主关系姓名身份证号"},
+    {
+      "id": "2763E168",
+      "field_id": "department",
+      "field_name": "部门",
+      "description": "部门"},
+    {
+      "id": "F6D67222",
+      "field_id": "sms_time",
+      "field_name": "短信时间",
+      "description": "短信时间"},
+    {
+      "id": "C4BCF6F5",
+      "field_id": "country",
+      "field_name": "国家",
+      "description": "国家"},
+    {
+      "id": "29308604",
+      "field_id": "enterprisename",
+      "field_name": "企业名称enterprisename",
+      "description": "企业名称enterprisename"},
+    {
+      "id": "E8A53F97",
+      "field_id": "x_8ba46c43",
+      "field_name": "签名",
+      "description": "签名"},
+    {
+      "id": "0111D6FC",
+      "field_id": "send_time",
+      "field_name": "发送时间",
+      "description": "发送时间"},
+    {
+      "id": "3282D106",
+      "field_id": "x_d9dfbd20",
+      "field_name": "家长名字",
+      "description": "家长名字"},
+    {
+      "id": "4F048162",
+      "field_id": "marriage_reg_type",
+      "field_name": "婚姻登记类型",
+      "description": "婚姻登记类型"},
+    {
+      "id": "4A0CEC79",
+      "field_id": "x_84f7ecf3",
+      "field_name": "申报乡镇",
+      "description": "申报乡镇"},
+    {
+      "id": "89920F1E",
+      "field_id": "x_c2643175",
+      "field_name": "出生年月",
+      "description": "出生年月"},
+    {
+      "id": "B45643D2",
+      "field_id": "x_aa3fea58",
+      "field_name": "文化程度",
+      "description": "文化程度"},
+    {
+      "id": "0407C528",
+      "field_id": "x_f1a093b1",
+      "field_name": "原聘专业技术职务等级",
+      "description": "原聘专业技术职务等级"},
+    {
+      "id": "1E04B5E6",
+      "field_id": "x_12e81708",
+      "field_name": "专业技术职务",
+      "description": "专业技术职务"},
+    {
+      "id": "8D61AFA2",
+      "field_id": "x_ab4af620",
+      "field_name": "晋升专业技术职务等级",
+      "description": "晋升专业技术职务等级"},
+    {
+      "id": "E6D5C2A4",
+      "field_id": "x_23face71",
+      "field_name": "行政区划名称",
+      "description": "行政区划名称"},
+    {
+      "id": "5CB22708",
+      "field_id": "x_7bfb547b",
+      "field_name": "门店名称",
+      "description": "门店名称"},
+    {
+      "id": "42BED50A",
+      "field_id": "x_1b85c2e2",
+      "field_name": "售达方名称",
+      "description": "售达方名称"},
+    {
+      "id": "8A2BBDAD",
+      "field_id": "x_1598ece2",
+      "field_name": "财务联系人",
+      "description": "财务联系人"},
+    {
+      "id": "DFED1FDF",
+      "field_id": "x_5d7941a6",
+      "field_name": "开户银行所在省市",
+      "description": "开户银行所在省市"},
+    {
+      "id": "1EF556EA",
+      "field_id": "x_174b3d42",
+      "field_name": "支行 分理处",
+      "description": "支行 分理处"},
+    {
+      "id": "8E926572",
+      "field_id": "x_d1320b9b",
+      "field_name": "账户名称:收款单位",
+      "description": "账户名称:收款单位"},
+    {
+      "id": "D086AFE2",
+      "field_id": "industry_code",
+      "field_name": "行业代码",
+      "description": "行业代码"},
+    {
+      "id": "D9DF51A9",
+      "field_id": "paid_in_capital",
+      "field_name": "实缴资本",
+      "description": "实缴资本"},
+    {
+      "id": "E76CB59C",
+      "field_id": "business_term",
+      "field_name": "营业期限",
+      "description": "营业期限"},
+    {
+      "id": "8D2F188D",
+      "field_id": "community_name",
+      "field_name": "小区名称",
+      "description": "小区名称"},
+    {
+      "id": "715DFCB0",
+      "field_id": "parent_company",
+      "field_name": "母公司名称",
+      "description": "母公司名称"},
+    {
+      "id": "FD05EB09",
+      "field_id": "exam_content",
+      "field_name": "考试内容",
+      "description": "考试内容"},
+    {
+      "id": "336922DE",
+      "field_id": "program_duration",
+      "field_name": "年制",
+      "description": "年制"},
+    {
+      "id": "6FACE58E",
+      "field_id": "health_status",
+      "field_name": "身体状况",
+      "description": "身体状况"},
+    {
+      "id": "2D9E82B1",
+      "field_id": "work_start_date",
+      "field_name": "工作时间",
+      "description": "工作时间"},
+    {
+      "id": "9F3F75D9",
+      "field_id": "study_mode",
+      "field_name": "学习形式",
+      "description": "学习形式"},
+    {
+      "id": "E993E3E9",
+      "field_id": "confirm_method",
+      "field_name": "确认方式",
+      "description": "确认方式"},
+    {
+      "id": "664DC6FD",
+      "field_id": "x_7235cc5a",
+      "field_name": "食堂名称按许可证规范填写",
+      "description": "食堂名称按许可证规范填写"},
+    {
+      "id": "DB41CB49",
+      "field_id": "x_d9b8913f",
+      "field_name": "阳光厨房",
+      "description": "阳光厨房"},
+    {
+      "id": "D94F0F49",
+      "field_id": "x_2663ba46",
+      "field_name": "食品安全管理员",
+      "description": "食品安全管理员"},
+    {
+      "id": "76D42FE6",
+      "field_id": "x_033d555c",
+      "field_name": "日供餐次",
+      "description": "日供餐次"},
+    {
+      "id": "CC038CB1",
+      "field_id": "x_6a331940",
+      "field_name": "管理模式",
+      "description": "管理模式"},
+    {
+      "id": "330D3205",
+      "field_id": "x_a34e14e6",
+      "field_name": "统一配送公司全称",
+      "description": "统一配送公司全称"},
+    {
+      "id": "90865A56",
+      "field_id": "x_7477c06a",
+      "field_name": "采购模式",
+      "description": "采购模式"},
+    {
+      "id": "4A094D89",
+      "field_id": "x_0fd3b893",
+      "field_name": "县市区",
+      "description": "县市区"},
+    {
+      "id": "1A3241D3",
+      "field_id": "x_c638c6e4",
+      "field_name": "学校食堂名称按许可证名称填写",
+      "description": "学校食堂名称按许可证名称填写"},
+    {
+      "id": "539413DF",
+      "field_id": "x_76fe69ef",
+      "field_name": "乡镇街道",
+      "description": "乡镇街道"},
+    {
+      "id": "D1BFD472",
+      "field_id": "x_a72a21ac",
+      "field_name": "社区村居",
+      "description": "社区村居"},
+    {
+      "id": "A045F68E",
+      "field_id": "x_45f44866",
+      "field_name": "具体地址按许可证名称填写",
+      "description": "具体地址按许可证名称填写"},
+    {
+      "id": "860112EE",
+      "field_id": "x_8018ae83",
+      "field_name": "学校食堂幼儿园食堂",
+      "description": "学校食堂幼儿园食堂"},
+    {
+      "id": "E2E8EB87",
+      "field_id": "x_84b679d0",
+      "field_name": "学校幼儿园类型",
+      "description": "学校幼儿园类型"},
+    {
+      "id": "4BBF6B2D",
+      "field_id": "x_2d9549ce",
+      "field_name": "住所经营场所",
+      "description": "住所经营场所"},
+    {
+      "id": "9932A82F",
+      "field_id": "x_9cfcee3e",
+      "field_name": "行业门类",
+      "description": "行业门类"},
+    {
+      "id": "0D62A7A5",
+      "field_id": "x_b81d60e7",
+      "field_name": "联络员",
+      "description": "联络员"},
+    {
+      "id": "E7DE0573",
+      "field_id": "intime",
+      "field_name": "入库时间intime",
+      "description": "入库时间intime"},
+    {
+      "id": "A58268E2",
+      "field_id": "exammethod",
+      "field_name": "检查方法exammethod",
+      "description": "检查方法exammethod"},
+    {
+      "id": "2E141619",
+      "field_id": "opinions",
+      "field_name": "诊断意见opinions",
+      "description": "诊断意见opinions"},
+    {
+      "id": "F1FF6621",
+      "field_id": "sndsiteid",
+      "field_name": "送检机构sndsiteid",
+      "description": "送检机构sndsiteid"},
+    {
+      "id": "E9FE3D0A",
+      "field_id": "uname",
+      "field_name": "用户名称uname",
+      "description": "用户名称uname"},
+    {
+      "id": "FE279078",
+      "field_id": "fanwei",
+      "field_name": "经营范围fanwei",
+      "description": "经营范围fanwei"},
+    {
+      "id": "6FD8D402",
+      "field_id": "faren",
+      "field_name": "法人faren",
+      "description": "法人faren"},
+    {
+      "id": "C7F0DD10",
+      "field_id": "leixin",
+      "field_name": "企业类型leixin",
+      "description": "企业类型leixin"},
+    {
+      "id": "15F6ED89",
+      "field_id": "qcc_hangye",
+      "field_name": "企查查行业qcc_hangye",
+      "description": "企查查行业qcc_hangye"},
+    {
+      "id": "2E2B45EE",
+      "field_id": "shengfen",
+      "field_name": "省份shengfen",
+      "description": "省份shengfen"},
+    {
+      "id": "2DBBD219",
+      "field_id": "shiqu",
+      "field_name": "市区shiqu",
+      "description": "市区shiqu"},
+    {
+      "id": "169BA7F4",
+      "field_id": "bussiness_scope",
+      "field_name": "业务范围bussiness_scope",
+      "description": "业务范围bussiness_scope"},
+    {
+      "id": "850445BC",
+      "field_id": "company_logo",
+      "field_name": "公司标志company_logo",
+      "description": "公司标志company_logo"},
+    {
+      "id": "F6AE2DC0",
+      "field_id": "created",
+      "field_name": "创建时间created",
+      "description": "创建时间created"},
+    {
+      "id": "4DDB536F",
+      "field_id": "modified",
+      "field_name": "修改时间modified",
+      "description": "修改时间modified"},
+    {
+      "id": "900AF6C2",
+      "field_id": "reg_place",
+      "field_name": "注册地reg_place",
+      "description": "注册地reg_place"},
+    {
+      "id": "8C12CF9A",
+      "field_id": "status",
+      "field_name": "状态status",
+      "description": "状态status"},
+    {
+      "id": "6871759E",
+      "field_id": "lrrq",
+      "field_name": "录入日期lrrq",
+      "description": "录入日期lrrq"},
+    {
+      "id": "01C8D270",
+      "field_id": "xgrq",
+      "field_name": "修改日期xgrq",
+      "description": "修改日期xgrq"},
+    {
+      "id": "51BFBFA9",
+      "field_id": "settletime",
+      "field_name": "结算时间settletime",
+      "description": "结算时间settletime"},
+    {
+      "id": "CE427855",
+      "field_id": "servertype",
+      "field_name": "服务类型servertype",
+      "description": "服务类型servertype"},
+    {
+      "id": "4AD3FDA9",
+      "field_id": "bankcardname",
+      "field_name": "银行卡户名bankcardname",
+      "description": "银行卡户名bankcardname"},
+    {
+      "id": "14FBB5F4",
+      "field_id": "passport_expires",
+      "field_name": "护照到期日passport_expires",
+      "description": "护照到期日passport_expires"},
+    {
+      "id": "16C7FE12",
+      "field_id": "place_of_birth",
+      "field_name": "出生地点place_of_birth",
+      "description": "出生地点place_of_birth"},
+    {
+      "id": "9452969F",
+      "field_id": "platform",
+      "field_name": "所属平台",
+      "description": "所属平台"},
+    {
+      "id": "16695B6D",
+      "field_id": "spec",
+      "field_name": "规格",
+      "description": "规格"},
+    {
+      "id": "613814D7",
+      "field_id": "quantity",
+      "field_name": "数量",
+      "description": "数量"},
+    {
+      "id": "9015CF2F",
+      "field_id": "cost_price",
+      "field_name": "成本价",
+      "description": "成本价"},
+    {
+      "id": "769F4C3E",
+      "field_id": "paid_amount",
+      "field_name": "实付金额",
+      "description": "实付金额"},
+    {
+      "id": "20BF4AE8",
+      "field_id": "freight",
+      "field_name": "运费",
+      "description": "运费"},
+    {
+      "id": "2714A515",
+      "field_id": "redeemer",
+      "field_name": "核销人",
+      "description": "核销人"},
+    {
+      "id": "41CD62AD",
+      "field_id": "buyer_message",
+      "field_name": "买家留言",
+      "description": "买家留言"},
+    {
+      "id": "27D40A6F",
+      "field_id": "x_41deb734",
+      "field_name": "医院",
+      "description": "医院"},
+    {
+      "id": "79B147AF",
+      "field_id": "x_e3d73b3f",
+      "field_name": "科室",
+      "description": "科室"},
+    {
+      "id": "A451B85C",
+      "field_id": "x_abc09e71",
+      "field_name": "个人照片",
+      "description": "个人照片"},
+    {
+      "id": "92650F5A",
+      "field_id": "x_ce022821",
+      "field_name": "问答",
+      "description": "问答"},
+    {
+      "id": "AC083DFB",
+      "field_id": "x_fcac7e19",
+      "field_name": "职称",
+      "description": "职称"},
+    {
+      "id": "3D15B5EF",
+      "field_id": "x_5642ae9f",
+      "field_name": "单位简称",
+      "description": "单位简称"},
+    {
+      "id": "0EBB81B4",
+      "field_id": "x_22c6b359",
+      "field_name": "参保日期",
+      "description": "参保日期"},
+    {
+      "id": "7E1F81DD",
+      "field_id": "x_499241d0",
+      "field_name": "查询时间",
+      "description": "查询时间"},
+    {
+      "id": "E404A3CA",
+      "field_id": "x_ffc80570",
+      "field_name": "险种名称",
+      "description": "险种名称"},
+    {
+      "id": "16C0027D",
+      "field_id": "x_509bf801",
+      "field_name": "险种名称映射",
+      "description": "险种名称映射"},
+    {
+      "id": "271CE321",
+      "field_id": "x_bdab36c5",
+      "field_name": "首次缴费日期",
+      "description": "首次缴费日期"},
+    {
+      "id": "32C778EF",
+      "field_id": "x_025d4c69",
+      "field_name": "常住地地址",
+      "description": "常住地地址"},
+    {
+      "id": "43CF1B0B",
+      "field_id": "x_729158a2",
+      "field_name": "户口性质",
+      "description": "户口性质"},
+    {
+      "id": "DD9A4B0B",
+      "field_id": "x_3f17c2b1",
+      "field_name": "办理地址",
+      "description": "办理地址"},
+    {
+      "id": "F51C88E2",
+      "field_id": "x_b957bec4",
+      "field_name": "婚姻信息",
+      "description": "婚姻信息"},
+    {
+      "id": "E53C8F03",
+      "field_id": "x_c63f79e6",
+      "field_name": "来源",
+      "description": "来源"},
+    {
+      "id": "FE9B5925",
+      "field_id": "x_8cafed99",
+      "field_name": "合伙人地址",
+      "description": "合伙人地址"},
+    {
+      "id": "8B29A124",
+      "field_id": "first_name",
+      "field_name": "名",
+      "description": "名"},
+    {
+      "id": "7883971F",
+      "field_id": "last_name",
+      "field_name": "姓",
+      "description": "姓"},
+    {
+      "id": "B59B083A",
+      "field_id": "currency",
+      "field_name": "币种",
+      "description": "币种"},
+    {
+      "id": "6EDA6503",
+      "field_id": "blood_type",
+      "field_name": "血型",
+      "description": "血型"},
+    {
+      "id": "0E06EC5F",
+      "field_id": "test_result",
+      "field_name": "检测结果",
+      "description": "检测结果"},
+    {
+      "id": "360E5152",
+      "field_id": "residence_type",
+      "field_name": "户籍常住类型",
+      "description": "户籍常住类型"},
+    {
+      "id": "59231331",
+      "field_id": "medical_insurance_type",
+      "field_name": "医疗保险类型",
+      "description": "医疗保险类型"},
+    {
+      "id": "7F5E16E2",
+      "field_id": "x_d4654cc5",
+      "field_name": "家长姓名",
+      "description": "家长姓名"},
+    {
+      "id": "539D2607",
+      "field_id": "commission_rate",
+      "field_name": "分佣比例",
+      "description": "分佣比例"},
+    {
+      "id": "1785C22C",
+      "field_id": "payment_method",
+      "field_name": "付款方式",
+      "description": "付款方式"},
+    {
+      "id": "B18D5614",
+      "field_id": "unit_price",
+      "field_name": "销售单价",
+      "description": "销售单价"},
+    {
+      "id": "266D8E26",
+      "field_id": "refund_status",
+      "field_name": "退款状态",
+      "description": "退款状态"},
+    {
+      "id": "D2B41163",
+      "field_id": "order_remark",
+      "field_name": "订单备注",
+      "description": "订单备注"},
+    {
+      "id": "23034071",
+      "field_id": "religion",
+      "field_name": "宗教信仰",
+      "description": "宗教信仰"},
+    {
+      "id": "026A2AE0",
+      "field_id": "person_category",
+      "field_name": "人员类别",
+      "description": "人员类别"},
+    {
+      "id": "4676E241",
+      "field_id": "pension_balance",
+      "field_name": "养老账户余额",
+      "description": "养老账户余额"},
+    {
+      "id": "5EA31BA8",
+      "field_id": "principal",
+      "field_name": "本金",
+      "description": "本金"},
+    {
+      "id": "F2663DEF",
+      "field_id": "interest",
+      "field_name": "利息",
+      "description": "利息"},
+    {
+      "id": "F2BA5487",
+      "field_id": "insured_unit_type",
+      "field_name": "参保单位类型",
+      "description": "参保单位类型"},
+    {
+      "id": "F443DEFA",
+      "field_id": "insurance_type",
+      "field_name": "险种",
+      "description": "险种"},
+    {
+      "id": "1783A5E8",
+      "field_id": "insurance_status",
+      "field_name": "参保状态",
+      "description": "参保状态"},
+    {
+      "id": "A89E6591",
+      "field_id": "extracted_data_country",
+      "field_name": "提取结果国家extracted_data_country",
+      "description": "提取结果国家extracted_data_country"},
+    {
+      "id": "30C1CC41",
+      "field_id": "extracted_data_source_url",
+      "field_name": "提取结果来源链接extracted_data_source_url",
+      "description": "提取结果来源链接extracted_data_source_url"},
+    {
+      "id": "98D5178A",
+      "field_id": "extracted_data_school_name",
+      "field_name": "提取结果学校名称extracted_data_school_name",
+      "description": "提取结果学校名称extracted_data_school_name"},
+    {
+      "id": "894717B9",
+      "field_id": "extracted_data_website_url",
+      "field_name": "提取结果网站链接extracted_data_website_url",
+      "description": "提取结果网站链接extracted_data_website_url"},
+    {
+      "id": "BEB29666",
+      "field_id": "job_title",
+      "field_name": "职务名称job_title",
+      "description": "职务名称job_title"},
+    {
+      "id": "4BCE0372",
+      "field_id": "message",
+      "field_name": "留言message",
+      "description": "留言message"},
+    {
+      "id": "C2518E02",
+      "field_id": "processed_at",
+      "field_name": "处理时间processed_at",
+      "description": "处理时间processed_at"},
+    {
+      "id": "4ACFF98F",
+      "field_id": "admin_notes",
+      "field_name": "管理员备注admin_notes",
+      "description": "管理员备注admin_notes"},
+    {
+      "id": "F4F2CCD5",
+      "field_id": "corpname",
+      "field_name": "单位名称corpname",
+      "description": "单位名称corpname"},
+    {
+      "id": "243A4450",
+      "field_id": "regcertno",
+      "field_name": "注册证书编号regcertno",
+      "description": "注册证书编号regcertno"},
+    {
+      "id": "F192D1C3",
+      "field_id": "regsealcode",
+      "field_name": "执业印章号regsealcode",
+      "description": "执业印章号regsealcode"},
+    {
+      "id": "1DAF0E49",
+      "field_id": "regstartdate",
+      "field_name": "注册起始日期regstartdate",
+      "description": "注册起始日期regstartdate"},
+    {
+      "id": "FE51257B",
+      "field_id": "reason",
+      "field_name": "原因reason",
+      "description": "原因reason"},
+    {
+      "id": "FCA67767",
+      "field_id": "lqdd",
+      "field_name": "领取地点lqdd",
+      "description": "领取地点lqdd"},
+    {
+      "id": "246AFE1E",
+      "field_id": "bgddmc",
+      "field_name": "办理地点名称bgddmc",
+      "description": "办理地点名称bgddmc"},
+    {
+      "id": "E1D5207B",
+      "field_id": "recipient_address",
+      "field_name": "收件地址recipient_address",
+      "description": "收件地址recipient_address"},
+    {
+      "id": "34F3EF82",
+      "field_id": "name1",
+      "field_name": "姓名二name1",
+      "description": "姓名二name1"},
+    {
+      "id": "1F035E1A",
+      "field_id": "nationality1",
+      "field_name": "国籍二nationality1",
+      "description": "国籍二nationality1"},
+    {
+      "id": "627B4A51",
+      "field_id": "work_place1",
+      "field_name": "工作地点二work_place1",
+      "description": "工作地点二work_place1"},
+    {
+      "id": "539C3C18",
+      "field_id": "last_login",
+      "field_name": "最后登录时间last_login",
+      "description": "最后登录时间last_login"},
+    {
+      "id": "E21BDFA8",
+      "field_id": "date_joined",
+      "field_name": "注册加入时间date_joined",
+      "description": "注册加入时间date_joined"},
+    {
+      "id": "B97E3A27",
+      "field_id": "auth_provider",
+      "field_name": "登录认证方auth_provider",
+      "description": "登录认证方auth_provider"},
+    {
+      "id": "78AB7056",
+      "field_id": "google_avatar_url",
+      "field_name": "谷歌头像链接google_avatar_url",
+      "description": "谷歌头像链接google_avatar_url"},
+    {
+      "id": "B439FC48",
+      "field_id": "fieldname0",
+      "field_name": "日期字段含义待核fieldname0",
+      "description": "日期字段含义待核fieldname0"},
+    {
+      "id": "B0B2B852",
+      "field_id": "chinese_name",
+      "field_name": "中文姓名chinese_name",
+      "description": "中文姓名chinese_name"},
+    {
+      "id": "116561EE",
+      "field_id": "hobbies",
+      "field_name": "爱好hobbies",
+      "description": "爱好hobbies"},
+    {
+      "id": "3DFEC217",
+      "field_id": "native_language",
+      "field_name": "母语native_language",
+      "description": "母语native_language"},
+    {
+      "id": "361FC440",
+      "field_id": "collection_mode",
+      "field_name": "征收方式",
+      "description": "征收方式"},
+    {
+      "id": "1FC00038",
+      "field_id": "benefit_status",
+      "field_name": "待遇享受状态",
+      "description": "待遇享受状态"},
+    {
+      "id": "1307FEA7",
+      "field_id": "x_8808e2ed",
+      "field_name": "采集地点",
+      "description": "采集地点"},
+    {
+      "id": "75C43A22",
+      "field_id": "x_7afa7e39",
+      "field_name": "登记人",
+      "description": "登记人"},
+    {
+      "id": "DE23B915",
+      "field_id": "x_21bcfedb",
+      "field_name": "报告日期",
+      "description": "报告日期"},
+    {
+      "id": "040AEA25",
+      "field_id": "birth_year",
+      "field_name": "出生年份",
+      "description": "出生年份"},
+    {
+      "id": "293603E4",
+      "field_id": "father_name",
+      "field_name": "父亲姓名",
+      "description": "父亲姓名"},
+    {
+      "id": "98A7CE20",
+      "field_id": "mother_name",
+      "field_name": "母亲姓名",
+      "description": "母亲姓名"},
+    {
+      "id": "E2E454BE",
+      "field_id": "height",
+      "field_name": "身高",
+      "description": "身高"},
+    {
+      "id": "8EBAFE34",
+      "field_id": "township",
+      "field_name": "乡镇街道",
+      "description": "乡镇街道"},
+    {
+      "id": "EE9CB512",
+      "field_id": "village",
+      "field_name": "村",
+      "description": "村"},
+    {
+      "id": "773EC84D",
+      "field_id": "village_group",
+      "field_name": "村民组",
+      "description": "村民组"},
+    {
+      "id": "330623F1",
+      "field_id": "work_out_time",
+      "field_name": "外出务工时间",
+      "description": "外出务工时间"},
+    {
+      "id": "2A77001E",
+      "field_id": "work_location",
+      "field_name": "务工地",
+      "description": "务工地"},
+    {
+      "id": "ECE9D873",
+      "field_id": "industry_sub",
+      "field_name": "行业小类",
+      "description": "行业小类"},
+    {
+      "id": "FAF47DBD",
+      "field_id": "labor_skill",
+      "field_name": "劳动技能",
+      "description": "劳动技能"},
+    {
+      "id": "98FA8336",
+      "field_id": "work_town",
+      "field_name": "务工所在乡镇",
+      "description": "务工所在乡镇"},
+    {
+      "id": "96D3935E",
+      "field_id": "work_months",
+      "field_name": "务工时间月",
+      "description": "务工时间月"},
+    {
+      "id": "4956CC1A",
+      "field_id": "x_abc0ac79",
+      "field_name": "产品名称",
+      "description": "产品名称"},
+    {
+      "id": "CBD1C27B",
+      "field_id": "x_2cded3d5",
+      "field_name": "保障期限",
+      "description": "保障期限"},
+    {
+      "id": "540DBDBE",
+      "field_id": "x_fcf77251",
+      "field_name": "月收入",
+      "description": "月收入"},
+    {
+      "id": "2362F014",
+      "field_id": "x_d1c8cc54",
+      "field_name": "保单形式",
+      "description": "保单形式"},
+    {
+      "id": "6D1F5229",
+      "field_id": "x_e6f46759",
+      "field_name": "保险责任",
+      "description": "保险责任"},
+    {
+      "id": "B8FE3D56",
+      "field_id": "x_dcd13c2a",
+      "field_name": "投保目的",
+      "description": "投保目的"},
+    {
+      "id": "D73DA29C",
+      "field_id": "x_7064d396",
+      "field_name": "缴费期限",
+      "description": "缴费期限"},
+    {
+      "id": "256892B6",
+      "field_id": "x_2343e672",
+      "field_name": "投资人",
+      "description": "投资人"},
+    {
+      "id": "52458186",
+      "field_id": "x_48a64eb4",
+      "field_name": "开户行",
+      "description": "开户行"},
+    {
+      "id": "399622BB",
+      "field_id": "x_232cb03e",
+      "field_name": "身份证到期日",
+      "description": "身份证到期日"},
+    {
+      "id": "2F858B0F",
+      "field_id": "x_6c75d791",
+      "field_name": "供养子女数",
+      "description": "供养子女数"},
+    {
+      "id": "BB5F1548",
+      "field_id": "x_7c84132e",
+      "field_name": "居住类型",
+      "description": "居住类型"},
+    {
+      "id": "2235B3B2",
+      "field_id": "x_54a9dc9c",
+      "field_name": "直系亲属姓名",
+      "description": "直系亲属姓名"},
+    {
+      "id": "081110F1",
+      "field_id": "x_ba67669d",
+      "field_name": "直属关系",
+      "description": "直属关系"},
+    {
+      "id": "C4485157",
+      "field_id": "x_91061a56",
+      "field_name": "部门",
+      "description": "部门"},
+    {
+      "id": "B074353C",
+      "field_id": "x_cd439f65",
+      "field_name": "现单位工作起始时间",
+      "description": "现单位工作起始时间"},
+    {
+      "id": "088C09F9",
+      "field_id": "x_6617507e",
+      "field_name": "借款日期",
+      "description": "借款日期"},
+    {
+      "id": "DF2E86A1",
+      "field_id": "x_96c2bffd",
+      "field_name": "职务职称",
+      "description": "职务职称"},
+    {
+      "id": "B5325450",
+      "field_id": "x_fe945e5a",
+      "field_name": "审核",
+      "description": "审核"},
+    {
+      "id": "40912C08",
+      "field_id": "x_cb8a39d9",
+      "field_name": "银行",
+      "description": "银行"},
+    {
+      "id": "730EB935",
+      "field_id": "x_dbdd75ad",
+      "field_name": "开户网点",
+      "description": "开户网点"},
+    {
+      "id": "FADF1806",
+      "field_id": "x_e8f5f9f4",
+      "field_name": "手机银行",
+      "description": "手机银行"},
+    {
+      "id": "E29E3789",
+      "field_id": "x_c2613e4a",
+      "field_name": "银行卡预留号码",
+      "description": "银行卡预留号码"},
+    {
+      "id": "68672C55",
+      "field_id": "nationality",
+      "field_name": "国籍",
+      "description": "国籍"},
+    {
+      "id": "07B4E950",
+      "field_id": "x_0384c732",
+      "field_name": "身份证到期时间",
+      "description": "身份证到期时间"},
+    {
+      "id": "7D8684C9",
+      "field_id": "x_63ba2f34",
+      "field_name": "签发机关",
+      "description": "签发机关"},
+    {
+      "id": "C976F251",
+      "field_id": "x_d4e0b7ad",
+      "field_name": "从业状况",
+      "description": "从业状况"},
+    {
+      "id": "3E254C3F",
+      "field_id": "x_36237ca1",
+      "field_name": "监护人性别",
+      "description": "监护人性别"},
+    {
+      "id": "86B9AAF9",
+      "field_id": "x_bd2c5d97",
+      "field_name": "监护人出生日期",
+      "description": "监护人出生日期"},
+    {
+      "id": "79149CDE",
+      "field_id": "x_ce9c95c0",
+      "field_name": "所属学院",
+      "description": "所属学院"},
+    {
+      "id": "148399B7",
+      "field_id": "x_962898f6",
+      "field_name": "学科",
+      "description": "学科"},
+    {
+      "id": "C7F85CF5",
+      "field_id": "x_7c130d80",
+      "field_name": "市",
+      "description": "市"},
+    {
+      "id": "E644E157",
+      "field_id": "x_1e09615a",
+      "field_name": "县区",
+      "description": "县区"},
+    {
+      "id": "FD886241",
+      "field_id": "x_62e951a6",
+      "field_name": "状态",
+      "description": "状态"},
+    {
+      "id": "5D9D490F",
+      "field_id": "division_code",
+      "field_name": "行政区划代码",
+      "description": "行政区划代码"},
+    {
+      "id": "10FE711D",
+      "field_id": "labelnames",
+      "field_name": "标签名称labelnames",
+      "description": "标签名称labelnames"},
+    {
+      "id": "843ABB07",
+      "field_id": "nplace",
+      "field_name": "籍贯nplace",
+      "description": "籍贯nplace"},
+    {
+      "id": "EFB29080",
+      "field_id": "escu",
+      "field_name": "文化程度含义待核escu",
+      "description": "文化程度含义待核escu"},
+    {
+      "id": "37EBBFD4",
+      "field_id": "regpeople",
+      "field_name": "注册人regpeople",
+      "description": "注册人regpeople"},
+    {
+      "id": "A921E87E",
+      "field_id": "surrogateid",
+      "field_name": "代理编号surrogateid",
+      "description": "代理编号surrogateid"},
+    {
+      "id": "BCC80DDC",
+      "field_id": "failmsg",
+      "field_name": "失败原因failmsg",
+      "description": "失败原因failmsg"},
+    {
+      "id": "A48B2358",
+      "field_id": "stopdate",
+      "field_name": "停用日期stopdate",
+      "description": "停用日期stopdate"},
+    {
+      "id": "552720D0",
+      "field_id": "qiyu",
+      "field_name": "原列qiyu含义待核qiyu",
+      "description": "原列qiyu含义待核qiyu"},
+    {
+      "id": "A0A9C2EB",
+      "field_id": "xingming",
+      "field_name": "姓名xingming",
+      "description": "姓名xingming"},
+    {
+      "id": "17523267",
+      "field_id": "tenderer_contactor",
+      "field_name": "招标联系人tenderer_contactor",
+      "description": "招标联系人tenderer_contactor"},
+    {
+      "id": "BC6418AB",
+      "field_id": "supervisedeptname",
+      "field_name": "监督部门名称supervisedeptname",
+      "description": "监督部门名称supervisedeptname"},
+    {
+      "id": "9ACA8778",
+      "field_id": "platformname",
+      "field_name": "平台名称platformname",
+      "description": "平台名称platformname"},
+    {
+      "id": "1B588573",
+      "field_id": "tenderer_name",
+      "field_name": "招标人名称tenderer_name",
+      "description": "招标人名称tenderer_name"},
+    {
+      "id": "0BABB2C0",
+      "field_id": "bidsectionnames",
+      "field_name": "标段名称bidsectionnames",
+      "description": "标段名称bidsectionnames"},
+    {
+      "id": "2E24369B",
+      "field_id": "home_address",
+      "field_name": "家庭住址home_address",
+      "description": "家庭住址home_address"},
+    {
+      "id": "550FB510",
+      "field_id": "supporter_name",
+      "field_name": "资助人姓名supporter_name",
+      "description": "资助人姓名supporter_name"},
+    {
+      "id": "C6D50AF2",
+      "field_id": "supporter_address",
+      "field_name": "资助人地址supporter_address",
+      "description": "资助人地址supporter_address"},
+    {
+      "id": "9A435B94",
+      "field_id": "memo",
+      "field_name": "备忘memo",
+      "description": "备忘memo"},
+    {
+      "id": "72A25EDF",
+      "field_id": "hangye",
+      "field_name": "行业hangye",
+      "description": "行业hangye"},
+    {
+      "id": "1CF14770",
+      "field_id": "applytype",
+      "field_name": "申请类型applytype",
+      "description": "申请类型applytype"},
+    {
+      "id": "4947F068",
+      "field_id": "makecardprogress",
+      "field_name": "制卡进度makecardprogress",
+      "description": "制卡进度makecardprogress"},
+    {
+      "id": "838DAC5F",
+      "field_id": "entname",
+      "field_name": "企业名称entname",
+      "description": "企业名称entname"},
+    {
+      "id": "DF5950E2",
+      "field_id": "householdadd",
+      "field_name": "户籍地址householdadd",
+      "description": "户籍地址householdadd"},
+    {
+      "id": "5DFC6C0A",
+      "field_id": "cardstate",
+      "field_name": "卡状态cardstate",
+      "description": "卡状态cardstate"},
+    {
+      "id": "8F39D892",
+      "field_id": "org",
+      "field_name": "机构org",
+      "description": "机构org"},
+    {
+      "id": "B70C9C3F",
+      "field_id": "errormsg",
+      "field_name": "错误信息errormsg",
+      "description": "错误信息errormsg"},
+    {
+      "id": "432A6A48",
+      "field_id": "x_11f9cbc7",
+      "field_name": "汽车车型",
+      "description": "汽车车型"},
+    {
+      "id": "1C1080E9",
+      "field_id": "x_f0c2153d",
+      "field_name": "行驶里程",
+      "description": "行驶里程"},
+    {
+      "id": "05A38B80",
+      "field_id": "x_bcfaadd9",
+      "field_name": "上牌时间",
+      "description": "上牌时间"},
+    {
+      "id": "890AC24B",
+      "field_id": "x_63cbef15",
+      "field_name": "保险到期日期",
+      "description": "保险到期日期"},
+    {
+      "id": "15280E17",
+      "field_id": "x_ecb1d894",
+      "field_name": "银行抵压",
+      "description": "银行抵压"},
+    {
+      "id": "91C9ACC7",
+      "field_id": "x_469893ee",
+      "field_name": "车生产地",
+      "description": "车生产地"},
+    {
+      "id": "82E47208",
+      "field_id": "x_fb8db8fa",
+      "field_name": "国产进口",
+      "description": "国产进口"},
+    {
+      "id": "0F5875D8",
+      "field_id": "x_558cb302",
+      "field_name": "制造国",
+      "description": "制造国"},
+    {
+      "id": "119A3323",
+      "field_id": "x_db2e9b53",
+      "field_name": "车主",
+      "description": "车主"},
+    {
+      "id": "1EC4B795",
+      "field_id": "x_15f832d5",
+      "field_name": "现居地址",
+      "description": "现居地址"},
+    {
+      "id": "B2013F4F",
+      "field_id": "x_307a7a98",
+      "field_name": "建档日期",
+      "description": "建档日期"},
+    {
+      "id": "042E85B7",
+      "field_id": "x_beef2c08",
+      "field_name": "更新日期",
+      "description": "更新日期"},
+    {
+      "id": "C596A8E7",
+      "field_id": "x_48312867",
+      "field_name": "录入日期",
+      "description": "录入日期"},
+    {
+      "id": "C6E288E2",
+      "field_id": "x_d4ddac3d",
+      "field_name": "签约医生姓名",
+      "description": "签约医生姓名"},
+    {
+      "id": "801A79B7",
+      "field_id": "x_f6a6dac6",
+      "field_name": "建档医生姓名",
+      "description": "建档医生姓名"},
+    {
+      "id": "B0212BA5",
+      "field_id": "x_000a0211",
+      "field_name": "更新人姓名",
+      "description": "更新人姓名"},
+    {
+      "id": "4FE32214",
+      "field_id": "x_d5a545ac",
+      "field_name": "更新录入人姓名",
+      "description": "更新录入人姓名"},
+    {
+      "id": "48709DC8",
+      "field_id": "x_10ec7b45",
+      "field_name": "登记住址",
+      "description": "登记住址"},
+    {
+      "id": "1C23B6BB",
+      "field_id": "x_4d65ef03",
+      "field_name": "子女信息",
+      "description": "子女信息"},
+    {
+      "id": "58574CED",
+      "field_id": "household_relation",
+      "field_name": "与户主关系",
+      "description": "与户主关系"},
+    {
+      "id": "070F1F44",
+      "field_id": "smoking_status",
+      "field_name": "吸烟状况",
+      "description": "吸烟状况"},
+    {
+      "id": "1D0D07FE",
+      "field_id": "courier",
+      "field_name": "快递员courier",
+      "description": "快递员courier"},
+    {
+      "id": "45EBB04C",
+      "field_id": "data_extract_time",
+      "field_name": "数据提取时间data_extract_time",
+      "description": "数据提取时间data_extract_time"},
+    {
+      "id": "D7B13745",
+      "field_id": "data_front_start_time",
+      "field_name": "定金开始时间data_front_start_time",
+      "description": "定金开始时间data_front_start_time"},
+    {
+      "id": "F4EB5261",
+      "field_id": "data_earnest_pay_time",
+      "field_name": "定金支付时间data_earnest_pay_time",
+      "description": "定金支付时间data_earnest_pay_time"},
+    {
+      "id": "608B25AD",
+      "field_id": "bank",
+      "field_name": "银行bank",
+      "description": "银行bank"},
+    {
+      "id": "BF544830",
+      "field_id": "county",
+      "field_name": "区县county",
+      "description": "区县county"},
+    {
+      "id": "FC2A6A14",
+      "field_id": "companyname",
+      "field_name": "公司名称companyname",
+      "description": "公司名称companyname"},
+    {
+      "id": "3DECC002",
+      "field_id": "member_address",
+      "field_name": "会员地址member_address",
+      "description": "会员地址member_address"},
+    {
+      "id": "C009ED38",
+      "field_id": "product_search_most",
+      "field_name": "最常搜索商品product_search_most",
+      "description": "最常搜索商品product_search_most"},
+    {
+      "id": "25769D3E",
+      "field_id": "lastbuytime",
+      "field_name": "最后购买时间lastbuytime",
+      "description": "最后购买时间lastbuytime"},
+    {
+      "id": "CDBB5AAD",
+      "field_id": "std_address",
+      "field_name": "标准地址std_address",
+      "description": "标准地址std_address"},
+    {
+      "id": "807E64A7",
+      "field_id": "pickup_name",
+      "field_name": "取件人姓名pickup_name",
+      "description": "取件人姓名pickup_name"},
+    {
+      "id": "A03E26AD",
+      "field_id": "acceptcity",
+      "field_name": "受理城市acceptcity",
+      "description": "受理城市acceptcity"},
+    {
+      "id": "B9467ED7",
+      "field_id": "registrationauthority",
+      "field_name": "登记机关registrationauthority",
+      "description": "登记机关registrationauthority"},
+    {
+      "id": "C52EA13B",
+      "field_id": "cust_name",
+      "field_name": "客户名称cust_name",
+      "description": "客户名称cust_name"},
+    {
+      "id": "64ECF56B",
+      "field_id": "vehicle_code",
+      "field_name": "车辆识别代号vehicle_code",
+      "description": "车辆识别代号vehicle_code"},
+    {
+      "id": "DB14533B",
+      "field_id": "first_reg_date",
+      "field_name": "初次登记日期first_reg_date",
+      "description": "初次登记日期first_reg_date"},
+    {
+      "id": "4AE5746D",
+      "field_id": "zhonglei",
+      "field_name": "种类zhonglei",
+      "description": "种类zhonglei"},
+    {
+      "id": "C42C7F4F",
+      "field_id": "fangwei",
+      "field_name": "经营范围fangwei",
+      "description": "经营范围fangwei"},
+    {
+      "id": "A4E267C2",
+      "field_id": "data",
+      "field_name": "数据内容姓名data",
+      "description": "数据内容姓名data"},
+    {
+      "id": "A0151EEC",
+      "field_id": "consigneename",
+      "field_name": "收货人姓名consigneename",
+      "description": "收货人姓名consigneename"},
+    {
+      "id": "440B6262",
+      "field_id": "shi",
+      "field_name": "时间戳shi",
+      "description": "时间戳shi"},
+    {
+      "id": "B742A03D",
+      "field_id": "bodypartcn",
+      "field_name": "检查部位bodypartcn",
+      "description": "检查部位bodypartcn"},
+    {
+      "id": "14CD16D3",
+      "field_id": "studytime",
+      "field_name": "检查时间studytime",
+      "description": "检查时间studytime"},
+    {
+      "id": "825945B0",
+      "field_id": "jingying",
+      "field_name": "经营状态jingying",
+      "description": "经营状态jingying"},
+    {
+      "id": "D70436BE",
+      "field_id": "ziben",
+      "field_name": "注册资本ziben",
+      "description": "注册资本ziben"},
+    {
+      "id": "8DF61AB6",
+      "field_id": "found_date",
+      "field_name": "成立日期found_date",
+      "description": "成立日期found_date"},
+    {
+      "id": "3A955AB1",
+      "field_id": "registered_capital",
+      "field_name": "注册资本金registered_capital",
+      "description": "注册资本金registered_capital"},
+    {
+      "id": "70C5CB8B",
+      "field_id": "personnelname",
+      "field_name": "人员姓名personnelname",
+      "description": "人员姓名personnelname"},
+    {
+      "id": "57928F16",
+      "field_id": "extracted_data_city",
+      "field_name": "提取结果城市extracted_data_city",
+      "description": "提取结果城市extracted_data_city"},
+    {
+      "id": "78E8C0F4",
+      "field_id": "extracted_data",
+      "field_name": "提取结果名称extracted_data",
+      "description": "提取结果名称extracted_data"},
+    {
+      "id": "370CBB97",
+      "field_id": "extracted_data_logo_url",
+      "field_name": "提取结果标志链接extracted_data_logo_url",
+      "description": "提取结果标志链接extracted_data_logo_url"},
+    {
+      "id": "3671B579",
+      "field_id": "extracted_data_scrape_method",
+      "field_name": "提取方式extracted_data_scrape_method",
+      "description": "提取方式extracted_data_scrape_method"},
+    {
+      "id": "C854132F",
+      "field_id": "regenddate",
+      "field_name": "注册截止日期regenddate",
+      "description": "注册截止日期regenddate"},
+    {
+      "id": "E021C995",
+      "field_id": "style",
+      "field_name": "样式类别style",
+      "description": "样式类别style"},
+    {
+      "id": "0F79525D",
+      "field_id": "recipient",
+      "field_name": "收件人recipient",
+      "description": "收件人recipient"},
+    {
+      "id": "215511BA",
+      "field_id": "position1",
+      "field_name": "职位二position1",
+      "description": "职位二position1"},
+    {
+      "id": "5CDBACFC",
+      "field_id": "cookie_consent_timestamp",
+      "field_name": "同意缓存条款时间cookie_consent_timestamp",
+      "description": "同意缓存条款时间cookie_consent_timestamp"},
+    {
+      "id": "389E77F2",
+      "field_id": "org_address",
+      "field_name": "机构地址org_address",
+      "description": "机构地址org_address"},
+    {
+      "id": "3FF70CFC",
+      "field_id": "middle_name",
+      "field_name": "中间名middle_name",
+      "description": "中间名middle_name"},
+    {
+      "id": "39E3F569",
+      "field_id": "djdate",
+      "field_name": "登记日期djdate",
+      "description": "登记日期djdate"},
+    {
+      "id": "CB154648",
+      "field_id": "projectname",
+      "field_name": "项目名称projectname",
+      "description": "项目名称projectname"},
+    {
+      "id": "5D309321",
+      "field_id": "homebred_or_import",
+      "field_name": "国产或进口homebred_or_import",
+      "description": "国产或进口homebred_or_import"},
+    {
+      "id": "5D0092E6",
+      "field_id": "obtain_quomodo",
+      "field_name": "获得方式obtain_quomodo",
+      "description": "获得方式obtain_quomodo"},
+    {
+      "id": "5022570D",
+      "field_id": "patienttype",
+      "field_name": "患者类型patienttype",
+      "description": "患者类型patienttype"},
+    {
+      "id": "948BF194",
+      "field_id": "namecode",
+      "field_name": "姓名拼音码namecode",
+      "description": "姓名拼音码namecode"},
+    {
+      "id": "FC352FD6",
+      "field_id": "firstvisit",
+      "field_name": "首次就诊时间firstvisit",
+      "description": "首次就诊时间firstvisit"},
+    {
+      "id": "59AE010A",
+      "field_id": "homeaddress",
+      "field_name": "家庭地址homeaddress",
+      "description": "家庭地址homeaddress"},
+    {
+      "id": "A031AB56",
+      "field_id": "tender_agency_name",
+      "field_name": "招标代理机构名称tender_agency_name",
+      "description": "招标代理机构名称tender_agency_name"},
+    {
+      "id": "F697C753",
+      "field_id": "supervisedepttel",
+      "field_name": "监督部门电话supervisedepttel",
+      "description": "监督部门电话supervisedepttel"},
+    {
+      "id": "C7624AED",
+      "field_id": "family_member_name",
+      "field_name": "家庭成员姓名family_member_name",
+      "description": "家庭成员姓名family_member_name"},
+    {
+      "id": "A63E834E",
+      "field_id": "servicebank",
+      "field_name": "服务银行servicebank",
+      "description": "服务银行servicebank"},
+    {
+      "id": "758CF5DB",
+      "field_id": "fzrq",
+      "field_name": "发证日期fzrq",
+      "description": "发证日期fzrq"},
+    {
+      "id": "9644C16B",
+      "field_id": "djrq",
+      "field_name": "登记日期djrq",
+      "description": "登记日期djrq"},
+    {
+      "id": "651A5C89",
+      "field_id": "hp1",
+      "field_name": "号牌种类hp1",
+      "description": "号牌种类hp1"},
+    {
+      "id": "A992E125",
+      "field_id": "use_type",
+      "field_name": "使用性质use_type",
+      "description": "使用性质use_type"},
+    {
+      "id": "B05B9FFC",
+      "field_id": "mortagage_state",
+      "field_name": "抵押状态mortagage_state",
+      "description": "抵押状态mortagage_state"},
+    {
+      "id": "4660C30D",
+      "field_id": "sourcetype",
+      "field_name": "来源类型sourcetype",
+      "description": "来源类型sourcetype"},
+    {
+      "id": "60B0C3F5",
+      "field_id": "lastvisit",
+      "field_name": "末次就诊时间lastvisit",
+      "description": "末次就诊时间lastvisit"}
+  ]
+}

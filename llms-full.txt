@@ -1,0 +1,1275 @@
+# 社工库 API 全量说明
+
+所有端点：POST /api/v1/query/**，Header: Authorization: Bearer $TOKEN，Content-Type: application/json。
+统一响应外壳：{code, msg, data:{page,size,total:{value,exact},took_ms,token_estimate,token_amount,magnification,items[],pagination:{current_page,page_size,prev_page,next_page,has_prev,has_next}}}。
+
+## 手机号 · 完整值（精确）
+端点：POST /api/v1/query/mobile/term
+参数：mobile(string,必填) 精确手机号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 前三位+后两位（精确）
+端点：POST /api/v1/query/mobile/term/header_and_suffix_2
+参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 前三位+后四位（精确）
+端点：POST /api/v1/query/mobile/term/header_and_suffix_4
+参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后4位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 前三位+归属地（精确）
+端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier
+参数：mobile_header(string,必填) 手机号前3位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 前三位+归属地+后两位（精确）
+端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix2
+参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 前三位+归属地+后四位（精确）
+端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix4
+参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后4位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 归属地+后两位（精确）
+端点：POST /api/v1/query/mobile/term/area_or_carrier_and_suffix2
+参数：suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 归属地+后四位（精确）
+端点：POST /api/v1/query/mobile/term/area_or_carrier_and_suffix4
+参数：suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 通配符+前缀（模糊）
+端点：POST /api/v1/query/mobile/fuzzy/placeholder/prefix
+参数：number_of_placeholders(integer,必填) 开头占位符数量；mobile_suffix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 通配符+后缀（模糊）
+端点：POST /api/v1/query/mobile/fuzzy/placeholder/suffix
+参数：number_of_placeholders(integer,必填) 结尾占位符数量；mobile_prefix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 通配符+两端（模糊）
+端点：POST /api/v1/query/mobile/fuzzy/placeholder/before_and_after
+参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；mobile_center(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 手机号 · 通配符+包含（模糊）
+端点：POST /api/v1/query/mobile/fuzzy/placeholder/center
+参数：number_of_placeholders(integer,必填) 中间占位符数量；mobile_prefix(string,必填) 手机号开头部分；mobile_suffix(string,必填) 手机号结尾部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+
+## 姓名 · 中文（精确）
+端点：POST /api/v1/query/name/term/name
+参数：name(string,必填) 中文精确搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 拼音（精确）
+端点：POST /api/v1/query/name/term/pin_yin
+参数：pin_yin(string,必填) 拼音精确搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 混合（精确）
+端点：POST /api/v1/query/name/term/hybrid
+参数：query(string,必填) 混合精确搜索: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+中文（模糊）
+端点：POST /api/v1/query/name/fuzzy/prefix/name
+参数：name(string,必填) 中文-开头-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+拼音（模糊）
+端点：POST /api/v1/query/name/fuzzy/prefix/pin_yin
+参数：pin_yin(string,必填) 拼音-开头-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+混合（模糊）
+端点：POST /api/v1/query/name/fuzzy/prefix/hybrid
+参数：query(string,必填) 混合-开头-模糊搜索: ,自中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+中文（模糊）
+端点：POST /api/v1/query/name/fuzzy/suffix/name
+参数：name(string,必填) 中文-结尾-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+拼音（模糊）
+端点：POST /api/v1/query/name/fuzzy/suffix/pin_yin
+参数：pin_yin(string,必填) 拼音-结尾-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+混合（模糊）
+端点：POST /api/v1/query/name/fuzzy/suffix/hybrid
+参数：query(string,必填) 混合-结尾-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+中文（模糊）
+端点：POST /api/v1/query/name/fuzzy/before_and_after/name
+参数：name(string,必填) 中文-前后-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+拼音（模糊）
+端点：POST /api/v1/query/name/fuzzy/before_and_after/pin_yin
+参数：pin_yin(string,必填) 拼音-前后-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+混合（模糊）
+端点：POST /api/v1/query/name/fuzzy/before_and_after/hybrid
+参数：query(string,必填) 混合-前后-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+中文（模糊）
+端点：POST /api/v1/query/name/fuzzy/center/name
+参数：prefix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；suffix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+拼音（模糊）
+端点：POST /api/v1/query/name/fuzzy/center/pin_yin
+参数：prefix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；suffix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+混合（模糊）
+端点：POST /api/v1/query/name/fuzzy/center/hybrid
+参数：prefix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；suffix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+中文+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/name
+参数：number_of_placeholders(integer,必填) 开头占位符数量；name(string,必填) 结尾部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+拼音+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/pin_yin
+参数：number_of_placeholders(integer,必填) 开头占位符数量；pin_yin(string,必填) 结尾部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 前缀+混合+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/hybrid
+参数：number_of_placeholders(integer,必填) 开头占位符数量；query(string,必填) 结尾部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+中文+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/name
+参数：number_of_placeholders(integer,必填) 结尾占位符数量；name(string,必填) 开头部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+拼音+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/pin_yin
+参数：number_of_placeholders(integer,必填) 结尾占位符数量；pin_yin(string,必填) 开头部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 后缀+混合+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/hybrid
+参数：number_of_placeholders(integer,必填) 结尾占位符数量；query(string,必填) 开头部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+中文+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/name
+参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；name(string,必填) 中间部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+拼音+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/pin_yin
+参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；pin_yin(string,必填) 中间部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 两端+混合+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/hybrid
+参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；query(string,必填) 中间部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+中文+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/center/name
+参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix_name(string,必填) 开头部分: ,仅中文；suffix_name(string,必填) 结尾部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+拼音+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/center/pin_yin
+参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix_pin_yin(string,必填) 开头部分: ,仅拼音；suffix_pin_yin(string,必填) 结尾部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 姓名 · 包含+混合+通配符（模糊）
+端点：POST /api/v1/query/name/fuzzy/placeholder/center/hybrid
+参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix(string,必填) 开头部分: ,自适应中文/拼音；suffix(string,必填) 结尾部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+
+## 身份证 · 完整值（精确）
+端点：POST /api/v1/query/id_card/term/id_card
+参数：id_card(string,必填) 身份证号码；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area
+参数：province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生日期（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_birthday
+参数：birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生日期+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_birthday_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year
+参数：year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份+月份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month
+参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份+月份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份+月份+天数（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_day
+参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 归属地+出生年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_day_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday
+参数：birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year
+参数：year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份+月份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month
+参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份+月份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份+月份+天数（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_day
+参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期+出生年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_day_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+出生日期（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range
+参数：birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+出生日期+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year
+参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份+月份（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month
+参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份+月份+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份+月份+天数（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day
+参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 出生日期区间+年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 通配符+前缀（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/placeholder/prefix
+参数：number_of_placeholders(integer,必填) 开头占位符数量；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 通配符+后缀（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/placeholder/suffix
+参数：number_of_placeholders(integer,必填) 结尾占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 通配符+两端（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/placeholder/before_and_after
+参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；id_card_center(string,必填) 中间部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 身份证 · 通配符+包含（模糊）
+端点：POST /api/v1/query/id_card/fuzzy/placeholder/center
+参数：number_of_placeholders(integer,必填) 中间占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+
+## 姓名与身份证 · 完整值（精确）
+端点：POST /api/v1/query/name_id_card/term/name_id_card
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；id_card(string,必填) 身份证号码；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份+月份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份+月份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份+月份+天数（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生日期（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_birthday
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号归属地+出生日期+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/area_and_birthday_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份+月份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year_month
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份+月份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year_month_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份+月份+天数（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year_month_day
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/year_month_day_and_sex
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+出生日期（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+出生日期+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份+月份（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份+月份+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份+月份+天数（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 出生日期区间+年份+月份+天数+性别（模糊）
+端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day_and_sex
+参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号通配符+前缀（模糊）
+端点：POST /api/v1/query/name_id_card/placeholder/prefix
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 开头占位符数量；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号通配符+后缀（模糊）
+端点：POST /api/v1/query/name_id_card/placeholder/suffix
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 结尾占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号通配符+两端（模糊）
+端点：POST /api/v1/query/name_id_card/placeholder/before_and_after
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；id_card_center(string,必填) 中间部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与身份证 · 证号通配符+包含（模糊）
+端点：POST /api/v1/query/name_id_card/placeholder/center
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 中间占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+
+## 姓名与手机号 · 完整值（精确）
+端点：POST /api/v1/query/name_mobile/term/name_mobile
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile(string,必填) 精确手机号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 前三位+后两位（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_2
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 前三位+后四位（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_4
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 前三位+归属地（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 前三位+后两位+归属地（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix2
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 前三位+后四位+归属地（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix4
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 手机号地区+后两位（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/area_and_suffix2
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 手机号地区+后四位（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/area_and_suffix4
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 号码通配符+前缀（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/prefix
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 开头占位符数量；mobile_suffix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 号码通配符+后缀（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/suffix
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 结尾占位符数量；mobile_prefix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 号码通配符+两端（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/before_and_after
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；mobile_center(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 姓名与手机号 · 号码通配符+包含（模糊）
+端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/center
+参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 中间占位符数量；mobile_prefix(string,必填) 手机号开头部分；mobile_suffix(string,必填) 手机号结尾部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+
+## 平台账号 · QQ号（精确）
+端点：POST /api/v1/query/other/term/qq
+参数：qq(string,必填) QQ账号精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+
+## 平台账号 · 用户名（精确）
+端点：POST /api/v1/query/other/term/username
+参数：username(string,必填) 用户名精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+
+## 平台账号 · 微信ID（精确）
+端点：POST /api/v1/query/other/term/wxid
+参数：wxid(string,必填) wxid精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+
+## 多要素核验 · 姓名+身份证
+端点：POST /api/v1/query/verify/name_and_id_card
+参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；index(array,可选) 只查询指定数据库列表
+说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+
+## 多要素核验 · 姓名+身份证+手机号
+端点：POST /api/v1/query/verify/name_and_id_card_and_mobile
+参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；mobile(string,必填) 验证-手机号；index(array,可选) 只查询指定数据库列表
+说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+
+## 多要素核验 · 姓名+手机号
+端点：POST /api/v1/query/verify/name_and_mobile
+参数：name(string,必填) 验证-姓名: ,仅中文；mobile(string,必填) 验证-手机号；index(array,可选) 只查询指定数据库列表
+说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+
+## 多要素核验 · 姓名+身份证+手机号+地址
+端点：POST /api/v1/query/verify/name_and_id_card_and_mobile_and_address
+参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；mobile(string,必填) 验证-手机号；address(string,必填) 验证-地址；index(array,可选) 只查询指定数据库列表
+说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+
+## 通用查询 · 单参数
+端点：POST /api/v1/query/normal/search
+参数：query(string,必填) 通用查询；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：当你还没确定某个字段应该归到哪一类时，通用查询是最快的探测手段。
+
+## 字段字典（field_id = 中文含义）
+- name = 姓名（姓名）
+- id_card = 身份证号码（身份证号码）
+- source_site = 来源站点（来源站点文件标识SQL dump 合并库按行溯源）
+- marital_status = 婚姻状态（婚姻状态）
+- ethnic_group = 政治面貌（政治面貌）
+- job_type = 工作类型（工作类型）
+- address = 地址（地址）
+- school = 学校（学校）
+- guardian_name = 监护人姓名（监护人姓名）
+- guardian_mobile = 监护人手机号（监护人手机号）
+- guardian_id_card = 监护人身份证号（监护人身份证号）
+- email = 邮箱（邮箱）
+- username = 登录用户名（登录用户名）
+- birth_date = 出生日期（出生日期）
+- company = 公司（公司名称）
+- company_phone = 公司电话（公司联系电话）
+- company_address = 公司地址（公司地址）
+- order_time = 订单时间（订单时间）
+- nickname = 昵称（微信昵称）
+- sex = 性别（性别）
+- carrier = 运营商（手机运营商）
+- province = 省份（省份）
+- city = 城市（城市）
+- district = 区县（区县）
+- signature = 个性签名（个性签名）
+- avatar_url = 头像URL（头像URL）
+- pay_password = 支付密码（支付密码历史归档原始值）
+- security_question = 密保问题（密保问题）
+- security_answer = 密保答案（密保答案）
+- b_id = B站账号ID（Bilibili 账号 ID）
+- student_id = 学籍号（学籍号G18位数字国标学籍号格式）
+- unit = 单位（单位机构名称）
+- unique_id = 唯一编号（源数据唯一编号8位数字为主）
+- uscc_code = 统一社会信用代码（统一社会信用代码含旧式注册号组织机构代码变体）
+- age = 年龄（年龄）
+- hometowns = 家乡（家乡籍贯）
+- id_type = 证件类型（证件类型）
+- industry = 行业（行业）
+- phone_attribution = 号码归属地（手机号归属地）
+- first_hotel_name = 首次入住酒店（首次入住酒店门店）
+- first_visit_date = 首次入住日期（首次入住日期）
+- last_hotel_name = 最近入住酒店（最近入住酒店门店）
+- last_visit_date = 最近入住日期（最近入住日期）
+- times_in = 入住次数（累计入住次数）
+- total_cost = 累计消费（累计消费金额）
+- resume_summary = 简历摘要（简历摘要履历文本来源为极乱批次内容混杂）
+- wechat_id = 微信ID（微信内部账号IDwxid）
+- domain = 域名（网站域名URLCNZZ website 表 domain 列）
+- owner_id = 站长ID（CNZZ website 表 owner_id站点归属账号）
+- ip = IP地址（登录注册IP来源为二进制归档按 IPv4 形状提取）
+- mobile_2 = 备用手机号（第二联系电话约 28 为 0 占位）
+- xuexi = 学习信息（学籍班级教育备注来源合并批次内容混杂）
+- user_id = 用户ID（源系统用户ID数字序号）
+- record_time = 记录时间（来源记录时间戳unix秒原始值保留）
+- phone = 固话（固定电话座机号）
+- education = 学历（教育程度如 硕士研究生）
+- qq_id = QQ号（QQ账号数字IDcanonical 字段取代已废弃的 qq）
+- source_channel = 来源渠道（数据来源渠道标记仅允许 IOSAndroid 等平台取值见 issue7）
+- major = 专业（院系专业名称）
+- enrollment_year = 入学年份（入学年份源值保留）
+- salt = 密码Salt（UCenterDiscuz 密码加盐值salt）
+- plate_no = 车牌号（机动车号牌号码）
+- vin = 车架号（车辆识别代号车架号）
+- engine_no = 发动机号（机动车发动机号）
+- other_1 = 其他字段1来源含义未明确（其他字段1来源含义未明确 DEPRECATED 禁止新用）
+- qq = QQ号已废弃（已废弃字段仅历史索引data_0041004500590068在用新导入建议使用 qq_id）
+- other_2 = 其他字段2来源含义未明确（其他字段2来源含义未明确 DEPRECATED 禁止新用）
+- password = 密码字段历史归档原始值（密码字段历史归档原始值）
+- x_670b73ff = 制造厂名称（制造厂名称）
+- x_d28fa80b = 出厂日期（出厂日期）
+- x_a7d7e5a6 = 品牌（品牌）
+- x_2d829da7 = 银行类别（银行类别）
+- x_34943c40 = 金额（金额）
+- sms_content = 短信内容（短信内容）
+- arrears_status = 欠费状态（欠费状态）
+- createtime = 创建时间createtime（创建时间createtime）
+- cnname = 中文名cnname（中文名cnname）
+- vehicle_type = 车辆类型（机动车类型如轻便二轮摩托车）
+- vehicle_color = 车身颜色（机动车车身颜色）
+- use_nature = 使用性质（机动车使用性质营运非营运）
+- reg_date = 登记日期（机动车登记日期）
+- vehicle_status = 车辆状态（机动车状态正常注销等）
+- community_id = 社区账号ID（微信开放社区账号IDsi_ 前缀）
+- follow_list = 关注列表（关注的公众号话题ID列表分隔原始值）
+- class_info = 班级信息（就读年级班级如高中三年级04班）
+- postal_code = 邮政编码（邮政编码）
+- job_location = 意向工作城市（求职意向工作城市）
+- annual_salary = 期望年薪（求职期望年薪区间原始值）
+- monthly_salary = 期望月薪（求职期望月薪区间原始值）
+- work_years = 工作年限（工作年限如五年以上）
+- job_category = 职位类别（求职职位职能类别）
+- reg_authority = 登记机关（工商登记机关）
+- company_type = 企业类型（企业登记类型个体工商户私营企业等）
+- est_date = 成立日期（企业成立登记日期）
+- reg_capital = 注册资本（企业注册资本原始值）
+- biz_status = 经营状态（企业经营状态存续注销等）
+- approval_date = 核准日期（工商核准日期）
+- staff_count = 员工人数（企业从业员工人数）
+- legal_representative = 法人代表（企业法定代表人姓名）
+- main_products = 主营产品（企业主营产品分隔）
+- biz_model = 经营模式（企业经营模式生产厂家经销批发等）
+- company_intro = 公司简介（公司简介文本）
+- geo_lat = 纬度（地址纬度坐标）
+- geo_lon = 经度（地址经度坐标）
+- mobile_other = 其他类型号码（混在号码字段中的非手机号类型号码固定电话等用于区分展示）
+- imei = IMEI（设备国际移动识别码与手机号绑定的设备标识同一手机号可对应多条换机记录）
+- bank_card = 银行卡号（银行卡号）
+- bank_card_type = 卡类型（卡类型）
+- bank_card_location = 卡归属地（卡归属地）
+- wei_bo_id = 微博ID（微博ID）
+- uid16 = 16位UID（16位UID与手机号绑定的平台用户标识）
+- loan_time = 放款时间（网贷放款时间格式 YYYY-MM-DD HH:MM:SS）
+- loan_amount = 合同金额（网贷合同金额元原始字符串保留）
+- bank_name = 开户行名（收款账户开户行名称）
+- bank_card_repay = 还款银行卡号（还款账户银行账号）
+- bank_name_repay = 还款开户行名（还款账户开户行名称）
+- ip_location = IP归属地（IP 归属地登录操作来源地省市级）
+- order_no = 订单号（订单编号）
+- phone_other = 其他电话（同一主体的附加电话多个以分号连接）
+- account_reg_date = 账号注册日期（账号注册日期A 组源列注册日期形如 YYYY-MM-DD）
+- account_reg_time = 账号注册时间（账号注册时间A 组源列注册时间形如 HH:MM:SS）
+- service_plan = 套餐（资费套餐服务计划名称运营商侧）
+- nation = 民族（民族）
+- policy_no = 保单号（保单号投保单号合同号）
+- policy_type = 险种（险种名称险种代码产品名称）
+- channel = 渠道（业务渠道销售方式交易类别）
+- premium = 保费（保险费首年保费标准保费）
+- insured_amount = 保额（保险金额基本保额风险保额）
+- commission = 佣金与手续费（佣金手续费代理费服务费）
+- salary = 工资薪酬（工资薪酬应发实发）
+- bonus = 奖金津贴（奖金津贴补贴绩效）
+- amount_other = 其他金额（未能归类的金额比率份数等数值列兜底保证不丢列）
+- recharge = 充值金额（博彩彩票平台会员充值额度或存款总额用户裁决 2026-10-13 新增）
+- balance = 账户余额（博彩彩票平台会员账户余额用户裁决 2026-10-13 新增）
+- title_series = 职称系列（职称评审系列专业名称如 快递工程）
+- title_name = 资格名称（取得的专业技术资格职称名称）
+- review_date = 评审时间（职称评审通过时间）
+- cert_no = 证书编号（资格证书编号）
+- review_committee = 评审委员会（职称评审委员会名称）
+- verify_code = 在线验证码（证书在线查验验证码）
+- publish_doc_no = 公布文号（职称结果公布文号）
+- mobile = 手机号（手机号）
+- x_08fdaf53 = 企业中文名（企业中文名）
+- x_fb69b1ae = 住所（住所）
+- x_7b4fbd55 = 负责人证件名称（负责人证件名称）
+- x_f36a7ee9 = 经营者姓名（经营者姓名）
+- x_2eb3b031 = 经营场所（经营场所）
+- x_67cabae5 = 与户主关系（与户主关系）
+- publish_date = 公布时间（职称结果公布时间）
+- vehicle_brand = 车辆品牌（机动车品牌源列 BRAND）
+- vehicle_series = 车系（机动车车系）
+- vehicle_model = 车型（机动车销售车型）
+- vehicle_config = 车辆配置（机动车配置版本）
+- court = 执行法院（法院执行案件承办法院）
+- case_no = 案号（法院执行案件案号）
+- doc_no = 执行依据文号（法院执行依据判决裁定文号）
+- case_time = 立案时间（法院执行案件立案时间）
+- record_type = 记录类型（法院名单类型被执行人  限制消费人员）
+- final_date = 结案日期（法院执行案件结案终本日期）
+- unpaid_amount = 未履行金额（法院执行案件未履行金额）
+- exec_target = 执行标的（法院执行案件执行标的）
+- publish_time = 发布日期（法院名单发布日期）
+- stat_time = 户籍统计时间（户籍数据统计时间源列统计时间形如 20160105 11:19:58）
+- cur_city = 现居城市（现居地址-市级源列现居地址市）
+- cur_town = 现居乡镇（现居地址-乡镇源列现居地址乡）
+- cur_village = 现居村（现居地址-村源列现居地址村）
+- prof = 职业prof（职业prof）
+- unit_type = 机构类型（机构类型村民委员会居民委员会等）
+- org_name = 组织名称（组织机构全称源列组织名称）
+- police_no = 警号（警务人员警号源列YHM11-12 位数字不等于登录账号故不复用 username）
+- edegree = 学历edegree（学历edegree）
+- introduction = introduction（introduction）
+- chain = chain（chain）
+- chain_node = chain_node（chain_node）
+- product_node = product_node（product_node）
+- business_start = 营业期限起（营业期限起始日期）
+- business_end = 营业期限止（营业期限截止日期）
+- profit = 利润（利润带单位的可读文本）
+- tag = tag（tag）
+- raw_tag = 企业标签（企业标签可读文本如高新技术企业）
+- reg_capital_currency = 注册资本币种（注册资本的币种如人民币元）
+- business_scope = 经营范围（企业经营范围）
+- shareholder = shareholder（shareholder）
+- professional_title = professional_title（professional_title）
+- subject = subject（subject）
+- research_field = research_field（research_field）
+- personal_experience = personal_experience（personal_experience）
+- award_experience = award_experience（award_experience）
+- paper = paper（paper）
+- tech_achievement = tech_achievement（tech_achievement）
+- email_other = 其他邮箱（同一条记录里第 2 个及以后的邮箱多个用  连接）
+- fax = 传真（传真号码）
+- remark = 备注（备注自由文本）
+- revenue = 营收（营收）
+- record_date = record_date（record_date）
+- workplace = workplace（workplace）
+- big_source = BIG_SOURCE（BIG_SOURCE）
+- identity_type = IDENTITY_TYPE（IDENTITY_TYPE）
+- src_address = SRC_ADDRESS（SRC_ADDRESS）
+- x_ed9f6d4d = 类别（类别）
+- x_f3ea6d34 = 操作（操作）
+- x_64066429 = 安徽省芜湖市无为市石涧镇柴林村民委员会（安徽省芜湖市无为市石涧镇柴林村民委员会）
+- x_95e19f5e = 安徽省芜湖市繁昌县繁阳镇范马村村民委员会（安徽省芜湖市繁昌县繁阳镇范马村村民委员会）
+- id_card_masked = 掩码身份证（前10位4星号后4位 的掩码身份证合法形态非坏值）
+- order_amount = 订单金额（订单总金额）
+- order_state = 订单状态（订单状态如已完成）
+- tracking_no = 快递单号（快递物流运单号）
+- ship_time = 发货时间（订单发货时间）
+- pay_time = 支付时间（订单支付时间）
+- person_identity = 个人身份（工人干部无其它）
+- order_date = 订单日期order_date（订单日期order_date）
+- goods = 商品goods（商品goods）
+- data_avatarurl = 头像链接data_avatarurl（头像链接data_avatarurl）
+- data_group_state = 拼团状态data_group_state（拼团状态data_group_state）
+- data_front_end_time = 定金结束时间data_front_end_time（定金结束时间data_front_end_time）
+- data_tail_start_time = 尾款开始时间data_tail_start_time（尾款开始时间data_tail_start_time）
+- data_tail_end_time = 尾款结束时间data_tail_end_time（尾款结束时间data_tail_end_time）
+- data_remark_image_urls = 备注图片链接data_remark_image_urls（备注图片链接data_remark_image_urls）
+- data_tail_pay_time = 尾款支付时间data_tail_pay_time（尾款支付时间data_tail_pay_time）
+- intl_phone = 境外电话（非大陆号码原样保留台湾9 位疑为去掉前导 0 的台湾手机8 位疑为新加坡香港）
+- tw_id_no = 台湾身份证号（台湾身份证字号1 个字母9 位数字）
+- cp = 车辆厂牌cp（车辆厂牌cp）
+- zt = 状态zt（状态zt）
+- x_5f14652e = 户型（户型）
+- x_c6b9a8cf = 付款方式（付款方式）
+- x_105d6502 = 芬腾生活旗舰店（芬腾生活旗舰店）
+- f_1 = 第1剂次接种时间（第1剂次接种时间）
+- f_2 = 第2剂次接种时间（第2剂次接种时间）
+- f_3 = 第3剂次接种时间（第3剂次接种时间）
+- x_77c64529 = 统计时间（统计时间）
+- x_af44cf50 = 编码编号（编码编号）
+- x_500d9eb9 = 用户姓名（用户姓名）
+- x_05d327e6 = 学生姓名（学生姓名）
+- x_cd2d0613 = 学生年级（学生年级）
+- x_4ff98b0a = 班级名称（班级名称）
+- x_dbc78236 = 院系名称（院系名称）
+- x_cec3af3e = 省份城市（省份城市）
+- x_b623cd18 = 行业关键词（行业关键词）
+- house_no = 房号（房屋房号）
+- house_layout = 户型格局（户型格局形如 322）
+- house_area = 房屋面积（房屋面积单位平方米）
+- building_no = 楼栋（楼栋号）
+- x_b396d5ab = 暂停参保日期（暂停参保日期）
+- x_8abd1f95 = 开始参保日期（开始参保日期）
+- site = 拼接地址信息（台湾户籍表 site 列出生日期年龄地址邮编等用冒号拼成的一串原样保留未拆分）
+- name_other = 其他姓名（同一行的第二第三个人名联系人共有人等）
+- agent_name = 经纪人姓名（经纪人姓名）
+- x_0170f2fd = 使用人（使用人）
+- x_bf2fb315 = 车牌号码（车牌号码）
+- type = 操作类型（记录的类型工单数据中指流转动作）
+- operatewebsit = 操作网点（经办的服务网点或中心名称可能带网点编码）
+- workerorderstatus = 工单状态（工单所处的处理环节）
+- workerordertype = 工单类型（工单业务类别）
+- feedback = 反馈结果（工单的反馈短语）
+- notes = 附注（记录附带的文字说明）
+- returned_at = 退回时间（记录被退回的时间）
+- scantime = 扫描时间scantime（扫描时间scantime）
+- bz = 备注bz（备注bz）
+- xtly = 系统来源xtly（系统来源xtly）
+- color = 颜色color（颜色color）
+- scanmethod = 扫描方式scanmethod（扫描方式scanmethod）
+- member_name = 会员姓名member_name（会员姓名member_name）
+- prov = 省份prov（省份prov）
+- region = 地区region（地区region）
+- sdate = 业务日期sdate（业务日期sdate）
+- cardname = 卡名称cardname（卡名称cardname）
+- tenantid = 租户编号tenantid（租户编号tenantid）
+- channelname = 渠道名称channelname（渠道名称channelname）
+- constellation = 星座constellation（星座constellation）
+- headimgurl = 头像链接headimgurl（头像链接headimgurl）
+- citynm = 城市名称citynm（城市名称citynm）
+- bplace = 出生地bplace（出生地bplace）
+- hhplace = 户籍地hhplace（户籍地hhplace）
+- query_string = 查询字符串query_string（查询字符串query_string）
+- marr = 婚姻状况marr（婚姻状况marr）
+- avatar = 头像avatar（头像avatar）
+- permanent_address = 常住地址permanent_address（常住地址permanent_address）
+- acceptdate = 受理日期acceptdate（受理日期acceptdate）
+- duration = 有效期限duration（有效期限duration）
+- validdate = 有效期截止日validdate（有效期截止日validdate）
+- recipient_name = 收件人姓名recipient_name（收件人姓名recipient_name）
+- postman_name = 投递员姓名postman_name（投递员姓名postman_name）
+- systemeditingdate = 系统编辑日期systemeditingdate（系统编辑日期systemeditingdate）
+- time = 时间time（时间time）
+- regtime = 登记时间regtime（登记时间regtime）
+- cardtype = 卡类型cardtype（卡类型cardtype）
+- hkdz = 户口地址hkdz（户口地址hkdz）
+- open_day = 开户日期open_day（开户日期open_day）
+- give_day = 发放日期give_day（发放日期give_day）
+- add = 地址add（地址add）
+- owner = 所有人owner（所有人owner）
+- dwelling_place = 住所地dwelling_place（住所地dwelling_place）
+- manufacturer_model = 厂牌型号manufacturer_model（厂牌型号manufacturer_model）
+- first_work_date = 首次参加工作日期（首次参加工作日期）
+- hukou_type = 户口性质（户口性质）
+- insured_person_type = 参保人员类型（参保人员类型）
+- hukou_district = 户籍行政区划（户口所在行政区划名称或区划代码不是居住区县）
+- contact_name = 联系人姓名（同一行的关联人联系人姓名）
+- contact_phone = 联系人电话（联系人的电话非本人号码不占本人手机槽位）
+- hospital_1 = 定点医院1（医保定点医院 1）
+- hospital_2 = 定点医院2（医保定点医院 2）
+- hospital_3 = 定点医院3（医保定点医院 3）
+- hospital_4 = 定点医院4（医保定点医院 4）
+- hospital_5 = 定点医院5（医保定点医院 5）
+- bank_account = 银行账户号（非银行卡形态的账号存折号账户号银行卡号在 bank_card）
+- src_id = 来源编号（本地来源字典ledger src_dict里的编号对应哪个源文件表与清洗规则版本用于整文件纠错重做）
+- other_id_no = 其他证件号（非身份证证件号护照通行证等及未通过校验的身份证号原样保存类型见 id_type）
+- id_card_invalid = 校验未通过身份证号（声明为身份证但校验位日期段位数不对的号原样保存不能当有效身份证号）
+- passport_no = 护照号（护照号码原样保存）
+- hk_macao_permit_no = 港澳通行证号（港澳居民来往内地通行证号码原样保存）
+- hk_macao_id_no = 港澳身份证号（香港澳门居民身份证号码原样保存）
+- foreigner_permit_no = 外国人永居证号（外国人永久居留身份证号码原样保存）
+- residence_permit_no = 港澳台居住证号（港澳台居民居住证号码原样保存）
+- related_mobile = 关联手机号（被关联的一方数据主人的手机号同一行里的人是与其有关联关系的人）
+- related_info = 关联信息（被关联一方带的说明如同校同学的学校）
+- x_9a2dba3c = 支付（支付）
+- store_name = 门店名称（门店名称）
+- created_at = 创建时间（创建时间）
+- updated_at = 更新时间（更新时间）
+- product_spec = 商品规格（商品规格）
+- x_c81cfde5 = 物流（物流）
+- delivery_note = 快递通知内容（快递通知内容）
+- related_ref = 关联编号（被关联的一方数据主人的编号10 位数字含义不明原样保留）
+- relation = 关联关系（与数据主人的关系标签如同事1）
+- x_e4e6cebb = 搬迁农户基本信息（搬迁农户基本信息）
+- x_00da3a6f = 安置点（安置点）
+- x_0ff85993 = 贵宾姓名（贵宾姓名）
+- x_ff24eaa4 = 通信地址（通信地址）
+- x_25b04758 = 开户银行（开户银行）
+- loan_product = 贷款产品（贷款产品）
+- x_821f93e8 = 真实姓名（真实姓名）
+- x_ef64d8b7 = 就诊医院（就诊医院）
+- x_3eba6397 = 服务类型（服务类型）
+- x_6251dfbb = 诊断类型（诊断类型）
+- x_89b4aa63 = 时间（时间）
+- customer = 客户名称（工单客户的姓名或单位名称）
+- operator = 操作人（执行该操作的人员或单位可能带账号编码）
+- archived_at = 归档时间（记录被归档的时间）
+- last_login_time = 最后登录时间（最后登录时间）
+- x_766b0a19 = 安装日期（安装日期）
+- reg_no = 工商注册号（工商注册号）
+- x_128f9f7f = 户籍地址（户籍地址）
+- street = 街道（街道）
+- product_name = 商品名称（商品名称）
+- product_price = 商品价格（商品价格）
+- specification = 规格（规格）
+- x_e0f24e6d = 预约医院名称（预约医院名称）
+- x_96b865d2 = 体检登记日期（体检登记日期）
+- x_5aba1b68 = 健康证号（健康证号）
+- x_fd0604e6 = 发证日期（发证日期）
+- x_ab75e129 = 证书有效期范围（证书有效期范围）
+- x_b70c2d28 = 价格（价格）
+- x_831a854d = 年级名称（年级名称）
+- x_ac1459f0 = 所属区域（所属区域）
+- x_f49ffe29 = 计划运作区域（计划运作区域）
+- shop_name = 店铺名称（店铺名称）
+- input_date = 录入日期input_date（录入日期input_date）
+- update_date = 更新日期update_date（更新日期update_date）
+- position = 职位position（职位position）
+- relationship = 关系relationship（关系relationship）
+- data_message = 数据内容留言data_message（数据内容留言data_message）
+- work_place = 工作地点work_place（工作地点work_place）
+- contact = 联系人contact（联系人contact）
+- address1 = 地址二address1（地址二address1）
+- shippername = 发货人姓名shippername（发货人姓名shippername）
+- household_member_1 = 家庭成员1与户主关系姓名身份证号（家庭成员1与户主关系姓名身份证号）
+- household_member_2 = 家庭成员2与户主关系姓名身份证号（家庭成员2与户主关系姓名身份证号）
+- household_member_3 = 家庭成员3与户主关系姓名身份证号（家庭成员3与户主关系姓名身份证号）
+- household_member_4 = 家庭成员4与户主关系姓名身份证号（家庭成员4与户主关系姓名身份证号）
+- department = 部门（部门）
+- sms_time = 短信时间（短信时间）
+- country = 国家（国家）
+- enterprisename = 企业名称enterprisename（企业名称enterprisename）
+- x_8ba46c43 = 签名（签名）
+- send_time = 发送时间（发送时间）
+- x_d9dfbd20 = 家长名字（家长名字）
+- marriage_reg_type = 婚姻登记类型（婚姻登记类型）
+- x_84f7ecf3 = 申报乡镇（申报乡镇）
+- x_c2643175 = 出生年月（出生年月）
+- x_aa3fea58 = 文化程度（文化程度）
+- x_f1a093b1 = 原聘专业技术职务等级（原聘专业技术职务等级）
+- x_12e81708 = 专业技术职务（专业技术职务）
+- x_ab4af620 = 晋升专业技术职务等级（晋升专业技术职务等级）
+- x_23face71 = 行政区划名称（行政区划名称）
+- x_7bfb547b = 门店名称（门店名称）
+- x_1b85c2e2 = 售达方名称（售达方名称）
+- x_1598ece2 = 财务联系人（财务联系人）
+- x_5d7941a6 = 开户银行所在省市（开户银行所在省市）
+- x_174b3d42 = 支行 分理处（支行 分理处）
+- x_d1320b9b = 账户名称:收款单位（账户名称:收款单位）
+- industry_code = 行业代码（行业代码）
+- paid_in_capital = 实缴资本（实缴资本）
+- business_term = 营业期限（营业期限）
+- community_name = 小区名称（小区名称）
+- parent_company = 母公司名称（母公司名称）
+- exam_content = 考试内容（考试内容）
+- program_duration = 年制（年制）
+- health_status = 身体状况（身体状况）
+- work_start_date = 工作时间（工作时间）
+- study_mode = 学习形式（学习形式）
+- confirm_method = 确认方式（确认方式）
+- x_7235cc5a = 食堂名称按许可证规范填写（食堂名称按许可证规范填写）
+- x_d9b8913f = 阳光厨房（阳光厨房）
+- x_2663ba46 = 食品安全管理员（食品安全管理员）
+- x_033d555c = 日供餐次（日供餐次）
+- x_6a331940 = 管理模式（管理模式）
+- x_a34e14e6 = 统一配送公司全称（统一配送公司全称）
+- x_7477c06a = 采购模式（采购模式）
+- x_0fd3b893 = 县市区（县市区）
+- x_c638c6e4 = 学校食堂名称按许可证名称填写（学校食堂名称按许可证名称填写）
+- x_76fe69ef = 乡镇街道（乡镇街道）
+- x_a72a21ac = 社区村居（社区村居）
+- x_45f44866 = 具体地址按许可证名称填写（具体地址按许可证名称填写）
+- x_8018ae83 = 学校食堂幼儿园食堂（学校食堂幼儿园食堂）
+- x_84b679d0 = 学校幼儿园类型（学校幼儿园类型）
+- x_2d9549ce = 住所经营场所（住所经营场所）
+- x_9cfcee3e = 行业门类（行业门类）
+- x_b81d60e7 = 联络员（联络员）
+- intime = 入库时间intime（入库时间intime）
+- exammethod = 检查方法exammethod（检查方法exammethod）
+- opinions = 诊断意见opinions（诊断意见opinions）
+- sndsiteid = 送检机构sndsiteid（送检机构sndsiteid）
+- uname = 用户名称uname（用户名称uname）
+- fanwei = 经营范围fanwei（经营范围fanwei）
+- faren = 法人faren（法人faren）
+- leixin = 企业类型leixin（企业类型leixin）
+- qcc_hangye = 企查查行业qcc_hangye（企查查行业qcc_hangye）
+- shengfen = 省份shengfen（省份shengfen）
+- shiqu = 市区shiqu（市区shiqu）
+- bussiness_scope = 业务范围bussiness_scope（业务范围bussiness_scope）
+- company_logo = 公司标志company_logo（公司标志company_logo）
+- created = 创建时间created（创建时间created）
+- modified = 修改时间modified（修改时间modified）
+- reg_place = 注册地reg_place（注册地reg_place）
+- status = 状态status（状态status）
+- lrrq = 录入日期lrrq（录入日期lrrq）
+- xgrq = 修改日期xgrq（修改日期xgrq）
+- settletime = 结算时间settletime（结算时间settletime）
+- servertype = 服务类型servertype（服务类型servertype）
+- bankcardname = 银行卡户名bankcardname（银行卡户名bankcardname）
+- passport_expires = 护照到期日passport_expires（护照到期日passport_expires）
+- place_of_birth = 出生地点place_of_birth（出生地点place_of_birth）
+- platform = 所属平台（所属平台）
+- spec = 规格（规格）
+- quantity = 数量（数量）
+- cost_price = 成本价（成本价）
+- paid_amount = 实付金额（实付金额）
+- freight = 运费（运费）
+- redeemer = 核销人（核销人）
+- buyer_message = 买家留言（买家留言）
+- x_41deb734 = 医院（医院）
+- x_e3d73b3f = 科室（科室）
+- x_abc09e71 = 个人照片（个人照片）
+- x_ce022821 = 问答（问答）
+- x_fcac7e19 = 职称（职称）
+- x_5642ae9f = 单位简称（单位简称）
+- x_22c6b359 = 参保日期（参保日期）
+- x_499241d0 = 查询时间（查询时间）
+- x_ffc80570 = 险种名称（险种名称）
+- x_509bf801 = 险种名称映射（险种名称映射）
+- x_bdab36c5 = 首次缴费日期（首次缴费日期）
+- x_025d4c69 = 常住地地址（常住地地址）
+- x_729158a2 = 户口性质（户口性质）
+- x_3f17c2b1 = 办理地址（办理地址）
+- x_b957bec4 = 婚姻信息（婚姻信息）
+- x_c63f79e6 = 来源（来源）
+- x_8cafed99 = 合伙人地址（合伙人地址）
+- first_name = 名（名）
+- last_name = 姓（姓）
+- currency = 币种（币种）
+- blood_type = 血型（血型）
+- test_result = 检测结果（检测结果）
+- residence_type = 户籍常住类型（户籍常住类型）
+- medical_insurance_type = 医疗保险类型（医疗保险类型）
+- x_d4654cc5 = 家长姓名（家长姓名）
+- commission_rate = 分佣比例（分佣比例）
+- payment_method = 付款方式（付款方式）
+- unit_price = 销售单价（销售单价）
+- refund_status = 退款状态（退款状态）
+- order_remark = 订单备注（订单备注）
+- religion = 宗教信仰（宗教信仰）
+- person_category = 人员类别（人员类别）
+- pension_balance = 养老账户余额（养老账户余额）
+- principal = 本金（本金）
+- interest = 利息（利息）
+- insured_unit_type = 参保单位类型（参保单位类型）
+- insurance_type = 险种（险种）
+- insurance_status = 参保状态（参保状态）
+- extracted_data_country = 提取结果国家extracted_data_country（提取结果国家extracted_data_country）
+- extracted_data_source_url = 提取结果来源链接extracted_data_source_url（提取结果来源链接extracted_data_source_url）
+- extracted_data_school_name = 提取结果学校名称extracted_data_school_name（提取结果学校名称extracted_data_school_name）
+- extracted_data_website_url = 提取结果网站链接extracted_data_website_url（提取结果网站链接extracted_data_website_url）
+- job_title = 职务名称job_title（职务名称job_title）
+- message = 留言message（留言message）
+- processed_at = 处理时间processed_at（处理时间processed_at）
+- admin_notes = 管理员备注admin_notes（管理员备注admin_notes）
+- corpname = 单位名称corpname（单位名称corpname）
+- regcertno = 注册证书编号regcertno（注册证书编号regcertno）
+- regsealcode = 执业印章号regsealcode（执业印章号regsealcode）
+- regstartdate = 注册起始日期regstartdate（注册起始日期regstartdate）
+- reason = 原因reason（原因reason）
+- lqdd = 领取地点lqdd（领取地点lqdd）
+- bgddmc = 办理地点名称bgddmc（办理地点名称bgddmc）
+- recipient_address = 收件地址recipient_address（收件地址recipient_address）
+- name1 = 姓名二name1（姓名二name1）
+- nationality1 = 国籍二nationality1（国籍二nationality1）
+- work_place1 = 工作地点二work_place1（工作地点二work_place1）
+- last_login = 最后登录时间last_login（最后登录时间last_login）
+- date_joined = 注册加入时间date_joined（注册加入时间date_joined）
+- auth_provider = 登录认证方auth_provider（登录认证方auth_provider）
+- google_avatar_url = 谷歌头像链接google_avatar_url（谷歌头像链接google_avatar_url）
+- fieldname0 = 日期字段含义待核fieldname0（日期字段含义待核fieldname0）
+- chinese_name = 中文姓名chinese_name（中文姓名chinese_name）
+- hobbies = 爱好hobbies（爱好hobbies）
+- native_language = 母语native_language（母语native_language）
+- collection_mode = 征收方式（征收方式）
+- benefit_status = 待遇享受状态（待遇享受状态）
+- x_8808e2ed = 采集地点（采集地点）
+- x_7afa7e39 = 登记人（登记人）
+- x_21bcfedb = 报告日期（报告日期）
+- birth_year = 出生年份（出生年份）
+- father_name = 父亲姓名（父亲姓名）
+- mother_name = 母亲姓名（母亲姓名）
+- height = 身高（身高）
+- township = 乡镇街道（乡镇街道）
+- village = 村（村）
+- village_group = 村民组（村民组）
+- work_out_time = 外出务工时间（外出务工时间）
+- work_location = 务工地（务工地）
+- industry_sub = 行业小类（行业小类）
+- labor_skill = 劳动技能（劳动技能）
+- work_town = 务工所在乡镇（务工所在乡镇）
+- work_months = 务工时间月（务工时间月）
+- x_abc0ac79 = 产品名称（产品名称）
+- x_2cded3d5 = 保障期限（保障期限）
+- x_fcf77251 = 月收入（月收入）
+- x_d1c8cc54 = 保单形式（保单形式）
+- x_e6f46759 = 保险责任（保险责任）
+- x_dcd13c2a = 投保目的（投保目的）
+- x_7064d396 = 缴费期限（缴费期限）
+- x_2343e672 = 投资人（投资人）
+- x_48a64eb4 = 开户行（开户行）
+- x_232cb03e = 身份证到期日（身份证到期日）
+- x_6c75d791 = 供养子女数（供养子女数）
+- x_7c84132e = 居住类型（居住类型）
+- x_54a9dc9c = 直系亲属姓名（直系亲属姓名）
+- x_ba67669d = 直属关系（直属关系）
+- x_91061a56 = 部门（部门）
+- x_cd439f65 = 现单位工作起始时间（现单位工作起始时间）
+- x_6617507e = 借款日期（借款日期）
+- x_96c2bffd = 职务职称（职务职称）
+- x_fe945e5a = 审核（审核）
+- x_cb8a39d9 = 银行（银行）
+- x_dbdd75ad = 开户网点（开户网点）
+- x_e8f5f9f4 = 手机银行（手机银行）
+- x_c2613e4a = 银行卡预留号码（银行卡预留号码）
+- nationality = 国籍（国籍）
+- x_0384c732 = 身份证到期时间（身份证到期时间）
+- x_63ba2f34 = 签发机关（签发机关）
+- x_d4e0b7ad = 从业状况（从业状况）
+- x_36237ca1 = 监护人性别（监护人性别）
+- x_bd2c5d97 = 监护人出生日期（监护人出生日期）
+- x_ce9c95c0 = 所属学院（所属学院）
+- x_962898f6 = 学科（学科）
+- x_7c130d80 = 市（市）
+- x_1e09615a = 县区（县区）
+- x_62e951a6 = 状态（状态）
+- division_code = 行政区划代码（行政区划代码）
+- labelnames = 标签名称labelnames（标签名称labelnames）
+- nplace = 籍贯nplace（籍贯nplace）
+- escu = 文化程度含义待核escu（文化程度含义待核escu）
+- regpeople = 注册人regpeople（注册人regpeople）
+- surrogateid = 代理编号surrogateid（代理编号surrogateid）
+- failmsg = 失败原因failmsg（失败原因failmsg）
+- stopdate = 停用日期stopdate（停用日期stopdate）
+- qiyu = 原列qiyu含义待核qiyu（原列qiyu含义待核qiyu）
+- xingming = 姓名xingming（姓名xingming）
+- tenderer_contactor = 招标联系人tenderer_contactor（招标联系人tenderer_contactor）
+- supervisedeptname = 监督部门名称supervisedeptname（监督部门名称supervisedeptname）
+- platformname = 平台名称platformname（平台名称platformname）
+- tenderer_name = 招标人名称tenderer_name（招标人名称tenderer_name）
+- bidsectionnames = 标段名称bidsectionnames（标段名称bidsectionnames）
+- home_address = 家庭住址home_address（家庭住址home_address）
+- supporter_name = 资助人姓名supporter_name（资助人姓名supporter_name）
+- supporter_address = 资助人地址supporter_address（资助人地址supporter_address）
+- memo = 备忘memo（备忘memo）
+- hangye = 行业hangye（行业hangye）
+- applytype = 申请类型applytype（申请类型applytype）
+- makecardprogress = 制卡进度makecardprogress（制卡进度makecardprogress）
+- entname = 企业名称entname（企业名称entname）
+- householdadd = 户籍地址householdadd（户籍地址householdadd）
+- cardstate = 卡状态cardstate（卡状态cardstate）
+- org = 机构org（机构org）
+- errormsg = 错误信息errormsg（错误信息errormsg）
+- x_11f9cbc7 = 汽车车型（汽车车型）
+- x_f0c2153d = 行驶里程（行驶里程）
+- x_bcfaadd9 = 上牌时间（上牌时间）
+- x_63cbef15 = 保险到期日期（保险到期日期）
+- x_ecb1d894 = 银行抵压（银行抵压）
+- x_469893ee = 车生产地（车生产地）
+- x_fb8db8fa = 国产进口（国产进口）
+- x_558cb302 = 制造国（制造国）
+- x_db2e9b53 = 车主（车主）
+- x_15f832d5 = 现居地址（现居地址）
+- x_307a7a98 = 建档日期（建档日期）
+- x_beef2c08 = 更新日期（更新日期）
+- x_48312867 = 录入日期（录入日期）
+- x_d4ddac3d = 签约医生姓名（签约医生姓名）
+- x_f6a6dac6 = 建档医生姓名（建档医生姓名）
+- x_000a0211 = 更新人姓名（更新人姓名）
+- x_d5a545ac = 更新录入人姓名（更新录入人姓名）
+- x_10ec7b45 = 登记住址（登记住址）
+- x_4d65ef03 = 子女信息（子女信息）
+- household_relation = 与户主关系（与户主关系）
+- smoking_status = 吸烟状况（吸烟状况）
+- courier = 快递员courier（快递员courier）
+- data_extract_time = 数据提取时间data_extract_time（数据提取时间data_extract_time）
+- data_front_start_time = 定金开始时间data_front_start_time（定金开始时间data_front_start_time）
+- data_earnest_pay_time = 定金支付时间data_earnest_pay_time（定金支付时间data_earnest_pay_time）
+- bank = 银行bank（银行bank）
+- county = 区县county（区县county）
+- companyname = 公司名称companyname（公司名称companyname）
+- member_address = 会员地址member_address（会员地址member_address）
+- product_search_most = 最常搜索商品product_search_most（最常搜索商品product_search_most）
+- lastbuytime = 最后购买时间lastbuytime（最后购买时间lastbuytime）
+- std_address = 标准地址std_address（标准地址std_address）
+- pickup_name = 取件人姓名pickup_name（取件人姓名pickup_name）
+- acceptcity = 受理城市acceptcity（受理城市acceptcity）
+- registrationauthority = 登记机关registrationauthority（登记机关registrationauthority）
+- cust_name = 客户名称cust_name（客户名称cust_name）
+- vehicle_code = 车辆识别代号vehicle_code（车辆识别代号vehicle_code）
+- first_reg_date = 初次登记日期first_reg_date（初次登记日期first_reg_date）
+- zhonglei = 种类zhonglei（种类zhonglei）
+- fangwei = 经营范围fangwei（经营范围fangwei）
+- data = 数据内容姓名data（数据内容姓名data）
+- consigneename = 收货人姓名consigneename（收货人姓名consigneename）
+- shi = 时间戳shi（时间戳shi）
+- bodypartcn = 检查部位bodypartcn（检查部位bodypartcn）
+- studytime = 检查时间studytime（检查时间studytime）
+- jingying = 经营状态jingying（经营状态jingying）
+- ziben = 注册资本ziben（注册资本ziben）
+- found_date = 成立日期found_date（成立日期found_date）
+- registered_capital = 注册资本金registered_capital（注册资本金registered_capital）
+- personnelname = 人员姓名personnelname（人员姓名personnelname）
+- extracted_data_city = 提取结果城市extracted_data_city（提取结果城市extracted_data_city）
+- extracted_data = 提取结果名称extracted_data（提取结果名称extracted_data）
+- extracted_data_logo_url = 提取结果标志链接extracted_data_logo_url（提取结果标志链接extracted_data_logo_url）
+- extracted_data_scrape_method = 提取方式extracted_data_scrape_method（提取方式extracted_data_scrape_method）
+- regenddate = 注册截止日期regenddate（注册截止日期regenddate）
+- style = 样式类别style（样式类别style）
+- recipient = 收件人recipient（收件人recipient）
+- position1 = 职位二position1（职位二position1）
+- cookie_consent_timestamp = 同意缓存条款时间cookie_consent_timestamp（同意缓存条款时间cookie_consent_timestamp）
+- org_address = 机构地址org_address（机构地址org_address）
+- middle_name = 中间名middle_name（中间名middle_name）
+- djdate = 登记日期djdate（登记日期djdate）
+- projectname = 项目名称projectname（项目名称projectname）
+- homebred_or_import = 国产或进口homebred_or_import（国产或进口homebred_or_import）
+- obtain_quomodo = 获得方式obtain_quomodo（获得方式obtain_quomodo）
+- patienttype = 患者类型patienttype（患者类型patienttype）
+- namecode = 姓名拼音码namecode（姓名拼音码namecode）
+- firstvisit = 首次就诊时间firstvisit（首次就诊时间firstvisit）
+- homeaddress = 家庭地址homeaddress（家庭地址homeaddress）
+- tender_agency_name = 招标代理机构名称tender_agency_name（招标代理机构名称tender_agency_name）
+- supervisedepttel = 监督部门电话supervisedepttel（监督部门电话supervisedepttel）
+- family_member_name = 家庭成员姓名family_member_name（家庭成员姓名family_member_name）
+- servicebank = 服务银行servicebank（服务银行servicebank）
+- fzrq = 发证日期fzrq（发证日期fzrq）
+- djrq = 登记日期djrq（登记日期djrq）
+- hp1 = 号牌种类hp1（号牌种类hp1）
+- use_type = 使用性质use_type（使用性质use_type）
+- mortagage_state = 抵押状态mortagage_state（抵押状态mortagage_state）
+- sourcetype = 来源类型sourcetype（来源类型sourcetype）
+- lastvisit = 末次就诊时间lastvisit（末次就诊时间lastvisit）
