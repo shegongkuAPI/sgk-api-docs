@@ -4,6 +4,9 @@ name: docs
 # 1. 校验生成器可重建（防止手改页面与生成器漂移）
 # 2. 每周一自动重跑一次，给搜索引擎与 AI 引擎喂“页面有更新”的新鲜度信号
 # 3. 构建并部署 GitHub Pages
+#
+# README.md 由 scripts/generate_docs.py 的模板生成。若有人手改 README 而模板未同步，
+# 本流程会失败并跳过自动提交，不会把手写内容覆盖掉。
 on:
   push:
     branches: [main]
@@ -40,11 +43,19 @@ jobs:
           python scripts/generate_docs.py
           python scripts/check_links.py
 
+      - name: Guard README against template drift
+        run: |
+          if ! git diff --quiet -- README.md; then
+            echo "::error file=README.md::README.md 与 scripts/generate_docs.py 的模板不一致，已取消自动提交以免覆盖手写内容；请先同步模板。"
+            git checkout -- README.md
+            exit 1
+          fi
+
       - name: Commit if changed
         run: |
           git config user.name  "shegongkuAPI"
           git config user.email "51538708+shegongkuAPI@users.noreply.github.com"
-          git add -A
+          git add docs llms.txt llms-full.txt mkdocs.yml robots.txt
           if ! git diff --cached --quiet; then
             git commit --allow-empty-message -m ""
             git pull --rebase origin main
