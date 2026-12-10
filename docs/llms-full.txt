@@ -6,597 +6,597 @@
 ## 手机号 · 完整值（精确）
 端点：POST /api/v1/query/mobile/term
 参数：mobile(string,必填) 精确手机号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 前三位+后两位（精确）
 端点：POST /api/v1/query/mobile/term/header_and_suffix_2
 参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 前三位+后四位（精确）
 端点：POST /api/v1/query/mobile/term/header_and_suffix_4
 参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后4位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 前三位+归属地（精确）
 端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier
 参数：mobile_header(string,必填) 手机号前3位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 前三位+归属地+后两位（精确）
 端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix2
 参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 前三位+归属地+后四位（精确）
 端点：POST /api/v1/query/mobile/term/header_and_area_or_carrier_and_suffix4
 参数：mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后4位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 归属地+后两位（精确）
 端点：POST /api/v1/query/mobile/term/area_or_carrier_and_suffix2
 参数：suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 归属地+后四位（精确）
 端点：POST /api/v1/query/mobile/term/area_or_carrier_and_suffix4
 参数：suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 通配符+前缀（模糊）
 端点：POST /api/v1/query/mobile/fuzzy/placeholder/prefix
 参数：number_of_placeholders(integer,必填) 开头占位符数量；mobile_suffix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 通配符+后缀（模糊）
 端点：POST /api/v1/query/mobile/fuzzy/placeholder/suffix
 参数：number_of_placeholders(integer,必填) 结尾占位符数量；mobile_prefix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 通配符+两端（模糊）
 端点：POST /api/v1/query/mobile/fuzzy/placeholder/before_and_after
 参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；mobile_center(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 手机号 · 通配符+包含（模糊）
 端点：POST /api/v1/query/mobile/fuzzy/placeholder/center
 参数：number_of_placeholders(integer,必填) 中间占位符数量；mobile_prefix(string,必填) 手机号开头部分；mobile_suffix(string,必填) 手机号结尾部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。
+说明：手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。
 
 ## 姓名 · 中文（精确）
 端点：POST /api/v1/query/name/term/name
 参数：name(string,必填) 中文精确搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 拼音（精确）
 端点：POST /api/v1/query/name/term/pin_yin
 参数：pin_yin(string,必填) 拼音精确搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 混合（精确）
 端点：POST /api/v1/query/name/term/hybrid
 参数：query(string,必填) 混合精确搜索: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/name
 参数：name(string,必填) 中文-开头-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/pin_yin
 参数：pin_yin(string,必填) 拼音-开头-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/hybrid
 参数：query(string,必填) 混合-开头-模糊搜索: ,自中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/name
 参数：name(string,必填) 中文-结尾-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/pin_yin
 参数：pin_yin(string,必填) 拼音-结尾-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/hybrid
 参数：query(string,必填) 混合-结尾-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/name
 参数：name(string,必填) 中文-前后-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/pin_yin
 参数：pin_yin(string,必填) 拼音-前后-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/hybrid
 参数：query(string,必填) 混合-前后-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/name
 参数：prefix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；suffix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/pin_yin
 参数：prefix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；suffix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/hybrid
 参数：prefix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；suffix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+中文+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/name
 参数：number_of_placeholders(integer,必填) 开头占位符数量；name(string,必填) 结尾部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+拼音+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/pin_yin
 参数：number_of_placeholders(integer,必填) 开头占位符数量；pin_yin(string,必填) 结尾部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+混合+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/prefix/hybrid
 参数：number_of_placeholders(integer,必填) 开头占位符数量；query(string,必填) 结尾部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+中文+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/name
 参数：number_of_placeholders(integer,必填) 结尾占位符数量；name(string,必填) 开头部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+拼音+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/pin_yin
 参数：number_of_placeholders(integer,必填) 结尾占位符数量；pin_yin(string,必填) 开头部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+混合+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/suffix/hybrid
 参数：number_of_placeholders(integer,必填) 结尾占位符数量；query(string,必填) 开头部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+中文+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/name
 参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；name(string,必填) 中间部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+拼音+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/pin_yin
 参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；pin_yin(string,必填) 中间部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+混合+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/before_and_after/hybrid
 参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；query(string,必填) 中间部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+中文+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/center/name
 参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix_name(string,必填) 开头部分: ,仅中文；suffix_name(string,必填) 结尾部分: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+拼音+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/center/pin_yin
 参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix_pin_yin(string,必填) 开头部分: ,仅拼音；suffix_pin_yin(string,必填) 结尾部分: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+混合+通配符（模糊）
 端点：POST /api/v1/query/name/fuzzy/placeholder/center/hybrid
 参数：number_of_placeholders(integer,必填) 中间占位符数量；prefix(string,必填) 开头部分: ,自适应中文/拼音；suffix(string,必填) 结尾部分: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。
+说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 身份证 · 完整值（精确）
 端点：POST /api/v1/query/id_card/term/id_card
 参数：id_card(string,必填) 身份证号码；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area
 参数：province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生日期（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_birthday
 参数：birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生日期+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_birthday_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year
 参数：year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份+月份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month
 参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份+月份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份+月份+天数（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_day
 参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 归属地+出生年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/area_and_year_month_day_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday
 参数：birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year
 参数：year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份+月份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month
 参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份+月份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份+月份+天数（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_day
 参数：year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期+出生年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_year_month_day_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+出生日期（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range
 参数：birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+出生日期+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year
 参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份+月份（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month
 参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份+月份+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份+月份+天数（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day
 参数：year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 出生日期区间+年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/birthday_range_year_month_day_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 通配符+前缀（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/placeholder/prefix
 参数：number_of_placeholders(integer,必填) 开头占位符数量；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 通配符+后缀（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/placeholder/suffix
 参数：number_of_placeholders(integer,必填) 结尾占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 通配符+两端（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/placeholder/before_and_after
 参数：number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；id_card_center(string,必填) 中间部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 身份证 · 通配符+包含（模糊）
 端点：POST /api/v1/query/id_card/fuzzy/placeholder/center
 参数：number_of_placeholders(integer,必填) 中间占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。
+说明：身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。
 
 ## 姓名与身份证 · 完整值（精确）
 端点：POST /api/v1/query/name_id_card/term/name_id_card
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；id_card(string,必填) 身份证号码；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份+月份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份+月份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份+月份+天数（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_year_month_day_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生日期（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_birthday
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号归属地+出生日期+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/area_and_birthday_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；province(string,必填) 省份；city(string,可选) 市区；district(string,可选) 县；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；birthday(string,必填) 生日；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份+月份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year_month
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份+月份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year_month_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份+月份+天数（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year_month_day
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/year_month_day_and_sex
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；sex(integer,必填) 性别: ,0=女,1=男；year(integer,必填) 出生年份；month(integer,必填) 出生月份；day(integer,必填) 出生天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+出生日期（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+出生日期+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；birthday_start(string,必填) 开始日期；birthday_end(string,必填) 结束日期；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份+月份（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份+月份+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份+月份+天数（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 出生日期区间+年份+月份+天数+性别（模糊）
 端点：POST /api/v1/query/name_id_card/fuzzy/birthday_range_year_month_day_and_sex
 参数：sex(integer,必填) 性别: ,0=女,1=男；name(string,必填) 混合精确搜索: ,自适应中文/拼音；year_start(integer,必填) 开始年份；year_end(integer,必填) 结束年份；month_start(integer,必填) 开始月份；month_end(integer,必填) 结束月份；day_start(integer,必填) 开始天数；day_end(integer,必填) 结束天数；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号通配符+前缀（模糊）
 端点：POST /api/v1/query/name_id_card/placeholder/prefix
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 开头占位符数量；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号通配符+后缀（模糊）
 端点：POST /api/v1/query/name_id_card/placeholder/suffix
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 结尾占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号通配符+两端（模糊）
 端点：POST /api/v1/query/name_id_card/placeholder/before_and_after
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；id_card_center(string,必填) 中间部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与身份证 · 证号通配符+包含（模糊）
 端点：POST /api/v1/query/name_id_card/placeholder/center
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 中间占位符数量；id_card_prefix(string,必填) 开头部分: ,仅英文数字；id_card_suffix(string,必填) 结尾部分: ,仅英文数字；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。
+说明：姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。
 
 ## 姓名与手机号 · 完整值（精确）
 端点：POST /api/v1/query/name_mobile/term/name_mobile
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile(string,必填) 精确手机号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 前三位+后两位（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_2
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 前三位+后四位（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/header_and_suffix_4
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 前三位+归属地（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 前三位+后两位+归属地（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix2
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 前三位+后四位+归属地（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/header_and_area_and_suffix4
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；mobile_header(string,必填) 手机号前3位；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 手机号地区+后两位（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/area_and_suffix2
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 手机号地区+后四位（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/area_and_suffix4
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；suffix(string,必填) 手机号后2位；province(string,必填) 省份；city(string,可选) 市区；carrier(string,可选) 运营商；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 号码通配符+前缀（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/prefix
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 开头占位符数量；mobile_suffix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 号码通配符+后缀（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/suffix
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 结尾占位符数量；mobile_prefix(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 号码通配符+两端（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/before_and_after
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders_prefix(integer,必填) 开头占位符数量；number_of_placeholders_suffix(integer,必填) 结尾占位符数量；mobile_center(string,必填) 手机号剩余部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 姓名与手机号 · 号码通配符+包含（模糊）
 端点：POST /api/v1/query/name_mobile/fuzzy/placeholder/center
 参数：name(string,必填) 混合精确搜索: ,自适应中文/拼音；number_of_placeholders(integer,必填) 中间占位符数量；mobile_prefix(string,必填) 手机号开头部分；mobile_suffix(string,必填) 手机号结尾部分；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。
+说明：姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。
 
 ## 平台账号 · QQ号（精确）
 端点：POST /api/v1/query/other/term/qq
 参数：qq(string,必填) QQ账号精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
 
 ## 平台账号 · 用户名（精确）
 端点：POST /api/v1/query/other/term/username
 参数：username(string,必填) 用户名精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
 
 ## 平台账号 · 微信ID（精确）
 端点：POST /api/v1/query/other/term/wxid
 参数：wxid(string,必填) wxid精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
 
 ## 多要素核验 · 姓名+身份证
 端点：POST /api/v1/query/verify/name_and_id_card
 参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；index(array,可选) 只查询指定数据库列表
-说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+说明：核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。
 
 ## 多要素核验 · 姓名+身份证+手机号
 端点：POST /api/v1/query/verify/name_and_id_card_and_mobile
 参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；mobile(string,必填) 验证-手机号；index(array,可选) 只查询指定数据库列表
-说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+说明：核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。
 
 ## 多要素核验 · 姓名+手机号
 端点：POST /api/v1/query/verify/name_and_mobile
 参数：name(string,必填) 验证-姓名: ,仅中文；mobile(string,必填) 验证-手机号；index(array,可选) 只查询指定数据库列表
-说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+说明：核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。
 
 ## 多要素核验 · 姓名+身份证+手机号+地址
 端点：POST /api/v1/query/verify/name_and_id_card_and_mobile_and_address
 参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；mobile(string,必填) 验证-手机号；address(string,必填) 验证-地址；index(array,可选) 只查询指定数据库列表
-说明：核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。
+说明：核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。
 
 ## 通用查询 · 单参数
 端点：POST /api/v1/query/normal/search
 参数：query(string,必填) 通用查询；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
-说明：当你还没确定某个字段应该归到哪一类时，通用查询是最快的探测手段。
+说明：在字段归属不确定时，通用查询可用单参数跨库匹配。
 
 ## 字段字典（field_id = 中文含义）
 - name = 姓名（姓名）

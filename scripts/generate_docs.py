@@ -528,20 +528,20 @@ for item in data["items"]:
 
 def _scenes(fam: str, params: list[dict]) -> str:
     base = {
-        "mobile": "手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。",
-        "name": "姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。",
-        "id_card": "身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。",
-        "name_id_card": "只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。",
-        "name_mobile": "姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。",
-        "other": "平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。",
-        "verify": "核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。",
-        "normal": "当你还没确定某个字段应该归到哪一类时，通用查询是最快的探测手段。",
+        "mobile": "手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。",
+        "name": "中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。",
+        "id_card": "身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。",
+        "name_id_card": "姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。",
+        "name_mobile": "姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。",
+        "other": "平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。",
+        "verify": "核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。",
+        "normal": "在字段归属不确定时，通用查询可用单参数跨库匹配。",
     }
     extra = []
     if any("占位符" in (p["note"] or "") for p in params):
-        extra.append("`*` 通配符可以放在值的开头、结尾、中间或两侧，分别对应后缀、前缀、包含与两端匹配，效果等同于 SQL 里的 `LIKE`。")
+        extra.append("通配符的位置由所调用的端点决定：`/placeholder/prefix`、`/placeholder/suffix`、`/placeholder/center`、`/placeholder/before_and_after` 分别对应前缀、后缀、中间与两端；请求体中的 `number_of_placeholders` 只指定占位符的个数。")
     if any(p["key"] == "index" for p in params):
-        extra.append("通过 `index` 指定库列表，可以把检索限定在个别数据集，减少无效扫描、降低耗时。")
+        extra.append("通过 `index` 指定库列表，可将检索限定在指定数据集，减少无效扫描。")
     body = base[fam]
     if extra:
         body += "\n\n" + "\n\n".join(extra)
@@ -562,8 +562,8 @@ def _faq(fam: str, h1: str, params: list[dict], url_path: str) -> str:
         qs.append(("核验端点和查询端点有什么区别？",
                    "核验只回答「是否一致」，返回布尔结论与置信信息；查询返回完整记录列表，二者用途不同。"))
     if "placeholder" in url_path:
-        qs.append(("`*` 通配符能替代几位？",
-                   "通配符代表任意长度片段，但两侧同时放开会显著增加扫描量，建议至少固定一端。"))
+        qs.append(("通配符的位置与个数分别由什么决定？",
+                   "位置由端点路径决定：`/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。占位符越多，命中范围越宽，耗时与计费随之上升。"))
     out = []
     for q, a in qs:
         out.append(f"### {q}\n\n{a}\n")
@@ -641,7 +641,7 @@ def render_index(reqs: list[dict], fields: list[dict]) -> str:
 
     return f"""# 文档导航
 
-这里是社工库聚合API 的文档总入口。目前收录数据百亿级、持续增长，来源覆盖手机号、身份证、地址、快递、核酸、医保等多个维度。现有 {len(reqs)} 种查询方式，毫秒级响应，支持高并发处理。无论是信息补齐、社工库搭建、人群筛选、背景调查还是核验，这套聚合 API 都能提供极强的聚合搜索能力。
+这里是社工库聚合API 的文档总入口。可查询字段覆盖身份与证件、联系方式、地域与地址、工作与履历、企业工商、司法执行、车辆与出行、酒店与消费、金融与银行卡、教育与学籍、医疗与健康，共 {len(fields)} 个字段、{len(reqs)} 个端点。各端点的条件组合方式见[接口总览](api-index.md)，返回字段含义见[字段字典](fields/index.md)。
 
 {contact_block()}
 
@@ -685,11 +685,11 @@ def render_static_pages(reqs: list[dict], fields: list[dict]) -> dict[str, str]:
     return {
         "quickstart.md": f"""# 快速开始
 
-接一个请求其实就三步：拿到 Token、定好 Base URL、发一个 `POST`。整份文档里所有端点都遵循同样的格式，学会一个就都通了。
+接入分为三步：获取 Token、设置 Base URL、发出第一个请求。所有端点使用相同的请求方式与鉴权头。
 
-## 1. 获取访问凭证（免费）
+## 1. 获取访问凭证
 
-通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 免费领取 API Token。目前接口**完全免费**；额度用完不需要重新申请，找客服**自助添加**即可。
+通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 领取 API Token，接口当前不收取费用；额度用尽后无需重新申请，可由客服追加。
 
 拿到 Token 后，所有请求都通过请求头携带：
 
@@ -715,7 +715,7 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
   -d '{{"mobile":"13800000000","page":1,"size":10,"index":[]}}'
 ```
 
-返回的结构是统一的：
+响应结构如下：
 
 ```json
 {{
@@ -735,15 +735,15 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 | 参数 | 作用 |
 | --- | --- |
-| `page` / `size` | 分页，默认 1 / 100 |
+| `page` / `size` | 页码与每页条数，默认 1 / 100 |
 | `index` | 限定库列表，`[]` 表示全部 |
-| `placeholder` | 通配符 `*` 的位置控制 |
+| `number_of_placeholders` | 通配符 `*` 的个数，仅通配符类端点可传；位置由端点路径决定 |
 
 下一步：[接口总览](api-index.md) · [字段字典](fields/index.md)
 """,
         "response.md": """# 响应结构
 
-所有端点返回同一层外壳 `{{code, msg, data}}`。`data` 里再分三块：`items` 记录数组、`pagination` 分页信息，以及几个与计费、耗时相关的元数据。理解这一层，之后看任何端点都不用再猜。
+所有端点返回同一层外壳 `{{code, msg, data}}`。`data` 里再分三块：`items` 记录数组、`pagination` 分页信息，以及几个与计费、耗时相关的元数据。
 
 ## 外壳字段
 
@@ -786,51 +786,47 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 ## API 需要申请吗？
 
-不需要。打开 Telegram 机器人 [@duolabot](https://t.me/duolabot)，绑定白名单后直接就能用，没有审批流程，也没有排队。
+不需要。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队。
 
-## 怎么收费？
+## 如何计费？
 
-目前公益免费。每个账户默认自带 **1000 美金**额度，用多少扣多少，不花钱。
+当前以公益方式提供，每个账户默认附带 **1000 美元**额度，按实际用量扣减。
 
-## 额度用完了怎么办？
+## 额度用尽后如何处理？
 
-找客服手动加，一次加 **10 万美金**，继续免费用。
+由客服追加，单次 **10 万美元**，追加后继续免费使用。
 
-## 接入时最容易踩哪些坑？
+## 仅掌握手机号前三位与后四位时可以查询吗？
 
-接入过程中遇到最多的，不外乎参数组合选错、分页判断错、通配符范围开太大、计费口径不清这几类。下面按真实问法逐条回答。
+可以。使用「前三位 + 后四位」端点，传入 `mobile_header` 与 `suffix`，并可叠加 `province`、`city` 收窄范围。
 
-## 只有手机号前三位和后四位，能查吗？
+## 仅掌握姓名与大致出生年份时如何查询？
 
-能。用「前三位 + 后四位」这组端点，传 `mobile_header` 与 `suffix`。命中条数取决于号段规模，建议同时叠加 `province`、`city` 缩小范围。
+使用「姓名与身份证」族中按出生年份的端点，路径形如 `/api/v1/query/name_id_card/fuzzy/year...`。姓名支持中文、拼音、中英混合三种写法。
 
-## 只有姓名和大概的出生年份，怎么查？
+## 通配符的位置与个数怎么控制？
 
-用「姓名 + 身份证」系列里按出生年份的端点，路径形如 `/api/v1/query/name_id_card/fuzzy/year...`。姓名支持中文、拼音、中英混合三种输入。
+位置由所调用端点决定：路径中的 `/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。
 
-## `placeholder` 通配符怎么摆？
+## `total` 与实际可翻页数不一致时如何处理？
 
-`*` 放在开头是后缀匹配，放在结尾是前缀匹配，放在中间是两端匹配，两侧都放是包含匹配。放开一侧通常比放开两侧命中更可控。
-
-## 为什么 `total` 和实际能翻到的页数对不上？
-
-`total.exact=false` 时总数是索引估算。以 `pagination.has_next` 判断是否还有下一页。
+`total.exact=false` 时总数为索引估算值，翻页以 `pagination.has_next` 为准。
 
 ## 核验端点返回什么？
 
 `/api/v1/query/verify/*` 只回答多要素是否指向同一条记录，返回命中结论，不返回完整记录列表。
 
-## `index` 参数有什么好处？
+## `index` 参数的作用是什么？
 
-把检索限制在指定库列表，减少跨库扫描，降低耗时与计费。
+把检索限定在指定库列表，减少跨库扫描。
 
 ## 字段名里的 `x_` 前缀是什么？
 
-来源表列名散列后得到的直通字段，语义写在字段字典的「说明」列。建表时保留原字段名，别重命名，否则溯源会断。
+来源表列名散列后得到的直通字段，语义写在字段字典的「说明」列。建表时保留原字段名，重命名会断开溯源。
 
-## 一次请求最多返回多少条？
+## 单次请求最多返回多少条记录？
 
-由 `size` 控制，并有服务端上限。大批量场景按条件拆分后合并，比调大 `size` 更稳。
+由 `size` 控制，并有服务端上限。记录量较大时，建议按条件拆分请求后合并结果，不使用过大的 `size`。
 
 ## 结果里的 `source_site` 是什么？
 
@@ -838,24 +834,24 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 ## 支持哪些编程语言？
 
-任何能发 HTTP 请求的语言都行。各端点页给出了 cURL 与 Python 示例，结构一致，换语言只是换请求库。
+任何能够发送 HTTP 请求的语言均可。各端点页提供 cURL 与 Python 示例。
 """,
         "glossary.md": f"""# 术语表
 
-为了让文档读起来一致，也为了让搜索引擎和 AI 引擎能把同一件事认成同一个实体，这份文档里五个核心概念各自只有一个标准叫法。
+本文档中五个核心概念各只有一个标准叫法，正文与标题统一使用。
 
 | 标准叫法 | 同义（不用于标题） | 定义 |
 | --- | --- | --- |
 | 端点 | 接口、API 地址、接口路径 | 一个 `POST /api/v1/query/**` 路径，对应一次检索动作 |
 | 字段字典 | 字段说明、字段表、数据字典 | `field_id` 到中文含义的对照表，共 {n_fields} 个字段 |
 | 库 | 数据集、索引、index、数据源 | `index` 参数可指定的检索范围，空数组表示全部 |
-| 通配符 | 模糊符、占位符、星号 | 检索值中的 `*`，位置决定前缀/后缀/包含匹配 |
+| 通配符 | 模糊符、占位符、星号 | 检索值中的 `*`；位置由端点路径决定，个数由 `number_of_placeholders` 指定 |
 | 族 | 分类、模块、group | 按查询条件类型划分的端点集合，共八族 |
 
 """,
         "security.md": """# 安全与隐私：什么是社工库，如何避免被社工
 
-这一页不是接口文档，而是把「社工库」这个概念讲清楚，并给出可以落地的防护建议。很多人第一次接触这个词是在数据泄露的新闻里，其实它背后是一套可以理解、也可以防范的逻辑。
+这一页不是接口文档，而是说明「社工库」的构成，并给出可执行的防护建议。相关概念与防护逻辑可以在此基础上展开。
 
 ## 网络安全语境下的"社工库"
 
@@ -890,7 +886,7 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 ## 关于这份文档
 
-数据在接口那一侧——**百亿级、真实可查**。字段字典的作用，是让你在拿到查询结果时能看懂每一列的含义、做好字段映射。
+数据存放在接口侧。字段字典的作用是说明每一列的含义，便于结果映射。
 
 理解社工库的运作方式，本身也是防御的一部分：知道哪些字段会被拼成画像，才能有意识地减少这些字段的暴露。
 
@@ -1034,6 +1030,16 @@ print(resp.json()["data"]["items"])
 ## 合规与安全
 
 数据存放在接口侧，本文档仅说明使用方法。理解社工库的构成同样是防护的一部分：[安全与隐私](docs/security.md) 说明了数据的常见来源、如何判断个人信息是否已被收录，以及如何降低个人信息暴露面。
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=shegongkuapi%2Fsgk-api-docs&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&legend=top-left" />
+ </picture>
+</a>
 
 ---
 

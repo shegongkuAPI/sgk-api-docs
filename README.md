@@ -140,6 +140,16 @@ print(resp.json()["data"]["items"])
 
 数据存放在接口侧，本文档仅说明使用方法。理解社工库的构成同样是防护的一部分：[安全与隐私](docs/security.md) 说明了数据的常见来源、如何判断个人信息是否已被收录，以及如何降低个人信息暴露面。
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=shegongkuapi%2Fsgk-api-docs&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shegongkuapi/sgk-api-docs&type=date&legend=top-left" />
+ </picture>
+</a>
+
 ---
 
 <div align="center">
