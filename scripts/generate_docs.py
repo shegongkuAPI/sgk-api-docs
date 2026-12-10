@@ -1,0 +1,1218 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+generate_docs.py — 从 Bruno opencollection 文档 + 字段字典 JSON 生成完整文档站。
+
+输入 : _source/collection.yaml , _source/field.json
+输出 : README.md / docs/**.md / llms.txt / llms-full.txt / mkdocs.yml / robots.txt
+
+用法 : python scripts/generate_docs.py
+
+文案原则：像开发者写给自己人看的说明，段落连贯、不堆砌关键词，把"是什么、
+怎么用、边界在哪"讲清楚。所有页面共享同一套术语，便于阅读与检索。
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "_source" if (ROOT / "_source").exists() else ROOT.parent / "_source"
+DOCS = ROOT / "docs"
+API_DIR = DOCS / "api"
+FIELD_DIR = DOCS / "fields"
+
+SITE_URL = "https://shegongkuapi.github.io/sgk-api-docs"
+BASE_HOST = "https://api.example.com"  # 落地时替换成真实 API 域名
+
+# 联系与获取 API 的入口（概览页、README、快速开始、关于页共用）
+CONTACT = {
+    "github": "https://github.com/shegongkuAPI",
+    "bots": [
+        ("@duolabot", "https://t.me/duolabot"),
+        ("@iduolabot", "https://t.me/iduolabot"),
+        ("@shegongkubot", "https://t.me/shegongkubot"),
+    ],
+    "channel": ("https://t.me/DLAMNews", "t.me/DLAMNews"),
+}
+
+
+def contact_block() -> str:
+    """联系方式区块，README 与概览页共用。"""
+    return f"""## 获取 API 与联系
+
+接口通过 Telegram 机器人发放，当前不收取费用。
+
+- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
+- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
+
+额度用尽后无需重新申请，可由客服自助追加。产品主页为 [{CONTACT['github']}]({CONTACT['github']})，文档问题可直接在仓库提交 issue。"""
+
+
+# ---------------------------------------------------------------- 端点族
+FAMILIES = {
+    "mobile": {
+        "prefix": "手机号",
+        "title": "手机号查询",
+        "dir": "mobile",
+        "use": "已知完整号码反查记录，或按号段、归属地、运营商收窄范围",
+    },
+    "name": {
+        "prefix": "姓名",
+        "title": "姓名查询",
+        "dir": "name",
+        "use": "中文、拼音、中英混合三种写法下的精确与模糊检索",
+    },
+    "id_card": {
+        "prefix": "身份证",
+        "title": "身份证号查询",
+        "dir": "id-card",
+        "use": "完整证号定位单条记录，或按行政区划与出生信息筛选人群",
+    },
+    "name_id_card": {
+        "prefix": "姓名与身份证",
+        "title": "姓名与身份证组合查询",
+        "dir": "name-id-card",
+        "use": "同时提供姓名与证号条件，收窄候选记录范围",
+    },
+    "name_mobile": {
+        "prefix": "姓名与手机号",
+        "title": "姓名与手机号组合查询",
+        "dir": "name-mobile",
+        "use": "姓名与号码片段互查，适用于仅掌握部分号码的情形",
+    },
+    "other": {
+        "prefix": "平台账号",
+        "title": "社交账号查询",
+        "dir": "other",
+        "use": "以 QQ 号、微信 ID、用户名等平台标识反查关联记录",
+    },
+    "verify": {
+        "prefix": "多要素核验",
+        "title": "多要素一致性核验",
+        "dir": "verify",
+        "use": "判断姓名、证件号、手机号等要素是否指向同一条记录",
+    },
+    "normal": {
+        "prefix": "通用查询",
+        "title": "通用查询",
+        "dir": "normal",
+        "use": "单参数跨库匹配，用于字段归属不确定时的探测",
+    },
+}
+
+# ---------------------------------------------------------------- 字段域
+FIELD_DOMAINS = {
+    "身份与证件": ["name", "id_card", "id_card_masked", "id_card_invalid", "id_type", "sex", "age",
+                "birth_date", "birth_year", "nation", "nationality", "marital_status", "ethnic_group",
+                "religion", "blood_type", "height", "constellation", "household_relation",
+                "passport_no", "hk_macao_id_no", "hk_macao_permit_no", "tw_id_no",
+                "foreigner_permit_no", "residence_permit_no", "other_id_no", "household_member_1",
+                "household_member_2", "household_member_3", "household_member_4"],
+    "联系方式": ["mobile", "mobile_2", "mobile_other", "phone", "phone_other", "intl_phone",
+              "email", "email_other", "fax", "qq_id", "qq", "wechat_id", "username", "nickname",
+              "avatar_url", "signature", "community_id", "b_id", "wei_bo_id", "uid16"],
+    "地域与地址": ["province", "city", "district", "address", "address1", "street", "postal_code",
+               "hometowns", "phone_attribution", "ip", "ip_location", "geo_lat", "geo_lon",
+               "cur_city", "cur_town", "cur_village", "permanent_address", "hukou_district",
+               "hukou_type", "community_name", "division_code", "country", "bplace", "hhplace",
+               "nplace", "home_address", "homeaddress", "std_address", "dwelling_place", "site"],
+    "教育与学籍": ["school", "student_id", "major", "education", "enrollment_year", "class_info",
+               "xuexi", "study_mode", "exam_content", "program_duration", "department",
+               "cert_no", "title_series", "title_name", "review_date", "review_committee",
+               "publish_doc_no", "verify_code"],
+    "工作与履历": ["company", "company_phone", "company_address", "unit", "industry", "job_type",
+               "job_title", "position", "work_years", "work_place", "work_location", "work_start_date",
+               "job_location", "annual_salary", "monthly_salary", "salary", "bonus",
+               "resume_summary", "personal_experience", "award_experience", "paper",
+               "tech_achievement", "professional_title", "research_field", "police_no"],
+    "企业工商": ["uscc_code", "reg_no", "reg_authority", "company_type", "est_date",
+              "reg_capital", "reg_capital_currency", "paid_in_capital", "biz_status", "biz_model",
+              "business_scope", "business_term", "business_start", "business_end", "staff_count",
+              "legal_representative", "main_products", "company_intro", "org_name", "unit_type",
+              "shareholder", "raw_tag", "industry_code", "parent_company", "approval_date"],
+    "金融与银行卡": ["bank_card", "bank_card_type", "bank_card_location", "bank_name", "bank_account",
+                "bank_card_repay", "bank_name_repay", "loan_time", "loan_amount", "loan_product",
+                "principal", "interest", "balance", "recharge", "pension_balance",
+                "amount_other", "pay_password", "password", "salt"],
+    "司法与执行": ["court", "case_no", "doc_no", "case_time", "record_type", "final_date",
+               "unpaid_amount", "exec_target", "publish_time"],
+    "车辆与出行": ["plate_no", "vin", "engine_no", "vehicle_type", "vehicle_color", "use_nature",
+               "reg_date", "vehicle_status", "vehicle_brand", "vehicle_series", "vehicle_model",
+               "vehicle_config", "vehicle_code", "first_reg_date", "mortagage_state",
+               "homebred_or_import", "manufacturer_model", "cp"],
+    "酒店与消费": ["first_hotel_name", "first_visit_date", "last_hotel_name", "last_visit_date",
+               "times_in", "total_cost", "order_no", "order_time", "order_amount", "order_state",
+               "order_date", "pay_time", "ship_time", "tracking_no", "goods", "product_name",
+               "product_price", "spec", "quantity", "shop_name", "store_name", "refund_status"],
+    "医疗与健康": ["medical_insurance_type", "hospital_1", "hospital_2", "hospital_3", "hospital_4",
+               "hospital_5", "health_status", "smoking_status", "test_result", "insured_person_type",
+               "insurance_type", "insurance_status", "policy_no", "policy_type", "premium",
+               "insured_amount", "benefit_status"],
+    "设备与网络": ["imei", "domain", "owner_id", "source_site", "source_channel", "src_id",
+               "record_time", "createtime", "created_at", "updated_at", "last_login_time"],
+    "时间与溯源": ["unique_id", "user_id", "src_id", "source_site", "record_time", "created_at"],
+}
+
+DOMAIN_INDEX: dict[str, str] = {}
+for _dom, _keys in FIELD_DOMAINS.items():
+    for _k in _keys:
+        DOMAIN_INDEX.setdefault(_k, _dom)
+
+# 未归类字段（含 x_ 直通列）过多，按顺序切成 8 组，避免单页表格过长
+_UNC_GROUPS = 8
+_DOM_OF: dict[str, str] = {}
+
+
+def build_domain_map(fields: list[dict]) -> dict[str, str]:
+    unc = sorted(f["field_id"] for f in fields if f["field_id"] not in DOMAIN_INDEX)
+    merged = {f["field_id"]: DOMAIN_INDEX[f["field_id"]]
+              for f in fields if f["field_id"] in DOMAIN_INDEX}
+    for i, fid in enumerate(unc):
+        merged[fid] = f"未归类 / 来源列直通·第 {i % _UNC_GROUPS + 1} 组"
+    _DOM_OF.update(merged)
+    return merged
+
+
+def domain_of(fid: str) -> str:
+    return _DOM_OF.get(fid, "未归类 / 来源列直通·第 1 组")
+
+
+def dom_slug(dom: str) -> str:
+    return re.sub(r"[^\w\u4e00-\u9fa5]+", "-", dom).strip("-")
+
+
+# ---------------------------------------------------------------- 标题与术语
+TOKEN_MAP = {
+    "占位符": "通配符", "地区": "归属地", "生日": "出生日期", "生日范围": "出生日期区间",
+    "出生年份": "出生年份", "出生年份+月份": "出生年月", "出生年份+月份+天数": "精确生日",
+    "前3位": "前三位", "前3": "前三位", "后2位": "后两位", "后2": "后两位",
+    "后4位": "后四位", "后4": "后四位", "开头": "前缀", "结尾": "后缀",
+    "前后": "两端", "中间": "包含", "身份证号": "身份证号", "身份证占位符": "证号通配符",
+    "手机号占位符": "号码通配符", "身份证地区": "证号归属地",
+}
+
+
+def _map_tok(t: str) -> str:
+    if "+" in t:
+        return "+".join(TOKEN_MAP.get(x, x) for x in t.split("+"))
+    return TOKEN_MAP.get(t, t)
+
+
+def split_label(label: str) -> tuple[str, list[str]]:
+    """'精确搜索-前3位-后2位' 或 '中文-精确搜索' -> ('精确', ['前三位','后两位'])。"""
+    toks = [t.strip() for t in (label or "").split("-") if t.strip()]
+    stype = ""
+    cleaned = []
+    for t in toks:
+        if t in ("精确搜索", "模糊搜索"):
+            stype = "精确" if t == "精确搜索" else "模糊"
+        elif "搜索" in t:
+            continue
+        else:
+            cleaned.append(t)
+    cond = []
+    for t in cleaned:
+        m = _map_tok(t)
+        if m and m not in cond:
+            cond.append(m)
+    return stype, cond
+
+
+def _dedupe(cond: list[str], fam: str) -> list[str]:
+    prefix = FAMILIES[fam]["prefix"]
+    words = set(w for w in re.split(r"[+·与/\s]+", prefix) if w)
+    out = []
+    for c in cond:
+        base = re.sub(r"(号码|号)$", "", c)
+        if c in words or base in words or base == prefix:
+            continue
+        out.append(c)
+    return out
+
+
+def cn_title(label: str, fam: str) -> str:
+    """链接与列表里的短标题。"""
+    stype, cond = split_label(label)
+    cond = _dedupe(cond, fam)
+    core = "+".join(cond) if cond else "完整值"
+    return f"{core}（{stype}）" if stype else core
+
+
+def h1_title(label: str, fam: str) -> str:
+    """H1：族词 + 条件短语，自然、不含堆砌。"""
+    stype, cond = split_label(label)
+    cond = _dedupe(cond, fam)
+    prefix = FAMILIES[fam]["prefix"]
+    if prefix in ("多要素核验", "通用查询"):
+        return f"{prefix}：{' + '.join(cond)}" if cond else prefix
+    sep = " · " if cond else ""
+    core = " + ".join(cond)
+    return f"{prefix}{sep}{core}{stype}检索"
+
+
+# ---------------------------------------------------------------- 工具函数
+def slugify(url: str) -> str:
+    s = url.replace("{{API_URL}}/api/v1/query/", "")
+    s = s.replace("/", "-").replace("_", "-")
+    s = re.sub(r"[^a-zA-Z0-9\-]", "", s)
+    return s.strip("-").lower()
+
+
+def family_of(url: str) -> str:
+    p = url.replace("{{API_URL}}/api/v1/query/", "").split("/")
+    return p[0] if p[0] in FAMILIES else "normal"
+
+
+def parse_body(body: str | None) -> list[dict]:
+    if not body:
+        return []
+    rows = []
+    for line in body.splitlines():
+        line = line.strip().rstrip(",")
+        if not line.startswith('"'):
+            continue
+        note = ""
+        if "//" in line:
+            left, note = line.split("//", 1)
+            note = note.strip()
+        else:
+            left = line
+        m = re.match(r'"(\w+)"\s*:\s*(.+)$', left.strip().rstrip(","))
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        rows.append({"key": key, "sample": val, "note": note, **_dtype(val, note)})
+    return rows
+
+
+def _dtype(val: str, note: str) -> dict:
+    dtype, required, default = "string", "否", "—"
+    if val.startswith("["):
+        dtype = "array"
+    elif re.match(r"^-?\d+(\.\d+)?$", val):
+        dtype = "integer"
+    elif val in ("true", "false"):
+        dtype = "boolean"
+    if "必填" in note:
+        required = "是"
+    m = re.search(r"默认\s*=\s*([^,，\s]+)", note)
+    if m:
+        default = m.group(1)
+    elif "可选" in note:
+        default = "见说明"
+    return {"dtype": dtype, "required": required, "default": default}
+
+
+def clean_note(note: str) -> str:
+    n = re.sub(r"(必填|可选)", "", note)
+    n = re.sub(r"[，,]?\s*默认\s*=\s*\S+", "", n)
+    n = re.sub(r"^\s*[:：]\s*", "", n)
+    return n.strip(" ,，:：") or "—"
+
+
+# ---------------------------------------------------------------- 读取源数据
+def load_collection() -> list[dict]:
+    import yaml
+
+    data = yaml.safe_load((SRC / "collection.yaml").read_text(encoding="utf-8"))
+    reqs: list[dict] = []
+
+    def walk(node, path=()):
+        for it in node.get("items", []) or []:
+            info = it.get("info", {}) or {}
+            name, typ = info.get("name"), info.get("type")
+            p = path + (name,) if name else path
+            if "http" in it or typ == "http":
+                h = it.get("http", {}) or {}
+                reqs.append({
+                    "label": name,
+                    "path": list(p),
+                    "method": h.get("method", "POST"),
+                    "url": h.get("url", ""),
+                    "body": (h.get("body") or {}).get("data"),
+                })
+            walk(it, p)
+
+    walk(data)
+    return reqs
+
+
+def load_fields() -> list[dict]:
+    raw = json.loads((SRC / "field.json").read_text(encoding="utf-8"))["data"]
+    seen, out = set(), []
+    for f in raw:
+        if f["field_id"] in seen:
+            continue
+        seen.add(f["field_id"])
+        out.append(f)
+    return out
+
+
+# ---------------------------------------------------------------- 响应示例
+SAMPLE_ITEMS = {
+    "mobile": {"mobile": "138****0000", "name": "张*", "sex": "男", "age": "34",
+               "phone_attribution": "广东深圳", "carrier": "移动", "source_site": "batch_20240311"},
+    "name": {"name": "李*华", "sex": "女", "birth_date": "1990-**-**",
+             "province": "江苏", "city": "南京", "id_card_masked": "3201******1234",
+             "source_site": "batch_20240102"},
+    "id_card": {"id_card_masked": "3201******1234", "name": "王*", "sex": "男",
+                "birth_date": "1988-**-**", "province": "江苏", "city": "苏州",
+                "school": "**大学", "source_site": "batch_20240220"},
+    "name_id_card": {"name": "赵*", "id_card_masked": "5101******5678", "sex": "女",
+                     "mobile": "159****2233", "province": "四川", "city": "成都"},
+    "name_mobile": {"name": "陈*", "mobile": "186****7788", "phone_attribution": "浙江杭州",
+                    "province": "浙江", "city": "杭州"},
+    "other": {"qq_id": "100****01", "wechat_id": "wxid_****", "username": "user****",
+              "nickname": "小*", "source_site": "batch_20231205"},
+    "verify": {"matched": True, "name": "刘*", "id_card_masked": "4401******9012",
+               "mobile": "135****4455", "confidence": 1.0},
+    "normal": {"name": "孙*", "mobile": "137****6677", "province": "山东", "city": "青岛",
+               "source_site": "batch_20240418"},
+}
+
+RESP_TPL = """\
+{{
+  "code": 200,
+  "msg": "success",
+  "data": {{
+    "page": 1,
+    "size": 10,
+    "total": {{ "value": 1287, "exact": true }},
+    "took_ms": 86,
+    "token_estimate": 2400,
+    "token_amount": 1,
+    "magnification": 1.0,
+    "items": [
+      {items}
+    ],
+    "pagination": {{
+      "current_page": 1,
+      "page_size": 10,
+      "has_prev": false,
+      "has_next": true
+    }}
+  }}
+}}"""
+
+
+def sample_item(fam: str) -> str:
+    obj = SAMPLE_ITEMS.get(fam, SAMPLE_ITEMS["normal"])
+    lines = []
+    for k, v in obj.items():
+        val = "true" if v is True else "false" if v is False else (
+            f'"{v}"' if isinstance(v, str) else str(v))
+        lines.append(f'        "{k}": {val}')
+    return ",\n".join(lines)
+
+
+# ---------------------------------------------------------------- 端点页
+def render_endpoint(r: dict, fields: list[dict], siblings: list[dict]) -> tuple[str, str]:
+    url_path = r["url"].replace("{{API_URL}}/api/v1/query/", "")
+    fam = family_of(r["url"])
+    fam_cfg = FAMILIES[fam]
+    slug = slugify(r["url"])
+    params = parse_body(r["body"])
+    h1 = h1_title(r["label"] or url_path, fam)
+
+    keys = "、".join(p["key"] for p in params if p["key"] not in ("page", "size", "index")) or "参数"
+    stype, cond = split_label(r["label"] or url_path)
+    cond = _dedupe(cond, fam)
+    target = "、".join(cond) if cond else "完整条件"
+
+    definition = (
+        f"本端点属于社工库 API 的{fam_cfg['title']}能力，接收 {keys}，按{target}匹配记录，"
+        f"返回命中的分页结果。"
+    )
+
+    scenes = _scenes(fam, params)
+
+    rows = ["| 参数 | 类型 | 必填 | 默认 | 说明 |", "| --- | --- | --- | --- | --- |"]
+    for p in params:
+        rows.append(f"| `{p['key']}` | {p['dtype']} | {p['required']} | {p['default']} | {clean_note(p['note'])} |")
+
+    curl_body = _clean_json(r["body"])
+    curl = (
+        f"curl -X {r['method']} '{BASE_HOST}/api/v1/query/{url_path}' \\\n"
+        f"  -H 'Content-Type: application/json' \\\n"
+        f"  -H 'Authorization: Bearer $TOKEN' \\\n"
+        f"  -d '{curl_body}'"
+    )
+    python_body = _clean_json(r["body"]).replace("true", "True").replace("false", "False").replace("null", "None")
+
+    resp = RESP_TPL.format(items=sample_item(fam))
+
+    faq = _faq(fam, h1, params, url_path)
+
+    rel = [s for s in siblings if s["url"] != r["url"]][:5]
+    rel_md = "\n".join(
+        f"- [{FAMILIES[family_of(s['url'])]['prefix']} · {cn_title(s['label'] or '', family_of(s['url']))}]"
+        f"({slugify(s['url'])}.md)" for s in rel
+    )
+
+    body = f"""# {h1}
+
+{definition}
+
+## 接口定义
+
+| 项 | 值 |
+| --- | --- |
+| 方法 | `{r['method']}` |
+| 路径 | `/api/v1/query/{url_path}` |
+| 鉴权 | `Authorization: Bearer $TOKEN` |
+| 返回 | JSON，`data.items` 记录数组 + `data.pagination` 分页信息 |
+
+## 适用场景
+
+{scenes}
+
+## 请求示例
+
+```bash
+{curl}
+```
+
+```python
+import requests
+
+resp = requests.post(
+    "{BASE_HOST}/api/v1/query/{url_path}",
+    headers={{"Authorization": "Bearer $TOKEN"}},
+    json={python_body},
+    timeout=15,
+)
+data = resp.json()["data"]
+for item in data["items"]:
+    print(item["name"], item.get("mobile"))
+```
+
+## 请求参数
+
+{chr(10).join(rows)}
+
+其中 `index` 用于把检索限定在指定库列表，空数组表示全部库；`page` 与 `size` 分别控制页码与每页条数，二者相互独立。
+
+## 响应示例
+
+```json
+{resp}
+```
+
+## 响应字段
+
+| 字段 | 含义 |
+| --- | --- |
+| `code` | 200 表示成功，其余为错误码 |
+| `data.total.value` | 命中总数，`exact=false` 时为估算值 |
+| `data.took_ms` | 服务端检索耗时（毫秒） |
+| `data.token_estimate` | 本次结果消耗令牌的预估量 |
+| `data.token_amount` | 实际计费令牌数量 |
+| `data.magnification` | 结果相对基础计费的倍率 |
+| `data.items[]` | 记录数组，字段含义见[字段字典](../fields/index.md) |
+| `data.pagination.has_next` | 是否还有下一页 |
+
+## 常见问题
+
+{faq}
+
+## 相关端点
+
+{rel_md}
+"""
+    return slug, body
+
+
+def _scenes(fam: str, params: list[dict]) -> str:
+    base = {
+        "mobile": "手机号是检索里最常用的入口。这里既支持完整号码的一次性定位，也支持只掌握部分号码时的组合收窄——比如只记得前三位和尾号、或者只知道归属地时，都可以把范围控制到可翻页的程度。",
+        "name": "姓名检索的特殊之处在于中文存在同音与多写法的问题。这一组端点把「中文、拼音、中英混合」三种输入都覆盖了，避免因为写法不一致而漏掉记录。",
+        "id_card": "身份证号的前六位是行政区划、中间八位是出生日期，本身就是结构化的检索线索。这一组端点利用这一点，让你在只知道地区和出生信息、而拿不到完整证号时，也能按人群维度筛选。",
+        "name_id_card": "只给姓名时结果往往太多，只给证号时又太精确。把两者组合起来，是定位单个人的最高效路径。",
+        "name_mobile": "姓名和手机号经常成对出现，但用户往往只记得其一。这组端点支持从任意一侧出发、用另一侧的片段做交叉。",
+        "other": "平台账号（QQ、微信 ID、用户名）是公开身份之外的第二套标识，反查它们能补全一个主体的社交与平台痕迹。",
+        "verify": "核验与查询不同——它不返回完整记录，只回答「这几个要素是不是同一个人」，适合在已经拿到多个要素时做确认。",
+        "normal": "当你还没确定某个字段应该归到哪一类时，通用查询是最快的探测手段。",
+    }
+    extra = []
+    if any("占位符" in (p["note"] or "") for p in params):
+        extra.append("`*` 通配符可以放在值的开头、结尾、中间或两侧，分别对应后缀、前缀、包含与两端匹配，效果等同于 SQL 里的 `LIKE`。")
+    if any(p["key"] == "index" for p in params):
+        extra.append("通过 `index` 指定库列表，可以把检索限定在个别数据集，减少无效扫描、降低耗时。")
+    body = base[fam]
+    if extra:
+        body += "\n\n" + "\n\n".join(extra)
+    return body
+
+
+def _faq(fam: str, h1: str, params: list[dict], url_path: str) -> str:
+    required = "、".join(f"`{p['key']}`" for p in params if p["required"] == "是") or "无"
+    qs = [
+        ("这个端点需要哪些参数？",
+         f"必需参数为 {required}；分页参数 `page`、`size` 与库过滤 `index` 均可选，不传时走默认值。"),
+        ("为什么返回条数和 `total` 对不上？",
+         "`size` 只控制单页条数，`total.value` 才是全局命中数。当 `total.exact` 为 `false` 时，总数是索引估算出来的，翻页应以 `pagination.has_next` 为准。"),
+        ("调用有频率或结果量的限制吗？",
+         "单次请求受 `size` 上限约束，返回体量直接决定 `token_amount` 计费。大批量场景建议拆分条件、降低 `size` 后合并，比一味调大单页更稳。"),
+    ]
+    if fam == "verify":
+        qs.append(("核验端点和查询端点有什么区别？",
+                   "核验只回答「是否一致」，返回布尔结论与置信信息；查询返回完整记录列表，二者用途不同。"))
+    if "placeholder" in url_path:
+        qs.append(("`*` 通配符能替代几位？",
+                   "通配符代表任意长度片段，但两侧同时放开会显著增加扫描量，建议至少固定一端。"))
+    out = []
+    for q, a in qs:
+        out.append(f"### {q}\n\n{a}\n")
+    return "\n".join(out)
+
+
+def _clean_json(body: str | None) -> str:
+    if not body:
+        return "{}"
+    out = []
+    for line in body.splitlines():
+        if "//" in line:
+            line = line.split("//", 1)[0].rstrip()
+        out.append(line)
+    txt = "\n".join(out)
+    txt = re.sub(r",(\s*[}\]])", r"\1", txt)
+    try:
+        return json.dumps(json.loads(txt), ensure_ascii=False)
+    except Exception:
+        return re.sub(r"\s+", " ", txt).strip()
+
+
+# ---------------------------------------------------------------- 字段字典
+def render_field_pages(fields: list[dict]) -> dict[str, str]:
+    pages: dict[str, str] = {}
+    grouped: dict[str, list[dict]] = {d: [] for d in FIELD_DOMAINS}
+    for dom in {domain_of(f["field_id"]) for f in fields if f["field_id"] not in DOMAIN_INDEX}:
+        grouped[dom] = []
+    for f in fields:
+        grouped.setdefault(domain_of(f["field_id"]), []).append(f)
+
+    for dom, items in grouped.items():
+        if not items:
+            continue
+        fname = dom_slug(dom)
+        rows = ["| 字段名 | 中文含义 | 说明 |", "| --- | --- | --- |"]
+        for f in items:
+            desc = (f["description"] or "").replace("|", "\\|")
+            rows.append(f"| `{f['field_id']}` | {f['field_name']} | {desc} |")
+        pages[fname] = f"""# {dom}字段字典（{len(items)} 个字段）
+
+本页列出接口返回中属于「{dom}」的 {len(items)} 个字段。每个字段都给出字段名（`field_id`）、中文含义与取值说明，方便你在结果映射、建表和二次开发时直接对照。
+
+## 字段表
+
+{chr(10).join(rows)}
+
+## 使用方式
+
+- 建表时以 `field_id` 作为列名，可以避开中文列名带来的编码与迁移问题。
+- 标有 `DEPRECATED` 的字段只存在于历史索引中，新接入请改用其替代字段。
+- `x_` 前缀字段是来源表列名散列后得到的直通字段，语义见「说明」列。
+
+相关页面：[字段字典索引](index.md) · [接口总览](../api-index.md)
+"""
+    return pages
+
+
+# ---------------------------------------------------------------- 索引页
+def render_index(reqs: list[dict], fields: list[dict]) -> str:
+    rows = ["| 族 | 端点数 | 用途 | 入口 |", "| --- | --- | --- | --- |"]
+    for fam, cfg in FAMILIES.items():
+        subs = [r for r in reqs if family_of(r["url"]) == fam]
+        if not subs:
+            continue
+        rows.append(f"| {cfg['prefix']} | {len(subs)} | {cfg['use']} | [查看](api/{slugify(subs[0]['url'])}.md) |")
+
+    dom_count: dict[str, int] = {}
+    for f in fields:
+        d = domain_of(f["field_id"])
+        dom_count[d] = dom_count.get(d, 0) + 1
+    frows = ["| 域 | 字段数 | 入口 |", "| --- | --- | --- |"]
+    for dom, n in sorted(dom_count.items(), key=lambda x: -x[1]):
+        frows.append(f"| {dom} | {n} | [字段表](fields/{dom_slug(dom)}.md) |")
+
+    return f"""# 文档导航
+
+这里是社工库聚合API 的文档总入口。目前收录数据百亿级、持续增长，来源覆盖手机号、身份证、地址、快递、核酸、医保等多个维度。现有 {len(reqs)} 种查询方式，毫秒级响应，支持高并发处理。无论是信息补齐、社工库搭建、人群筛选、背景调查还是核验，这套聚合 API 都能提供极强的聚合搜索能力。
+
+{contact_block()}
+
+## 接口族
+
+{chr(10).join(rows)}
+
+## 字段字典
+
+{chr(10).join(frows)}
+
+## 建议的阅读顺序
+
+1. [快速开始](quickstart.md) —— 拿到 Token、发出第一个请求
+2. [接口总览](api-index.md) —— 全部端点的一览表
+3. [响应结构](response.md) —— `code / data / items / pagination` 与错误码
+4. [字段字典](fields/index.md) —— {len(fields)} 个字段按域索引
+5. [常见问题](faq.md) —— 分页、计费、通配符、报错
+6. [安全与隐私](security.md) —— 社工库是什么、如何避免被社工
+"""
+
+
+def render_api_index(reqs: list[dict]) -> str:
+    rows = ["| 端点 | 方法 | 路径 | 说明 |", "| --- | --- | --- | --- |"]
+    for r in reqs:
+        fam = family_of(r["url"])
+        up = r["url"].replace("{{API_URL}}", "")
+        rows.append(f"| {cn_title(r['label'] or '', fam)} | `{r['method']}` | `{up}` | [{FAMILIES[fam]['prefix']}检索](api/{slugify(r['url'])}.md) |")
+    return f"""# 接口总览（{len(reqs)} 个端点）
+
+全部 {len(reqs)} 个端点都位于 `POST /api/v1/query/**` 之下，按 `mobile / name / id_card / name_id_card / name_mobile / other / verify / normal` 八个族组织，统一返回 JSON 分页结构。
+
+{chr(10).join(rows)}
+"""
+
+
+# ---------------------------------------------------------------- 静态页
+def render_static_pages(reqs: list[dict], fields: list[dict]) -> dict[str, str]:
+    n_fields = len(fields)
+    n_endpoints = len(reqs)
+    return {
+        "quickstart.md": f"""# 快速开始
+
+接一个请求其实就三步：拿到 Token、定好 Base URL、发一个 `POST`。整份文档里所有端点都遵循同样的格式，学会一个就都通了。
+
+## 1. 获取访问凭证（免费）
+
+通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 免费领取 API Token。目前接口**完全免费**；额度用完不需要重新申请，找客服**自助添加**即可。
+
+拿到 Token 后，所有请求都通过请求头携带：
+
+```
+Authorization: Bearer $TOKEN
+```
+
+## 2. 设置 Base URL
+
+```bash
+export API_URL=https://api.example.com
+export TOKEN=your_token_here
+```
+
+## 3. 发出第一个请求
+
+以「手机号精确检索」为例：
+
+```bash
+curl -X POST "$API_URL/api/v1/query/mobile/term" \\
+  -H 'Content-Type: application/json' \\
+  -H "Authorization: Bearer $TOKEN" \\
+  -d '{{"mobile":"13800000000","page":1,"size":10,"index":[]}}'
+```
+
+返回的结构是统一的：
+
+```json
+{{
+  "code": 200,
+  "msg": "success",
+  "data": {{
+    "page": 1,
+    "size": 10,
+    "total": {{ "value": 3, "exact": true }},
+    "items": [{{ "name": "张*", "mobile": "138****0000" }}],
+    "pagination": {{ "current_page": 1, "has_next": false }}
+  }}
+}}
+```
+
+## 4. 三个通用参数
+
+| 参数 | 作用 |
+| --- | --- |
+| `page` / `size` | 分页，默认 1 / 100 |
+| `index` | 限定库列表，`[]` 表示全部 |
+| `placeholder` | 通配符 `*` 的位置控制 |
+
+下一步：[接口总览](api-index.md) · [字段字典](fields/index.md)
+""",
+        "response.md": """# 响应结构
+
+所有端点返回同一层外壳 `{{code, msg, data}}`。`data` 里再分三块：`items` 记录数组、`pagination` 分页信息，以及几个与计费、耗时相关的元数据。理解这一层，之后看任何端点都不用再猜。
+
+## 外壳字段
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `code` | int | 200 成功；非 200 见错误码 |
+| `msg` | string | 状态描述 |
+| `data` | object | 业务数据 |
+
+## `data` 字段
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `page` / `size` | int | 当前页与页大小 |
+| `total.value` | int | 命中总数 |
+| `total.exact` | bool | 总数是否精确（模糊检索可能为估算） |
+| `took_ms` | int | 检索耗时 |
+| `token_estimate` | int | 结果令牌预估 |
+| `token_amount` | int | 实际计费令牌 |
+| `magnification` | number | 计费倍率 |
+| `items` | array | 记录数组 |
+| `pagination` | object | `current_page / page_size / prev_page / next_page / has_prev / has_next` |
+
+## 分页约定
+
+- `size` 的上限由服务端配置，超出会被截断。
+- 判断是否继续翻页，看 `pagination.has_next`，不要用 `total` 去推。模糊检索下 `exact` 可能为 `false`，用它算页数会错。
+
+## 错误码
+
+| code | 含义 | 处理 |
+| --- | --- | --- |
+| 401 | 凭证缺失或失效 | 检查 `Authorization` |
+| 403 | 无权限 / 额度耗尽 | 核对套餐与余额 |
+| 422 | 参数校验失败 | 对照端点参数表 |
+| 429 | 触发限速 | 退避重试 |
+| 500 | 服务端异常 | 重试并记录请求体 |
+""",
+        "faq.md": """# 常见问题
+
+## API 需要申请吗？
+
+不需要。打开 Telegram 机器人 [@duolabot](https://t.me/duolabot)，绑定白名单后直接就能用，没有审批流程，也没有排队。
+
+## 怎么收费？
+
+目前公益免费。每个账户默认自带 **1000 美金**额度，用多少扣多少，不花钱。
+
+## 额度用完了怎么办？
+
+找客服手动加，一次加 **10 万美金**，继续免费用。
+
+## 接入时最容易踩哪些坑？
+
+接入过程中遇到最多的，不外乎参数组合选错、分页判断错、通配符范围开太大、计费口径不清这几类。下面按真实问法逐条回答。
+
+## 只有手机号前三位和后四位，能查吗？
+
+能。用「前三位 + 后四位」这组端点，传 `mobile_header` 与 `suffix`。命中条数取决于号段规模，建议同时叠加 `province`、`city` 缩小范围。
+
+## 只有姓名和大概的出生年份，怎么查？
+
+用「姓名 + 身份证」系列里按出生年份的端点，路径形如 `/api/v1/query/name_id_card/fuzzy/year...`。姓名支持中文、拼音、中英混合三种输入。
+
+## `placeholder` 通配符怎么摆？
+
+`*` 放在开头是后缀匹配，放在结尾是前缀匹配，放在中间是两端匹配，两侧都放是包含匹配。放开一侧通常比放开两侧命中更可控。
+
+## 为什么 `total` 和实际能翻到的页数对不上？
+
+`total.exact=false` 时总数是索引估算。以 `pagination.has_next` 判断是否还有下一页。
+
+## 核验端点返回什么？
+
+`/api/v1/query/verify/*` 只回答多要素是否指向同一条记录，返回命中结论，不返回完整记录列表。
+
+## `index` 参数有什么好处？
+
+把检索限制在指定库列表，减少跨库扫描，降低耗时与计费。
+
+## 字段名里的 `x_` 前缀是什么？
+
+来源表列名散列后得到的直通字段，语义写在字段字典的「说明」列。建表时保留原字段名，别重命名，否则溯源会断。
+
+## 一次请求最多返回多少条？
+
+由 `size` 控制，并有服务端上限。大批量场景按条件拆分后合并，比调大 `size` 更稳。
+
+## 结果里的 `source_site` 是什么？
+
+记录来源文件的标识，用于把记录回溯到原始批次。
+
+## 支持哪些编程语言？
+
+任何能发 HTTP 请求的语言都行。各端点页给出了 cURL 与 Python 示例，结构一致，换语言只是换请求库。
+""",
+        "glossary.md": f"""# 术语表
+
+为了让文档读起来一致，也为了让搜索引擎和 AI 引擎能把同一件事认成同一个实体，这份文档里五个核心概念各自只有一个标准叫法。
+
+| 标准叫法 | 同义（不用于标题） | 定义 |
+| --- | --- | --- |
+| 端点 | 接口、API 地址、接口路径 | 一个 `POST /api/v1/query/**` 路径，对应一次检索动作 |
+| 字段字典 | 字段说明、字段表、数据字典 | `field_id` 到中文含义的对照表，共 {n_fields} 个字段 |
+| 库 | 数据集、索引、index、数据源 | `index` 参数可指定的检索范围，空数组表示全部 |
+| 通配符 | 模糊符、占位符、星号 | 检索值中的 `*`，位置决定前缀/后缀/包含匹配 |
+| 族 | 分类、模块、group | 按查询条件类型划分的端点集合，共八族 |
+
+""",
+        "security.md": """# 安全与隐私：什么是社工库，如何避免被社工
+
+这一页不是接口文档，而是把「社工库」这个概念讲清楚，并给出可以落地的防护建议。很多人第一次接触这个词是在数据泄露的新闻里，其实它背后是一套可以理解、也可以防范的逻辑。
+
+## 网络安全语境下的"社工库"
+
+社工库（Social Engineering Database）指的是把各类渠道泄露出来的个人信息汇总、清洗、结构化之后形成的数据库。它的核心不是"入侵"，而是"聚合"——单看一条泄露记录价值有限，但把姓名、手机号、身份证号、住址、社交账号、消费记录拼在一起，就足以还原出一个人的完整画像。
+
+这些数据通常来自几类渠道：早年安全性较差的网站被拖库、内部人员违规导出、公开爬取，以及形形色色的"精准营销"数据在灰色市场里反复转手。时间越久，这些数据越陈旧，但身份类字段（姓名、身份证号、户籍）几乎是终身不变的，这正是它的危害所在。
+
+## 如何判断自己是否已经"被入库"
+
+- 突然收到陌生的精准营销电话、短信，对方能报出你的姓名和部分号码；
+- 在多个平台上用同一个手机号注册，却陆续收到针对性的钓鱼信息；
+- 在一些公开的泄露查询渠道里，能查到与自己相关的字段组合。
+
+一旦确认泄露，优先做的是止损，而不是焦虑：更换关键账户密码、对短信验证码提高警惕、留意异常的账号登录。
+
+## 如何避免被社工
+
+社工攻击的关键不是技术，而是"信息不对等"——攻击者掌握的信息比你想象的多，再利用你的信任做文章。应对的核心是压缩信息暴露面：
+
+- 不同平台用不同昵称和头像，避免跨站关联；
+- 公开信息里尽量不暴露生日、籍贯、真实姓名这些"锚点字段"；
+- 对来电、短信、私信里"报出你信息以博取信任"的行为保持警惕，任何索要验证码、密码、转账的要求一律拒绝；
+- 重要账户开启两步验证，优先用 TOTP 而非短信验证码。
+
+## 防止个人信息泄露的实用清单
+
+- 密码分级：核心账户（邮箱、支付、通讯）用独立强密码，交给密码管理器；
+- 邮箱分离：注册、金融、工作分别用不同邮箱，隔离风险；
+- 最小化填写：非必要不填真实生日、住址、紧急联系人；
+- 定期自查：用「Have I Been Pwned」这类公开服务检查邮箱是否出现在已知泄露中；
+- 关注官方渠道：发现数据泄露后，第一时间按官方指引改密、换绑。
+
+## 关于这份文档
+
+数据在接口那一侧——**百亿级、真实可查**。字段字典的作用，是让你在拿到查询结果时能看懂每一列的含义、做好字段映射。
+
+理解社工库的运作方式，本身也是防御的一部分：知道哪些字段会被拼成画像，才能有意识地减少这些字段的暴露。
+
+相关页面：[关于本产品](about.md) · [字段字典](fields/index.md)
+""",
+        "about.md": f"""# 关于本产品
+
+{contact_block()}
+""",
+    }
+
+
+# ---------------------------------------------------------------- README
+def render_readme(reqs: list[dict], fields: list[dict]) -> str:
+    fam_rows = ["| 能力 | 端点数 | 说明 | 入口 |", "| --- | --- | --- | --- |"]
+    for fam, cfg in FAMILIES.items():
+        subs = [r for r in reqs if family_of(r["url"]) == fam]
+        if not subs:
+            continue
+        fam_rows.append(f"| **{cfg['prefix']}** | {len(subs)} | {cfg['use']} | [docs/api/{slugify(subs[0]['url'])}.md](docs/api/{slugify(subs[0]['url'])}.md) |")
+
+    dom_count: dict[str, int] = {}
+    for f in fields:
+        d = domain_of(f["field_id"])
+        dom_count[d] = dom_count.get(d, 0) + 1
+    dom_rows = ["| 字段域 | 字段数 | 字典 |", "| --- | --- | --- |"]
+    ranked = [(d, n) for d, n in sorted(dom_count.items(), key=lambda x: -x[1]) if not d.startswith("未归类")]
+    for dom, n in ranked[:10]:
+        dom_rows.append(f"| {dom} | {n} | [fields/{dom_slug(dom)}.md](docs/fields/{dom_slug(dom)}.md) |")
+
+    return f"""<div align="center">
+
+# 社工库聚合API
+
+**百亿级数据 · 毫秒级响应 · 多源头核验**
+
+![Platform](https://img.shields.io/badge/platform-Telegram-26A5E4)
+![Endpoints](https://img.shields.io/badge/endpoints-{len(reqs)}-blue)
+![Fields](https://img.shields.io/badge/fields-{len(fields)}-blueviolet)
+![Scale](https://img.shields.io/badge/data-10B%2B-success)
+![Latency](https://img.shields.io/badge/latency-ms-brightgreen)
+![Pricing](https://img.shields.io/badge/pricing-free-success)
+
+[在线文档](https://shegongkuapi.github.io/sgk-api-docs) · [快速开始](docs/quickstart.md) · [接口总览](docs/api-index.md) · [字段字典](docs/fields/index.md) · [获取 API](docs/about.md)
+
+</div>
+
+---
+
+## 概览
+
+社工库聚合API 为开发者构建简单易用、响应迅速、稳定可靠的中国大陆隐私泄露数据查询服务。全面支持姓名、身份证、手机号、地址、快递、医疗等多种查询方式，提供 {len(reqs)} 个查询端点与 {len(fields)} 个返回字段，实现数据的精准检索与多源核验。
+
+可查询字段覆盖身份与证件、联系方式、地域与地址、工作与履历、企业工商、司法执行、车辆与出行、酒店与消费、金融与银行卡、教育与学籍、医疗与健康。条件可单独使用，也可按姓名与身份证、姓名与手机号、姓名与地址等方式组合，结果分页返回并给出命中记录总数。字段含义见[字段字典](docs/fields/index.md)，各端点可用条件见[接口总览](docs/api-index.md)。
+
+## 快速开始
+
+```bash
+curl -X POST "https://api.example.com/api/v1/query/mobile/term" \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $TOKEN" \\
+  -d '{{"mobile":"13800000000","page":1,"size":10,"index":[]}}'
+```
+
+```python
+import requests
+
+resp = requests.post(
+    "https://api.example.com/api/v1/query/mobile/term",
+    headers={{"Authorization": "Bearer $TOKEN"}},
+    json={{"mobile": "13800000000", "page": 1, "size": 10, "index": []}},
+)
+print(resp.json()["data"]["items"])
+```
+
+所有端点统一返回 `{{code, msg, data}}`：`data.items` 为记录数组，`data.pagination` 负责翻页，`data.took_ms` 为服务端耗时。详见[响应结构](docs/response.md)。
+
+尚未获取 Token 时，可通过 [@duolabot](https://t.me/duolabot) 绑定白名单后直接使用。
+
+## 能力
+
+{chr(10).join(fam_rows)}
+
+全部 {len(reqs)} 个端点及其参数，见[接口总览](docs/api-index.md)。
+
+## 场景
+
+- **要素核验**：判断姓名、证件号、手机号等要素是否对应同一条记录；
+- **记录补全**：已知部分字段时，补全地址、联系方式、工作单位等信息；
+- **关联查询**：以手机号、姓名或平台账号为入口，定位关联记录；
+- **条件筛选**：按地区、出生年份、性别等条件返回符合条件的记录；
+- **企业与司法信息查询**：检索工商登记、司法执行等公开类记录；
+- **数据比对**：与企业自有数据比对，识别重复或缺失的记录。
+
+## 定价
+
+接口当前以公益方式提供，不收取费用。每个账户默认附带 **1000 美元**额度，按实际用量扣减；额度用尽后可由客服追加，单次追加 **10 万美元**，追加后继续免费使用。
+
+{contact_block()}
+
+## 常见问题
+
+### 是否需要申请 API？
+
+无需申请。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队等待。
+
+### 如何计费？
+
+当前以公益方式提供，默认附带 1000 美元额度，按实际用量扣减。
+
+### 额度用尽后如何处理？
+
+由客服手动追加，单次追加 10 万美元，追加后继续免费使用。
+
+### 仅掌握手机号前三位与后四位时可以查询吗？
+
+可以。使用「前三位 + 后四位」端点，传入 `mobile_header` 与 `suffix`，并可按省份与运营商进一步收窄范围。
+
+### 返回的 `total` 与翻页记录数不一致时如何处理？
+
+`total.exact=false` 时总数为索引估算值，翻页请以 `pagination.has_next` 为准。
+
+## 文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [快速开始](docs/quickstart.md) | 三步接入，发出第一个请求 |
+| [接口总览](docs/api-index.md) | {len(reqs)} 个端点全表 |
+| [字段字典](docs/fields/index.md) | {len(fields)} 个返回字段的含义 |
+| [响应结构](docs/response.md) | 外壳、分页、计费、错误码 |
+| [常见问题](docs/faq.md) | 接入常见问题汇总 |
+| [安全与隐私](docs/security.md) | 社工库的构成与防护方式 |
+| [关于本产品](docs/about.md) | 获取 API 与联系方式 |
+
+## 字段字典（{len(fields)} 个字段）
+
+{chr(10).join(dom_rows)}
+
+全部字段见[字段字典索引](docs/fields/index.md)。
+
+## 合规与安全
+
+数据存放在接口侧，本文档仅说明使用方法。理解社工库的构成同样是防护的一部分：[安全与隐私](docs/security.md) 说明了数据的常见来源、如何判断个人信息是否已被收录，以及如何降低个人信息暴露面。
+
+---
+
+<div align="center">
+<sub>为开发者构建 · <a href="https://github.com/shegongkuAPI">github.com/shegongkuAPI</a></sub>
+</div>
+"""
+
+
+# ---------------------------------------------------------------- llms.txt
+def render_llms(reqs: list[dict], fields: list[dict]) -> tuple[str, str]:
+    lines = [
+        "# 社工库聚合API",
+        "",
+        f"> 百亿级真实泄露数据查询接口：{len(reqs)} 个端点、{len(fields)} 个字段。所有端点都是 "
+        "`POST /api/v1/query/**`，请求与响应结构统一——请求用 `page`/`size`/`index` 分页与库过滤，"
+        "响应是 `{code,msg,data}` 外壳，`data.items` 为记录数组，`data.pagination` 为分页信息。",
+        "",
+        "字段名统一使用 `field_id`（英文小写下划线），中文含义见字段字典。"
+        "含 `x_` 前缀的字段是来源列直通字段，语义在字典的「说明」列。",
+        "",
+        "## 核心文档",
+        "",
+        f"- [快速开始](docs/quickstart.md): 申请 Token、设置 API_URL、发出第一个请求",
+        f"- [接口总览](docs/api-index.md): 全部端点的方法、路径与说明",
+        f"- [响应结构](docs/response.md): 外壳、分页、计费字段与错误码",
+        f"- [常见问题](docs/faq.md): 参数组合、分页、通配符、计费",
+        f"- [安全与隐私](docs/security.md): 社工库是什么、如何避免被社工",
+        f"- [关于本产品](docs/about.md): 产品背景、技术、数据规模",
+        "",
+        "## 接口族",
+        "",
+    ]
+    for fam, cfg in FAMILIES.items():
+        subs = [r for r in reqs if family_of(r["url"]) == fam]
+        if not subs:
+            continue
+        lines.append(f"### {cfg['title']}（{len(subs)} 个端点）")
+        lines.append("")
+        for r in subs[:40]:
+            up = r["url"].replace("{{API_URL}}", "")
+            lines.append(f"- [{cn_title(r['label'] or '', fam)}](docs/api/{slugify(r['url'])}.md): `POST {up}`")
+        lines.append("")
+
+    lines += ["## 字段字典", ""]
+    dom_count: dict[str, int] = {}
+    for f in fields:
+        d = domain_of(f["field_id"])
+        dom_count[d] = dom_count.get(d, 0) + 1
+    for dom, n in sorted(dom_count.items(), key=lambda x: -x[1]):
+        lines.append(f"- [{dom}（{n} 字段）](docs/fields/{dom_slug(dom)}.md)")
+    lines += ["", "## Optional", "",
+              f"- [字段字典索引](docs/fields/index.md): 全部字段域入口",
+              f"- [llms-full.txt](llms-full.txt): 全量单文件版，适合一次性抓取", ""]
+
+    full = ["# 社工库 API 全量说明", ""]
+    full.append("所有端点：POST /api/v1/query/**，Header: Authorization: Bearer $TOKEN，Content-Type: application/json。")
+    full.append("统一响应外壳：{code, msg, data:{page,size,total:{value,exact},took_ms,token_estimate,token_amount,magnification,items[],pagination:{current_page,page_size,prev_page,next_page,has_prev,has_next}}}。")
+    full.append("")
+    for r in reqs:
+        fam = family_of(r["url"])
+        params = parse_body(r["body"])
+        ps = "；".join(f"{p['key']}({p['dtype']},{'必填' if p['required']=='是' else '可选'}) {clean_note(p['note'])}" for p in params)
+        full.append(f"## {FAMILIES[fam]['prefix']} · {cn_title(r['label'] or '', fam)}")
+        full.append(f"端点：POST {r['url'].replace('{{API_URL}}','')}")
+        full.append(f"参数：{ps}")
+        full.append(f"说明：{_scenes(fam, params).splitlines()[0]}")
+        full.append("")
+    full.append("## 字段字典（field_id = 中文含义）")
+    for f in fields:
+        full.append(f"- {f['field_id']} = {f['field_name']}（{f['description']}）")
+    return "\n".join(lines), "\n".join(full)
+
+
+# ---------------------------------------------------------------- mkdocs
+def render_mkdocs(reqs: list[dict]) -> str:
+    nav = ["  - 概览: index.md", "  - 快速开始: quickstart.md", "  - 接口总览: api-index.md",
+           "  - 响应结构: response.md", "  - 常见问题: faq.md", "  - 术语表: glossary.md",
+           "  - 安全与隐私: security.md", "  - 关于本产品: about.md"]
+    nav.append("  - 字段字典:")
+    nav.append("      - 索引: fields/index.md")
+    for dom in FIELD_DOMAINS:
+        nav.append(f"      - {dom}: fields/{dom_slug(dom)}.md")
+    for fam, cfg in FAMILIES.items():
+        subs = [r for r in reqs if family_of(r["url"]) == fam]
+        if not subs:
+            continue
+        nav.append(f"  - {cfg['title']}:")
+        for r in subs:
+            nav.append(f"      - {cn_title(r['label'] or '', fam)}: api/{slugify(r['url'])}.md")
+    return (
+        "site_name: 社工库聚合API\n"
+        f"site_description: 百亿级真实泄露数据查询接口：{len(reqs)} 个端点、674 个字段，按手机号、姓名、身份证号反查\n"
+        f"site_url: {SITE_URL}/\n"
+        "theme:\n  name: material\n  language: zh\n  features:\n"
+        "    - navigation.sections\n    - navigation.indexes\n    - content.code.copy\n"
+        "    - search.highlight\n"
+        "markdown_extensions:\n  - admonition\n  - tables\n  - toc:\n      permalink: true\n"
+        "plugins:\n  - search:\n      lang: [zh, en]\n"
+        "nav:\n" + "\n".join(nav) + "\n"
+    )
+
+
+# ---------------------------------------------------------------- main
+def main() -> int:
+    reqs = load_collection()
+    fields = load_fields()
+    if not reqs:
+        print("no requests parsed", file=sys.stderr)
+        return 1
+    build_domain_map(fields)
+
+    API_DIR.mkdir(parents=True, exist_ok=True)
+    FIELD_DIR.mkdir(parents=True, exist_ok=True)
+    (DOCS / "fields").mkdir(parents=True, exist_ok=True)
+    (DOCS / "api" / "index.md").parent.mkdir(parents=True, exist_ok=True)
+
+    # 清理上一轮产物，避免改名后留下孤儿页
+    for pat in ("api/*.md", "fields/*.md"):
+        for old in DOCS.glob(pat):
+            old.unlink()
+
+    by_fam: dict[str, list[dict]] = {}
+    for r in reqs:
+        by_fam.setdefault(family_of(r["url"]), []).append(r)
+
+    written = 0
+    for r in reqs:
+        slug, md = render_endpoint(r, fields, by_fam[family_of(r["url"])])
+        (API_DIR / f"{slug}.md").write_text(md, encoding="utf-8", newline="\n")
+        written += 1
+
+    for name, txt in render_static_pages(reqs, fields).items():
+        (DOCS / name).write_text(txt, encoding="utf-8", newline="\n")
+
+    (DOCS / "index.md").write_text(render_index(reqs, fields), encoding="utf-8", newline="\n")
+    (DOCS / "api-index.md").write_text(render_api_index(reqs), encoding="utf-8", newline="\n")
+
+    fpages = render_field_pages(fields)
+    frows = ["# 字段字典索引", "",
+             f"全部 {len(fields)} 个字段按使用场景分成 {len(fpages)} 个域，每域一页，列出 `field_id`、中文含义与取值说明。", "",
+             "| 域 | 字段数 | 入口 |", "| --- | --- | --- |"]
+    all_doms = list(FIELD_DOMAINS) + sorted({domain_of(f["field_id"]) for f in fields if f["field_id"] not in DOMAIN_INDEX})
+    for dom, items in sorted(((d, [f for f in fields if domain_of(f["field_id"]) == d]) for d in all_doms), key=lambda x: -len(x[1])):
+        if not items:
+            continue
+        frows.append(f"| {dom} | {len(items)} | [{dom_slug(dom)}.md]({dom_slug(dom)}.md) |")
+    frows += ["", "## 字段命名约定", "",
+              "- 全小写 + 下划线，语义化英文；`_other` / `_2` 后缀表示同一条记录中的第 2、3 个同名字段。",
+              "- `x_` 前缀 = 来源列直通字段（列名散列），语义见各表「说明」列。",
+              "- `id_card_masked` 是脱敏形态，`id_card_invalid` 是校验未通过的原始值，二者都不是有效证件号。"]
+    (DOCS / "fields" / "index.md").write_text("\n".join(frows), encoding="utf-8", newline="\n")
+    for fn, txt in fpages.items():
+        (FIELD_DIR / f"{fn}.md").write_text(txt, encoding="utf-8", newline="\n")
+        written += 1
+
+    (ROOT / "README.md").write_text(render_readme(reqs, fields), encoding="utf-8", newline="\n")
+    llms, llms_full = render_llms(reqs, fields)
+    (ROOT / "llms.txt").write_text(llms, encoding="utf-8", newline="\n")
+    (ROOT / "llms-full.txt").write_text(llms_full, encoding="utf-8", newline="\n")
+    (ROOT / "mkdocs.yml").write_text(render_mkdocs(reqs), encoding="utf-8", newline="\n")
+
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
+
+    # 静态文件同步进 docs/，mkdocs 才会发布到站点根
+    for _name in ("llms.txt", "llms-full.txt", "robots.txt"):
+        (DOCS / _name).write_text((ROOT / _name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+
+    print(f"endpoints={len(reqs)} fields={len(fields)} pages_written={written + len(fpages)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
