@@ -2,7 +2,7 @@
 
 # 社工库聚合API
 
-**百亿级真实数据 · 毫秒级响应 · 一条 API 查清一个人**
+**百亿级真实数据 · 毫秒级响应 · 多源头核验**
 
 ![Platform](https://img.shields.io/badge/platform-Telegram-26A5E4)
 ![Endpoints](https://img.shields.io/badge/endpoints-119-blue)
