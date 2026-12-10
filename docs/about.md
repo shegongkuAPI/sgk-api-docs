@@ -2,10 +2,10 @@
 
 ## 获取 API 与联系
 
-接口通过 Telegram 机器人提供，目前**完全免费**。
+接口通过 Telegram 机器人发放，当前不收取费用。
 
-- **[@duolabot](https://t.me/duolabot)** —— 通过它免费领取 API Token（首选入口）
-- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)** —— 备用机器人
-- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews) —— 公告与更新
+- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
+- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
 
-额度用完不需要重新申请，找客服**自助添加**即可。产品主页在 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，遇到文档问题也可以直接在仓库提 issue。
+额度用尽后无需重新申请，可由客服自助追加。产品主页为 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，文档问题可直接在仓库提交 issue。

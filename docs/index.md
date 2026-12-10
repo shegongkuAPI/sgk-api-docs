@@ -4,26 +4,26 @@
 
 ## 获取 API 与联系
 
-接口通过 Telegram 机器人提供，目前**完全免费**。
+接口通过 Telegram 机器人发放，当前不收取费用。
 
-- **[@duolabot](https://t.me/duolabot)** —— 通过它免费领取 API Token（首选入口）
-- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)** —— 备用机器人
-- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews) —— 公告与更新
+- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
+- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
 
-额度用完不需要重新申请，找客服**自助添加**即可。产品主页在 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，遇到文档问题也可以直接在仓库提 issue。
+额度用尽后无需重新申请，可由客服自助追加。产品主页为 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，文档问题可直接在仓库提交 issue。
 
 ## 接口族
 
 | 族 | 端点数 | 用途 | 入口 |
 | --- | --- | --- | --- |
-| 手机号 | 12 | 已知完整号码反查记录，或用号段、归属地、运营商缩小范围 | [查看](api/mobile-term.md) |
+| 手机号 | 12 | 已知完整号码反查记录，或按号段、归属地、运营商收窄范围 | [查看](api/mobile-term.md) |
 | 姓名 | 27 | 中文、拼音、中英混合三种写法下的精确与模糊检索 | [查看](api/name-term-name.md) |
 | 身份证 | 31 | 完整证号定位单条记录，或按行政区划与出生信息筛选人群 | [查看](api/id-card-term-id-card.md) |
-| 姓名与身份证 | 29 | 同时给出姓名与证号条件，把候选集合收窄到最小 | [查看](api/name-id-card-term-name-id-card.md) |
-| 姓名与手机号 | 12 | 姓名加号码片段互查，适合只记得部分号码时补齐记录 | [查看](api/name-mobile-term-name-mobile.md) |
-| 平台账号 | 3 | QQ 号、微信 ID、用户名等平台标识反查关联记录 | [查看](api/other-term-qq.md) |
-| 多要素核验 | 4 | 判断姓名、证件号、手机号等是否指向同一条记录 | [查看](api/verify-name-and-id-card.md) |
-| 通用查询 | 1 | 单参数跨库匹配，用于不确定字段归属时的探测 | [查看](api/normal-search.md) |
+| 姓名与身份证 | 29 | 同时提供姓名与证号条件，收窄候选记录范围 | [查看](api/name-id-card-term-name-id-card.md) |
+| 姓名与手机号 | 12 | 姓名与号码片段互查，适用于仅掌握部分号码的情形 | [查看](api/name-mobile-term-name-mobile.md) |
+| 平台账号 | 3 | 以 QQ 号、微信 ID、用户名等平台标识反查关联记录 | [查看](api/other-term-qq.md) |
+| 多要素核验 | 4 | 判断姓名、证件号、手机号等要素是否指向同一条记录 | [查看](api/verify-name-and-id-card.md) |
+| 通用查询 | 1 | 单参数跨库匹配，用于字段归属不确定时的探测 | [查看](api/normal-search.md) |
 
 ## 字段字典
 
