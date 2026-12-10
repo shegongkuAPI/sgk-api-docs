@@ -2,7 +2,7 @@
 
 # 社工库聚合API
 
-**百亿级真实数据 · 毫秒级响应 · 一条 API 查清一个人**
+**百亿级数据 · 毫秒级响应 · 多源头核验**
 
 ![Platform](https://img.shields.io/badge/platform-Telegram-26A5E4)
 ![Endpoints](https://img.shields.io/badge/endpoints-119-blue)
@@ -19,9 +19,7 @@
 
 ## 概览
 
-社工库聚合API 是一个面向开发者的百亿级数据查询平台。手机号、姓名、身份证号、地址、快递、核酸、医保——凡是能用来定位一个人的字段，都在这里。119 种查询方式覆盖身份、联系方式、企业工商、司法执行、车辆、医疗等维度，毫秒级响应，支持高并发。
-
-给它一个残缺的信息，它还你一个完整的人。
+社工库聚合API 为开发者构建简单易用、响应迅速、稳定可靠的中国大陆隐私泄露数据查询服务。全面支持姓名、身份证、手机号、地址、快递、医疗等多种查询方式，实现数据的精准检索与多源核验。
 
 ## 快速开始
 
@@ -43,73 +41,72 @@ resp = requests.post(
 print(resp.json()["data"]["items"])
 ```
 
-所有端点统一返回 `{code, msg, data}`：`data.items` 是记录数组，`data.pagination` 负责翻页，`data.took_ms` 是服务端耗时。细节见[响应结构](docs/response.md)。
+所有端点统一返回 `{code, msg, data}`：`data.items` 为记录数组，`data.pagination` 负责翻页，`data.took_ms` 为服务端耗时。详见[响应结构](docs/response.md)。
 
-还没有 Token？打开 [@duolabot](https://t.me/duolabot) 绑定白名单，直接就能用。
+尚未获取 Token 时，可通过 [@duolabot](https://t.me/duolabot) 绑定白名单后直接使用。
 
 ## 能力
 
 | 能力 | 端点数 | 说明 | 入口 |
 | --- | --- | --- | --- |
-| **手机号** | 12 | 已知完整号码反查记录，或用号段、归属地、运营商缩小范围 | [docs/api/mobile-term.md](docs/api/mobile-term.md) |
+| **手机号** | 12 | 已知完整号码反查记录，或按号段、归属地、运营商收窄范围 | [docs/api/mobile-term.md](docs/api/mobile-term.md) |
 | **姓名** | 27 | 中文、拼音、中英混合三种写法下的精确与模糊检索 | [docs/api/name-term-name.md](docs/api/name-term-name.md) |
 | **身份证** | 31 | 完整证号定位单条记录，或按行政区划与出生信息筛选人群 | [docs/api/id-card-term-id-card.md](docs/api/id-card-term-id-card.md) |
-| **姓名与身份证** | 29 | 同时给出姓名与证号条件，把候选集合收窄到最小 | [docs/api/name-id-card-term-name-id-card.md](docs/api/name-id-card-term-name-id-card.md) |
-| **姓名与手机号** | 12 | 姓名加号码片段互查，适合只记得部分号码时补齐记录 | [docs/api/name-mobile-term-name-mobile.md](docs/api/name-mobile-term-name-mobile.md) |
-| **平台账号** | 3 | QQ 号、微信 ID、用户名等平台标识反查关联记录 | [docs/api/other-term-qq.md](docs/api/other-term-qq.md) |
-| **多要素核验** | 4 | 判断姓名、证件号、手机号等是否指向同一条记录 | [docs/api/verify-name-and-id-card.md](docs/api/verify-name-and-id-card.md) |
-| **通用查询** | 1 | 单参数跨库匹配，用于不确定字段归属时的探测 | [docs/api/normal-search.md](docs/api/normal-search.md) |
+| **姓名与身份证** | 29 | 同时提供姓名与证号条件，收窄候选记录范围 | [docs/api/name-id-card-term-name-id-card.md](docs/api/name-id-card-term-name-id-card.md) |
+| **姓名与手机号** | 12 | 姓名与号码片段互查，适用于仅掌握部分号码的情形 | [docs/api/name-mobile-term-name-mobile.md](docs/api/name-mobile-term-name-mobile.md) |
+| **平台账号** | 3 | 以 QQ 号、微信 ID、用户名等平台标识反查关联记录 | [docs/api/other-term-qq.md](docs/api/other-term-qq.md) |
+| **多要素核验** | 4 | 判断姓名、证件号、手机号等要素是否指向同一条记录 | [docs/api/verify-name-and-id-card.md](docs/api/verify-name-and-id-card.md) |
+| **通用查询** | 1 | 单参数跨库匹配，用于字段归属不确定时的探测 | [docs/api/normal-search.md](docs/api/normal-search.md) |
 
-完整 119 个端点与参数，见[接口总览](docs/api-index.md)。
+全部 119 个端点及其参数，见[接口总览](docs/api-index.md)。
 
-## 为什么快
+## 响应时间
 
-数据规模到了百亿级，快不是靠堆机器，是靠查询路径足够短：字段统一索引、条件先剪枝再扫描、分页在服务端完成。结果是毫秒级响应，并且扛得住高并发。
+查询按字段索引匹配，条件先剪枝后扫描，分页在服务端完成。单次请求的服务端耗时记录在响应的 `data.took_ms` 字段中。
 
-## 场景
+## 查询方式
 
-- **信息补齐**：号码、身份、地址残缺，拿已知片段补全；
-- **反查**：手机号查姓名、姓名查身份证、账号查背后的人；
-- **社工画像**：一个入口进去，身份、联系方式、消费、司法等多维字段一次带回；
-- **核验**：多个要素是否指向同一个人；
-- **人群筛选**：按地区、出生年份、性别批量定位；
-- **背景调查**：企业工商、司法执行、车辆、医疗记录一次带出。
+- **记录反查**：由手机号查姓名、由姓名查身份证、由账号标识查关联记录；
+- **多源比对**：同一要素在不同数据源之间交叉核对，确认是否指向同一条记录；
+- **条件筛选**：按地区、出生年份、性别等条件缩小结果范围；
+- **信息补全**：号码、身份、地址等字段残缺时，以已知片段补全记录；
+- **记录调取**：企业工商、司法执行、车辆、医疗等记录，按对应接口分别查询。
 
 ## 定价
 
-公益免费。每个账户默认自带 **1000 美金**额度，用多少扣多少，不花钱。额度用完找客服手动加，一次加 **10 万美金**，继续免费用。
+接口当前以公益方式提供，不收取费用。每个账户默认附带 **1000 美元**额度，按实际用量扣减；额度用尽后可由客服追加，单次追加 **10 万美元**，追加后继续免费使用。
 
 ## 获取 API 与联系
 
-接口通过 Telegram 机器人提供，目前**完全免费**。
+接口通过 Telegram 机器人发放，当前不收取费用。
 
-- **[@duolabot](https://t.me/duolabot)** —— 通过它免费领取 API Token（首选入口）
-- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)** —— 备用机器人
-- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews) —— 公告与更新
+- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
+- **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
 
-额度用完不需要重新申请，找客服**自助添加**即可。产品主页在 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，遇到文档问题也可以直接在仓库提 issue。
+额度用尽后无需重新申请，可由客服自助追加。产品主页为 [https://github.com/shegongkuAPI](https://github.com/shegongkuAPI)，文档问题可直接在仓库提交 issue。
 
 ## 常见问题
 
-### API 需要申请吗？
+### 是否需要申请 API？
 
-不需要。打开 Telegram 机器人 [@duolabot](https://t.me/duolabot)，绑定白名单后直接就能用，没有审批流程，也没有排队。
+无需申请。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队等待。
 
-### 怎么收费？
+### 如何计费？
 
-目前公益免费，默认 1000 美金额度，用多少扣多少。
+当前以公益方式提供，默认附带 1000 美元额度，按实际用量扣减。
 
-### 额度用完了怎么办？
+### 额度用尽后如何处理？
 
-找客服手动加，一次加 10 万美金，继续免费用。
+由客服手动追加，单次追加 10 万美元，追加后继续免费使用。
 
-### 只有手机号前三位和后四位，能查吗？
+### 仅掌握手机号前三位与后四位时可以查询吗？
 
-能。用「前三位 + 后四位」端点，传 `mobile_header` 与 `suffix`，可叠加省份与运营商缩小范围。
+可以。使用「前三位 + 后四位」端点，传入 `mobile_header` 与 `suffix`，并可按省份与运营商进一步收窄范围。
 
-### 返回的 total 和翻页对不上？
+### 返回的 `total` 与翻页记录数不一致时如何处理？
 
-`total.exact=false` 时总数是索引估算，翻页以 `pagination.has_next` 为准。
+`total.exact=false` 时总数为索引估算值，翻页请以 `pagination.has_next` 为准。
 
 ## 文档
 
@@ -119,8 +116,8 @@ print(resp.json()["data"]["items"])
 | [接口总览](docs/api-index.md) | 119 个端点全表 |
 | [字段字典](docs/fields/index.md) | 674 个返回字段的含义 |
 | [响应结构](docs/response.md) | 外壳、分页、计费、错误码 |
-| [常见问题](docs/faq.md) | 接入踩坑合集 |
-| [安全与隐私](docs/security.md) | 社工库是什么、怎么防 |
+| [常见问题](docs/faq.md) | 接入常见问题汇总 |
+| [安全与隐私](docs/security.md) | 社工库的构成与防护方式 |
 | [关于本产品](docs/about.md) | 获取 API 与联系方式 |
 
 ## 字段字典（674 个字段）
@@ -142,10 +139,10 @@ print(resp.json()["data"]["items"])
 
 ## 合规与安全
 
-数据在接口那一侧，文档这一侧只讲怎么用。理解社工库的运作方式也是防御的一部分——[安全与隐私](docs/security.md) 里写了数据从哪来、怎么判断自己有没有被入库、怎么减少个人信息暴露。
+数据存放在接口侧，本文档仅说明使用方法。理解社工库的构成同样是防护的一部分：[安全与隐私](docs/security.md) 说明了数据的常见来源、如何判断个人信息是否已被收录，以及如何降低个人信息暴露面。
 
 ---
 
 <div align="center">
-<sub>Built for developers · <a href="https://github.com/shegongkuAPI">github.com/shegongkuAPI</a></sub>
+<sub>为开发者构建 · <a href="https://github.com/shegongkuAPI">github.com/shegongkuAPI</a></sub>
 </div>
