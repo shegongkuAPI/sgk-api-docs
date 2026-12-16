@@ -1013,7 +1013,7 @@ def render_readme(reqs: list[dict], fields: list[dict]) -> str:
         dom_rows.append(f"| {dom} | {n} | [fields/{dom_slug(dom)}.md](docs/fields/{dom_slug(dom)}.md) |")
 
     return f"""<div align="center">
-
+<img src="assets/banner.jpg" alt="Doraemon API" width="720">
 # 社工库聚合API v1.6.1
 
 **百亿级数据 · 毫秒级响应 · 多源头核验**
@@ -1026,8 +1026,6 @@ def render_readme(reqs: list[dict], fields: list[dict]) -> str:
 ![Pricing](https://img.shields.io/badge/pricing-free-success)
 
 [在线文档](https://shegongkuapi.github.io/sgk-api-docs) · [快速开始](docs/quickstart.md) · [接口总览](docs/api-index.md) · [字段字典](docs/fields/index.md) · [获取 API](docs/about.md)
-
-<img src="assets/doraemon-api.jpg" alt="Doraemon API" width="720">
 
 </div>
 
