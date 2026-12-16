@@ -1014,6 +1014,7 @@ def render_readme(reqs: list[dict], fields: list[dict]) -> str:
 
     return f"""<div align="center">
 <img src="assets/banner.jpg" alt="Doraemon API" width="720">
+
 # 社工库聚合API v1.6.1
 
 **百亿级数据 · 毫秒级响应 · 多源头核验**
