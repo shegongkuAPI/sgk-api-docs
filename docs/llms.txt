@@ -1,6 +1,6 @@
 # 社工库聚合API
 
-> 百亿级真实泄露数据查询接口：119 个端点、674 个字段。所有端点都是 `POST /api/v1/query/**`，请求与响应结构统一——请求用 `page`/`size`/`index` 分页与库过滤，响应是 `{code,msg,data}` 外壳，`data.items` 为记录数组，`data.pagination` 为分页信息。
+> 百亿级真实泄露数据查询接口：130 个端点、674 个字段。查询端点使用 `POST /api/v1/query/**`，通用查询与账户管理另有 GET 形式；请求与响应结构统一——请求用 `page`/`size`/`index` 分页与库过滤，响应是 `{code,msg,data}` 外壳，`data.items` 为记录数组，`data.pagination` 为分页信息。
 
 字段名统一使用 `field_id`（英文小写下划线），中文含义见字段字典。含 `x_` 前缀的字段是来源列直通字段，语义在字典的「说明」列。
 
@@ -141,11 +141,15 @@
 - [号码通配符+两端（模糊）](docs/api/name-mobile-fuzzy-placeholder-before-and-after.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/before_and_after`
 - [号码通配符+包含（模糊）](docs/api/name-mobile-fuzzy-placeholder-center.md): `POST /api/v1/query/name_mobile/fuzzy/placeholder/center`
 
-### 社交账号查询（3 个端点）
+### 社交账号查询（7 个端点）
 
 - [QQ号（精确）](docs/api/other-term-qq.md): `POST /api/v1/query/other/term/qq`
 - [用户名（精确）](docs/api/other-term-username.md): `POST /api/v1/query/other/term/username`
 - [微信ID（精确）](docs/api/other-term-wxid.md): `POST /api/v1/query/other/term/wxid`
+- [微博ID（精确）](docs/api/other-term-weibo.md): `POST /api/v1/query/other/term/weibo`
+- [邮箱（精确）](docs/api/other-term-mail.md): `POST /api/v1/query/other/term/mail`
+- [护照（精确）](docs/api/other-term-passport.md): `POST /api/v1/query/other/term/passport`
+- [银行卡号（精确）](docs/api/other-term-bank-card.md): `POST /api/v1/query/other/term/bank_card`
 
 ### 多要素一致性核验（4 个端点）
 
@@ -154,9 +158,19 @@
 - [姓名+手机号](docs/api/verify-name-and-mobile.md): `POST /api/v1/query/verify/name_and_mobile`
 - [姓名+身份证+手机号+地址](docs/api/verify-name-and-id-card-and-mobile-and-address.md): `POST /api/v1/query/verify/name_and_id_card_and_mobile_and_address`
 
-### 通用查询（1 个端点）
+### 通用查询（2 个端点）
 
-- [单参数](docs/api/normal-search.md): `POST /api/v1/query/normal/search`
+- [单参数（GET）](docs/api/normal-search-get.md): `GET /api/v1/query/normal/search`
+- [单参数（POST）](docs/api/normal-search-post.md): `POST /api/v1/query/normal/search`
+
+### 账户管理与服务检测（6 个端点）
+
+- [服务检测+Ping（GET）](docs/api/ping-get.md): `GET /api/v1/ping`
+- [服务检测+Ping（POST）](docs/api/ping-post.md): `POST /api/v1/ping`
+- [获取账户信息](docs/api/manage-account.md): `GET /api/v1/query/manage/account`
+- [获取账户余额](docs/api/manage-balance.md): `GET /api/v1/query/manage/balance`
+- [获取赠送余额](docs/api/manage-points.md): `GET /api/v1/query/manage/points`
+- [获取API信息](docs/api/manage-api.md): `GET /api/v1/query/manage/api`
 
 ## 字段字典
 

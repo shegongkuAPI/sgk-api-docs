@@ -1,38 +1,38 @@
-# 通用查询：单参数
+# 平台账号 · 邮箱精确检索
 
-本端点属于社工库 API 的通用查询能力，接收 query，按单参数匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的社交账号查询能力，接收 mail，按邮箱匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
 | 项 | 值 |
 | --- | --- |
 | 方法 | `POST` |
-| 路径 | `/api/v1/query/normal/search` |
+| 路径 | `/api/v1/query/other/term/mail` |
 | 鉴权 | `Authorization: Bearer $TOKEN` |
 | 返回 | JSON，`data.items` 记录数组 + `data.pagination` 分页信息 |
 
 ## 适用场景
 
-在字段归属不确定时，通用查询可用单参数跨库匹配。
+平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
 
 通过 `index` 指定库列表，可将检索限定在指定数据集，减少无效扫描。
 
 ## 请求示例
 
 ```bash
-curl -X POST 'https://api.example.com/api/v1/query/normal/search' \
+curl -X POST 'https://api.example.com/api/v1/query/other/term/mail' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"query": "wxid_doi8miax9a2law", "page": 1, "size": 10, "index": []}'
+  -d '{"mail": "an_ady929@163.com", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
 import requests
 
 resp = requests.post(
-    "https://api.example.com/api/v1/query/normal/search",
+    "https://api.example.com/api/v1/query/other/term/mail",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"query": "wxid_doi8miax9a2law", "page": 1, "size": 10, "index": []},
+    json={"mail": "an_ady929@163.com", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `query` | string | 是 | — | 通用查询 |
+| `mail` | string | 是 | — | 邮箱精确搜索 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
@@ -66,11 +66,11 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "孙*",
-        "mobile": "137****6677",
-        "province": "山东",
-        "city": "青岛",
-        "source_site": "batch_20240418"
+              "qq_id": "100****01",
+        "wechat_id": "wxid_****",
+        "username": "user****",
+        "nickname": "小*",
+        "source_site": "batch_20231205"
     ],
     "pagination": {
       "current_page": 1,
@@ -99,7 +99,7 @@ for item in data["items"]:
 
 ### 这个端点需要哪些参数？
 
-必需参数为 `query`；分页参数 `page`、`size` 与库过滤 `index` 均可选，不传时走默认值。
+必需参数为 `mail`；分页参数 `page`、`size` 与库过滤 `index` 均可选，不传时走默认值。
 
 ### 为什么返回条数和 `total` 对不上？
 
@@ -112,4 +112,8 @@ for item in data["items"]:
 
 ## 相关端点
 
-
+- [平台账号 · QQ号（精确）](other-term-qq.md)
+- [平台账号 · 用户名（精确）](other-term-username.md)
+- [平台账号 · 微信ID（精确）](other-term-wxid.md)
+- [平台账号 · 微博ID（精确）](other-term-weibo.md)
+- [平台账号 · 护照（精确）](other-term-passport.md)

@@ -5,7 +5,7 @@
 **百亿级数据 · 毫秒级响应 · 多源头核验**
 
 ![Platform](https://img.shields.io/badge/platform-Telegram-26A5E4)
-![Endpoints](https://img.shields.io/badge/endpoints-119-blue)
+![Endpoints](https://img.shields.io/badge/endpoints-130-blue)
 ![Fields](https://img.shields.io/badge/fields-674-blueviolet)
 ![Scale](https://img.shields.io/badge/data-10B%2B-success)
 ![Latency](https://img.shields.io/badge/latency-ms-brightgreen)
@@ -19,7 +19,7 @@
 
 ## 概览
 
-社工库聚合API 为开发者构建简单易用、响应迅速、稳定可靠的中国大陆隐私泄露数据查询服务。全面支持姓名、身份证、手机号、地址、快递、医疗等多种查询方式，提供 119 个查询端点与 674 个返回字段，实现数据的精准检索与多源核验。
+社工库聚合API 为开发者构建简单易用、响应迅速、稳定可靠的中国大陆隐私泄露数据查询服务。全面支持姓名、身份证、手机号、地址、快递、医疗等多种查询方式，提供 130 个查询端点与 674 个返回字段，实现数据的精准检索与多源核验。
 
 可查询字段覆盖身份证件、联系方式、地域与地址、工作与履历、企业工商、司法执行、车辆与出行、酒店与消费、金融与银行卡、教育与学籍、医疗与健康。条件可单独使用，也可按姓名与身份证、姓名与手机号、姓名与地址等方式组合，结果分页返回并给出命中记录总数。字段含义见[字段字典](docs/fields/index.md)，各端点可用条件见[接口总览](docs/api-index.md)。
 
@@ -56,11 +56,12 @@ print(resp.json()["data"]["items"])
 | **身份证** | 31 | 完整证号定位单条记录，或按行政区划与出生信息筛选人群 | [docs/api/id-card-term-id-card.md](docs/api/id-card-term-id-card.md) |
 | **姓名与身份证** | 29 | 同时提供姓名与证号条件，收窄候选记录范围 | [docs/api/name-id-card-term-name-id-card.md](docs/api/name-id-card-term-name-id-card.md) |
 | **姓名与手机号** | 12 | 姓名与号码片段互查，适用于仅掌握部分号码的情形 | [docs/api/name-mobile-term-name-mobile.md](docs/api/name-mobile-term-name-mobile.md) |
-| **平台账号** | 3 | 以 QQ 号、微信 ID、用户名等平台标识反查关联记录 | [docs/api/other-term-qq.md](docs/api/other-term-qq.md) |
+| **平台账号** | 7 | 以 QQ 号、微信 ID、用户名等平台标识反查关联记录 | [docs/api/other-term-qq.md](docs/api/other-term-qq.md) |
 | **多要素核验** | 4 | 判断姓名、证件号、手机号等要素是否指向同一条记录 | [docs/api/verify-name-and-id-card.md](docs/api/verify-name-and-id-card.md) |
-| **通用查询** | 1 | 单参数跨库匹配，用于字段归属不确定时的探测 | [docs/api/normal-search.md](docs/api/normal-search.md) |
+| **通用查询** | 2 | 单参数跨库匹配，用于字段归属不确定时的探测 | [docs/api/normal-search-get.md](docs/api/normal-search-get.md) |
+| **账户管理** | 6 | 账户信息、余额与 API 配额查询，以及服务连通性检测 | [docs/api/ping-get.md](docs/api/ping-get.md) |
 
-全部 119 个端点及其参数，见[接口总览](docs/api-index.md)。
+全部 130 个端点及其参数，见[接口总览](docs/api-index.md)。
 
 ## 场景
 
@@ -112,7 +113,7 @@ print(resp.json()["data"]["items"])
 | 文档 | 内容 |
 | --- | --- |
 | [快速开始](docs/quickstart.md) | 三步接入，发出第一个请求 |
-| [接口总览](docs/api-index.md) | 119 个端点全表 |
+| [接口总览](docs/api-index.md) | 130 个端点全表 |
 | [字段字典](docs/fields/index.md) | 674 个返回字段的含义 |
 | [响应结构](docs/response.md) | 外壳、分页、计费、错误码 |
 | [常见问题](docs/faq.md) | 接入常见问题汇总 |

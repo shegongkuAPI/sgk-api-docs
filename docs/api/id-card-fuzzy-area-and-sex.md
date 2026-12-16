@@ -23,7 +23,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/id_card/fuzzy/area_and_sex' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"sex": 0, "province": "新疆省", "city": "乌鲁木齐", "district": "沙依巴克", "page": 1, "size": 10, "index": []}'
+  -d '{"sex": 1, "province": "新疆省", "city": "乌鲁木齐", "district": "沙依巴克", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -32,7 +32,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/id_card/fuzzy/area_and_sex",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"sex": 0, "province": "新疆省", "city": "乌鲁木齐", "district": "沙依巴克", "page": 1, "size": 10, "index": []},
+    json={"sex": 1, "province": "新疆省", "city": "乌鲁木齐", "district": "沙依巴克", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]

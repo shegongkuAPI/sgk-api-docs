@@ -1,6 +1,6 @@
-# 接口总览（119 个端点）
+# 接口总览（130 个端点）
 
-全部 119 个端点都位于 `POST /api/v1/query/**` 之下，按 `mobile / name / id_card / name_id_card / name_mobile / other / verify / normal` 八个族组织，统一返回 JSON 分页结构。
+全部 130 个端点按 `mobile / name / id_card / name_id_card / name_mobile / other / verify / normal / manage` 9 个族组织。查询端点使用 `POST /api/v1/query/**`，通用查询与账户管理另有 GET 形式，响应为 JSON 结构。
 
 | 端点 | 方法 | 路径 | 说明 |
 | --- | --- | --- | --- |
@@ -118,8 +118,19 @@
 | QQ号（精确） | `POST` | `/api/v1/query/other/term/qq` | [平台账号检索](api/other-term-qq.md) |
 | 用户名（精确） | `POST` | `/api/v1/query/other/term/username` | [平台账号检索](api/other-term-username.md) |
 | 微信ID（精确） | `POST` | `/api/v1/query/other/term/wxid` | [平台账号检索](api/other-term-wxid.md) |
+| 微博ID（精确） | `POST` | `/api/v1/query/other/term/weibo` | [平台账号检索](api/other-term-weibo.md) |
+| 邮箱（精确） | `POST` | `/api/v1/query/other/term/mail` | [平台账号检索](api/other-term-mail.md) |
+| 护照（精确） | `POST` | `/api/v1/query/other/term/passport` | [平台账号检索](api/other-term-passport.md) |
+| 银行卡号（精确） | `POST` | `/api/v1/query/other/term/bank_card` | [平台账号检索](api/other-term-bank-card.md) |
 | 姓名+身份证 | `POST` | `/api/v1/query/verify/name_and_id_card` | [多要素核验检索](api/verify-name-and-id-card.md) |
 | 姓名+身份证+手机号 | `POST` | `/api/v1/query/verify/name_and_id_card_and_mobile` | [多要素核验检索](api/verify-name-and-id-card-and-mobile.md) |
 | 姓名+手机号 | `POST` | `/api/v1/query/verify/name_and_mobile` | [多要素核验检索](api/verify-name-and-mobile.md) |
 | 姓名+身份证+手机号+地址 | `POST` | `/api/v1/query/verify/name_and_id_card_and_mobile_and_address` | [多要素核验检索](api/verify-name-and-id-card-and-mobile-and-address.md) |
-| 单参数 | `POST` | `/api/v1/query/normal/search` | [通用查询检索](api/normal-search.md) |
+| 单参数（GET） | `GET` | `/api/v1/query/normal/search` | [通用查询检索](api/normal-search-get.md) |
+| 单参数（POST） | `POST` | `/api/v1/query/normal/search` | [通用查询检索](api/normal-search-post.md) |
+| 服务检测+Ping（GET） | `GET` | `/api/v1/ping` | [查看](api/ping-get.md) |
+| 服务检测+Ping（POST） | `POST` | `/api/v1/ping` | [查看](api/ping-post.md) |
+| 获取账户信息 | `GET` | `/api/v1/query/manage/account` | [查看](api/manage-account.md) |
+| 获取账户余额 | `GET` | `/api/v1/query/manage/balance` | [查看](api/manage-balance.md) |
+| 获取赠送余额 | `GET` | `/api/v1/query/manage/points` | [查看](api/manage-points.md) |
+| 获取API信息 | `GET` | `/api/v1/query/manage/api` | [查看](api/manage-api.md) |

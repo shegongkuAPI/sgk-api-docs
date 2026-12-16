@@ -23,7 +23,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/name/fuzzy/center/hybrid' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"prefix": "zhang*", "suffix": "*ling", "page": 1, "size": 10, "index": []}'
+  -d '{"prefix": "zhang", "suffix": "ling", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -32,7 +32,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/name/fuzzy/center/hybrid",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"prefix": "zhang*", "suffix": "*ling", "page": 1, "size": 10, "index": []},
+    json={"prefix": "zhang", "suffix": "ling", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -44,8 +44,8 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `prefix` | string | 是 | — | 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号 |
-| `suffix` | string | 是 | — | 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号 |
+| `prefix` | string | 是 | — | 混合-中间-模糊搜索: ,自适应中文/拼音 |
+| `suffix` | string | 是 | — | 混合-中间-模糊搜索: ,自适应中文/拼音 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |

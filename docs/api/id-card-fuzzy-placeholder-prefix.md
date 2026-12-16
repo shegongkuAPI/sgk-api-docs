@@ -25,7 +25,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/id_card/fuzzy/placeholder/prefix' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"number_of_placeholders": 17, "id_card_suffix": "X", "page": 1, "size": 10, "index": []}'
+  -d '{"number_of_placeholders": 10, "id_card_suffix": "06274032", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -34,7 +34,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/id_card/fuzzy/placeholder/prefix",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"number_of_placeholders": 17, "id_card_suffix": "X", "page": 1, "size": 10, "index": []},
+    json={"number_of_placeholders": 10, "id_card_suffix": "06274032", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]

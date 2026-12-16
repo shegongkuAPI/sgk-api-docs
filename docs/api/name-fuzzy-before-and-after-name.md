@@ -23,7 +23,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/name/fuzzy/before_and_after/name' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"name": "*三林*", "page": 1, "size": 10, "index": []}'
+  -d '{"name": "三林", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -32,7 +32,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/name/fuzzy/before_and_after/name",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"name": "*三林*", "page": 1, "size": 10, "index": []},
+    json={"name": "三林", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | 是 | — | 中文-前后-模糊搜索: ,仅中文,可省略星号 |
+| `name` | string | 是 | — | 中文-前后-模糊搜索: ,仅中文 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |

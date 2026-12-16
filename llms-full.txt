@@ -1,6 +1,6 @@
 # 社工库 API 全量说明
 
-所有端点：POST /api/v1/query/**，Header: Authorization: Bearer $TOKEN，Content-Type: application/json。
+查询端点：POST /api/v1/query/**，Header: Authorization: Bearer $TOKEN，Content-Type: application/json。
 统一响应外壳：{code, msg, data:{page,size,total:{value,exact},took_ms,token_estimate,token_amount,magnification,items[],pagination:{current_page,page_size,prev_page,next_page,has_prev,has_next}}}。
 
 ## 手机号 · 完整值（精确）
@@ -80,62 +80,62 @@
 
 ## 姓名 · 前缀+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/name
-参数：name(string,必填) 中文-开头-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：name(string,必填) 中文-开头-模糊搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/pin_yin
-参数：pin_yin(string,必填) 拼音-开头-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：pin_yin(string,必填) 拼音-开头-模糊搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/prefix/hybrid
-参数：query(string,必填) 混合-开头-模糊搜索: ,自中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：query(string,必填) 混合-开头-模糊搜索: ,仅中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/name
-参数：name(string,必填) 中文-结尾-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：name(string,必填) 中文-结尾-模糊搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/pin_yin
-参数：pin_yin(string,必填) 拼音-结尾-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：pin_yin(string,必填) 拼音-结尾-模糊搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 后缀+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/suffix/hybrid
-参数：query(string,必填) 混合-结尾-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：query(string,必填) 混合-结尾-模糊搜索: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/name
-参数：name(string,必填) 中文-前后-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：name(string,必填) 中文-前后-模糊搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/pin_yin
-参数：pin_yin(string,必填) 拼音-前后-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：pin_yin(string,必填) 拼音-前后-模糊搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 两端+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/before_and_after/hybrid
-参数：query(string,必填) 混合-前后-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：query(string,必填) 混合-前后-模糊搜索: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+中文（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/name
-参数：prefix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；suffix(string,必填) 中文-中间-模糊搜索: ,仅中文,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：prefix(string,必填) 中文-中间-模糊搜索: ,仅中文；suffix(string,必填) 中文-中间-模糊搜索: ,仅中文；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+拼音（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/pin_yin
-参数：prefix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；suffix(string,必填) 拼音-中间-模糊搜索: ,仅拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：prefix(string,必填) 拼音-中间-模糊搜索: ,仅拼音；suffix(string,必填) 拼音-中间-模糊搜索: ,仅拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 包含+混合（模糊）
 端点：POST /api/v1/query/name/fuzzy/center/hybrid
-参数：prefix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；suffix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音,可省略星号；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+参数：prefix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音；suffix(string,必填) 混合-中间-模糊搜索: ,自适应中文/拼音；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。
 
 ## 姓名 · 前缀+中文+通配符（模糊）
@@ -573,6 +573,26 @@
 参数：wxid(string,必填) wxid精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
 
+## 平台账号 · 微博ID（精确）
+端点：POST /api/v1/query/other/term/weibo
+参数：weibo_id(string,必填) 微博ID精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
+
+## 平台账号 · 邮箱（精确）
+端点：POST /api/v1/query/other/term/mail
+参数：mail(string,必填) 邮箱精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
+
+## 平台账号 · 护照（精确）
+端点：POST /api/v1/query/other/term/passport
+参数：passport(string,必填) 护照精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
+
+## 平台账号 · 银行卡号（精确）
+端点：POST /api/v1/query/other/term/bank_card
+参数：bank_card(string,必填) 护照精确搜索；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
+说明：平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
+
 ## 多要素核验 · 姓名+身份证
 端点：POST /api/v1/query/verify/name_and_id_card
 参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；index(array,可选) 只查询指定数据库列表
@@ -593,10 +613,45 @@
 参数：name(string,必填) 验证-姓名: ,仅中文；id_card(string,必填) 验证-身份证；mobile(string,必填) 验证-手机号；address(string,必填) 验证-地址；index(array,可选) 只查询指定数据库列表
 说明：核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。
 
-## 通用查询 · 单参数
+## 通用查询 · 单参数（GET）
+端点：GET /api/v1/query/normal/search?query=13113228165
+参数：
+说明：在字段归属不确定时，通用查询可用单参数跨库匹配。
+
+## 通用查询 · 单参数（POST）
 端点：POST /api/v1/query/normal/search
 参数：query(string,必填) 通用查询；page(integer,可选) 页码；size(integer,可选) 条数；index(array,可选) 只查询指定数据库列表
 说明：在字段归属不确定时，通用查询可用单参数跨库匹配。
+
+## 账户管理 · 服务检测+Ping（GET）
+端点：GET /api/v1/ping
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+
+## 账户管理 · 服务检测+Ping（POST）
+端点：POST /api/v1/ping
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+
+## 账户管理 · 获取账户信息
+端点：GET /api/v1/query/manage/account
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+
+## 账户管理 · 获取账户余额
+端点：GET /api/v1/query/manage/balance
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+
+## 账户管理 · 获取赠送余额
+端点：GET /api/v1/query/manage/points
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+
+## 账户管理 · 获取API信息
+端点：GET /api/v1/query/manage/api
+参数：
+说明：账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
 
 ## 字段字典（field_id = 中文含义）
 - name = 姓名（姓名）

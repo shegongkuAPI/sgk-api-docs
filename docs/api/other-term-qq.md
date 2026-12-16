@@ -114,3 +114,6 @@ for item in data["items"]:
 
 - [平台账号 · 用户名（精确）](other-term-username.md)
 - [平台账号 · 微信ID（精确）](other-term-wxid.md)
+- [平台账号 · 微博ID（精确）](other-term-weibo.md)
+- [平台账号 · 邮箱（精确）](other-term-mail.md)
+- [平台账号 · 护照（精确）](other-term-passport.md)

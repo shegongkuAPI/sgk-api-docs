@@ -1,5 +1,5 @@
 site_name: 社工库聚合API
-site_description: 百亿级真实泄露数据查询接口：119 个端点、674 个字段，按手机号、姓名、身份证号反查
+site_description: 百亿级真实泄露数据查询接口：130 个端点、674 个字段，按手机号、姓名、身份证号反查
 site_url: https://shegongkuapi.github.io/sgk-api-docs/
 theme:
   name: material
@@ -161,10 +161,22 @@ nav:
       - QQ号（精确）: api/other-term-qq.md
       - 用户名（精确）: api/other-term-username.md
       - 微信ID（精确）: api/other-term-wxid.md
+      - 微博ID（精确）: api/other-term-weibo.md
+      - 邮箱（精确）: api/other-term-mail.md
+      - 护照（精确）: api/other-term-passport.md
+      - 银行卡号（精确）: api/other-term-bank-card.md
   - 多要素一致性核验:
       - 姓名+身份证: api/verify-name-and-id-card.md
       - 姓名+身份证+手机号: api/verify-name-and-id-card-and-mobile.md
       - 姓名+手机号: api/verify-name-and-mobile.md
       - 姓名+身份证+手机号+地址: api/verify-name-and-id-card-and-mobile-and-address.md
   - 通用查询:
-      - 单参数: api/normal-search.md
+      - 单参数（GET）: api/normal-search-get.md
+      - 单参数（POST）: api/normal-search-post.md
+  - 账户管理与服务检测:
+      - 服务检测+Ping（GET）: api/ping-get.md
+      - 服务检测+Ping（POST）: api/ping-post.md
+      - 获取账户信息: api/manage-account.md
+      - 获取账户余额: api/manage-balance.md
+      - 获取赠送余额: api/manage-points.md
+      - 获取API信息: api/manage-api.md

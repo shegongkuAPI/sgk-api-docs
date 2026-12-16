@@ -23,7 +23,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/name/fuzzy/suffix/pin_yin' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"pin_yin": "liufu*", "page": 1, "size": 10, "index": []}'
+  -d '{"pin_yin": "liufu", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -32,7 +32,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/name/fuzzy/suffix/pin_yin",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"pin_yin": "liufu*", "page": 1, "size": 10, "index": []},
+    json={"pin_yin": "liufu", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `pin_yin` | string | 是 | — | 拼音-结尾-模糊搜索: ,仅拼音,可省略星号 |
+| `pin_yin` | string | 是 | — | 拼音-结尾-模糊搜索: ,仅拼音 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
