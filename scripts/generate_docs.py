@@ -1027,6 +1027,8 @@ def render_readme(reqs: list[dict], fields: list[dict]) -> str:
 
 [在线文档](https://shegongkuapi.github.io/sgk-api-docs) · [快速开始](docs/quickstart.md) · [接口总览](docs/api-index.md) · [字段字典](docs/fields/index.md) · [获取 API](docs/about.md)
 
+<img src="assets/doraemon-api.jpg" alt="Doraemon API" width="720">
+
 </div>
 
 ---
