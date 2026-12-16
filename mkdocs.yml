@@ -3,6 +3,7 @@ site_description: 百亿级真实泄露数据查询接口：130 个端点、674 
 site_url: https://shegongkuapi.github.io/sgk-api-docs/
 theme:
   name: material
+  custom_dir: overrides
   language: zh
   features:
     - navigation.sections

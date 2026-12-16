@@ -1231,7 +1231,7 @@ def render_mkdocs(reqs: list[dict]) -> str:
         "site_name: 社工库聚合API\n"
         f"site_description: 百亿级真实泄露数据查询接口：{len(reqs)} 个端点、674 个字段，按手机号、姓名、身份证号反查\n"
         f"site_url: {SITE_URL}/\n"
-        "theme:\n  name: material\n  language: zh\n  features:\n"
+        "theme:\n  name: material\n  custom_dir: overrides\n  language: zh\n  features:\n"
         "    - navigation.sections\n    - navigation.indexes\n    - content.code.copy\n"
         "    - search.highlight\n"
         "markdown_extensions:\n  - admonition\n  - tables\n  - toc:\n      permalink: true\n"
