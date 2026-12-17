@@ -1,15 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-generate_docs.py — 从 Bruno opencollection 文档 + 字段字典 JSON 生成完整文档站。
-
-输入 : _source/collection.yaml , _source/field.json
-输出 : README.md / docs/**.md / llms.txt / llms-full.txt / mkdocs.yml / robots.txt
-
-用法 : python scripts/generate_docs.py
-
-文案原则：像开发者写给自己人看的说明，段落连贯、不堆砌关键词，把"是什么、
-怎么用、边界在哪"讲清楚。所有页面共享同一套术语，便于阅读与检索。
+神秘生成器
 """
 from __future__ import annotations
 
