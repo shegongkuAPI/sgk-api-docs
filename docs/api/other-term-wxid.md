@@ -117,5 +117,3 @@ for item in data["items"]:
 - [平台账号 · 微博ID（精确）](other-term-weibo.md)
 - [平台账号 · 邮箱（精确）](other-term-mail.md)
 - [平台账号 · 护照（精确）](other-term-passport.md)
-
-<!-- keepalive: 2026-12-20T23:34:20Z -->
