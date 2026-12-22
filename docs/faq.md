@@ -2,7 +2,7 @@
 
 ## API 需要申请吗？
 
-不需要。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队。
+不需要。通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后即可使用，无审批流程，无排队。
 
 ## 如何计费？
 

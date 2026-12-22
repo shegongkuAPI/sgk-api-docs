@@ -23,7 +23,7 @@ BASE_HOST = "https://api.example.com"  # 落地时替换成真实 API 域名
 CONTACT = {
     "github": "https://github.com/shegongkuAPI",
     "bots": [
-        ("@duolabot", "https://t.me/duolabot"),
+        ("@duolabot", "https://t.me/duolabot?start=1"),
         ("@iduolabot", "https://t.me/iduolabot"),
         ("@shegongkubot", "https://t.me/shegongkubot"),
     ],
@@ -37,7 +37,7 @@ def contact_block() -> str:
 
 接口通过 Telegram 机器人发放，当前不收取费用。
 
-- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1)**：免费领取 API Token 的首选入口
 - **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
 - **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
 
@@ -776,7 +776,7 @@ def render_static_pages(reqs: list[dict], fields: list[dict]) -> dict[str, str]:
 
 ## 1. 获取访问凭证
 
-通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 领取 API Token，接口当前不收取费用；额度用尽后无需重新申请，可由客服追加。
+通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 领取 API Token，接口当前不收取费用；额度用尽后无需重新申请，可由客服追加。
 
 拿到 Token 后，所有请求都通过请求头携带：
 
@@ -873,7 +873,7 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 ## API 需要申请吗？
 
-不需要。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队。
+不需要。通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后即可使用，无审批流程，无排队。
 
 ## 如何计费？
 
@@ -1052,7 +1052,7 @@ print(resp.json()["data"]["items"])
 
 所有端点统一返回 `{{code, msg, data}}`：`data.items` 为记录数组，`data.pagination` 负责翻页，`data.took_ms` 为服务端耗时。详见[响应结构](docs/response.md)。
 
-尚未获取 Token 时，可通过 [@duolabot](https://t.me/duolabot) 绑定白名单后直接使用。
+尚未获取 Token 时，可通过 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后直接使用。
 
 ## 能力
 
@@ -1079,7 +1079,7 @@ print(resp.json()["data"]["items"])
 
 ### 是否需要申请 API？
 
-无需申请。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队等待。
+无需申请。通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后即可使用，无审批流程，无排队等待。
 
 ### 如何计费？
 

@@ -46,7 +46,7 @@ print(resp.json()["data"]["items"])
 
 所有端点统一返回 `{code, msg, data}`：`data.items` 为记录数组，`data.pagination` 负责翻页，`data.took_ms` 为服务端耗时。详见[响应结构](docs/response.md)。
 
-尚未获取 Token 时，可通过 [@duolabot](https://t.me/duolabot) 绑定白名单后直接使用。
+尚未获取 Token 时，可通过 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后直接使用。
 
 ## 能力
 
@@ -81,7 +81,7 @@ print(resp.json()["data"]["items"])
 
 接口通过 Telegram 机器人发放，当前不收取费用。
 
-- **[@duolabot](https://t.me/duolabot)**：免费领取 API Token 的首选入口
+- **[@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1)**：免费领取 API Token 的首选入口
 - **[@iduolabot](https://t.me/iduolabot)**、**[@shegongkubot](https://t.me/shegongkubot)**：备用机器人
 - **频道**：[t.me/DLAMNews](https://t.me/DLAMNews)：公告与版本更新
 
@@ -91,7 +91,7 @@ print(resp.json()["data"]["items"])
 
 ### 是否需要申请 API？
 
-无需申请。通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 绑定白名单后即可使用，无审批流程，无排队等待。
+无需申请。通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 绑定白名单后即可使用，无审批流程，无排队等待。
 
 ### 如何计费？
 

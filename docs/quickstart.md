@@ -4,7 +4,7 @@
 
 ## 1. 获取访问凭证
 
-通过 Telegram 机器人 [@duolabot](https://t.me/duolabot) 领取 API Token，接口当前不收取费用；额度用尽后无需重新申请，可由客服追加。
+通过 Telegram 机器人 [@duolabot (https://t.me/duolabot?start=1)](https://t.me/duolabot?start=1) 领取 API Token，接口当前不收取费用；额度用尽后无需重新申请，可由客服追加。
 
 拿到 Token 后，所有请求都通过请求头携带：
 
