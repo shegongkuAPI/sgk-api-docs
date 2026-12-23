@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_source" if (ROOT / "_source").exists() else ROOT.parent / "_source"
@@ -1303,6 +1304,17 @@ def main() -> int:
     # 静态文件同步进 docs/，mkdocs 才会发布到站点根
     for _name in ("llms.txt", "llms-full.txt", "robots.txt"):
         (DOCS / _name).write_text((ROOT / _name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+
+    # 纯文本站点地图：每行一个绝对 URL，与 MkDocs 生成的 sitemap.xml 一一对应
+    txt_lines = []
+    for md_path in sorted(DOCS.rglob("*.md")):
+        rel = md_path.relative_to(DOCS).as_posix()
+        if rel == "index.md":
+            url_path = ""
+        else:
+            url_path = rel[:-3] + "/"
+        txt_lines.append(f"{SITE_URL}/{quote(url_path, safe='/')}")
+    (DOCS / "sitemap.txt").write_text("\n".join(txt_lines) + "\n", encoding="utf-8", newline="\n")
 
     print(f"endpoints={len(reqs)} fields={len(fields)} pages_written={written + len(fpages)}")
     return 0
