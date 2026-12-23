@@ -10,6 +10,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_source" if (ROOT / "_source").exists() else ROOT.parent / "_source"
@@ -1315,6 +1316,46 @@ def main() -> int:
             url_path = rel[:-3] + "/"
         txt_lines.append(f"{SITE_URL}/{quote(url_path, safe='/')}")
     (DOCS / "sitemap.txt").write_text("\n".join(txt_lines) + "\n", encoding="utf-8", newline="\n")
+
+    # Atom 1.0 与 RSS 2.0 订阅源：Google 的站点地图协议同样接受 Feed 格式
+    feed_updated = "2026-12-24T00:00:00Z"
+    atom_entries, rss_items = [], []
+    for md_path in sorted(DOCS.rglob("*.md")):
+        rel = md_path.relative_to(DOCS).as_posix()
+        url = f"{SITE_URL}/" if rel == "index.md" else f"{SITE_URL}/{quote(rel[:-3] + '/', safe='/')}"
+        title = rel
+        for line in md_path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("# "):
+                title = line[2:].strip()
+                break
+        t, u = escape(title), escape(url)
+        atom_entries.append(
+            f"  <entry>\n    <title>{t}</title>\n    <link href=\"{u}\" />\n    <id>{u}</id>\n    <updated>{feed_updated}</updated>\n  </entry>"
+        )
+        rss_items.append(
+            f"    <item>\n      <title>{t}</title>\n      <link>{u}</link>\n      <guid isPermaLink=\"true\">{u}</guid>\n    </item>"
+        )
+    atom_xml = (
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+        "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n"
+        "  <title>社工库聚合API</title>\n"
+        f"  <link href=\"{SITE_URL}/\" />\n"
+        f"  <link rel=\"self\" href=\"{SITE_URL}/atom.xml\" />\n"
+        f"  <id>{SITE_URL}/</id>\n"
+        f"  <updated>{feed_updated}</updated>\n"
+        "  <author>\n    <name>shegongkuAPI</name>\n  </author>\n"
+        + "\n".join(atom_entries) + "\n</feed>\n"
+    )
+    rss_xml = (
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+        "<rss version=\"2.0\">\n  <channel>\n"
+        "    <title>社工库聚合API</title>\n"
+        f"    <link>{SITE_URL}/</link>\n"
+        "    <description>社工库聚合API 文档</description>\n"
+        + "\n".join(rss_items) + "\n  </channel>\n</rss>\n"
+    )
+    (DOCS / "atom.xml").write_text(atom_xml, encoding="utf-8", newline="\n")
+    (DOCS / "rss.xml").write_text(rss_xml, encoding="utf-8", newline="\n")
 
     print(f"endpoints={len(reqs)} fields={len(fields)} pages_written={written + len(fpages)}")
     return 0
