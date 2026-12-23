@@ -67,22 +67,6 @@ jobs:
       - name: Build site
         run: mkdocs build
 
-      # 去掉 sitemap.xml 的 XML 声明，避免部分校验工具把声明误判为不在文档开头；
-      # XML 1.0 默认编码即 UTF-8，省略声明仍为合法 XML。
-      - name: Normalize sitemap.xml
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p = Path("site/sitemap.xml")
-          s = p.read_text(encoding="utf-8").lstrip("\ufeff \t\r\n")
-          if s.startswith("<?xml"):
-              end = s.find("?>")
-              if end != -1:
-                  s = s[end + 2:].lstrip()
-          p.write_text(s, encoding="utf-8", newline="\n")
-          print("sitemap.xml first 60 chars:", repr(s[:60]))
-          PY
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
