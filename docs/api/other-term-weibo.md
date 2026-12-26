@@ -117,3 +117,5 @@ for item in data["items"]:
 - [平台账号 · 微信ID（精确）](other-term-wxid.md)
 - [平台账号 · 邮箱（精确）](other-term-mail.md)
 - [平台账号 · 护照（精确）](other-term-passport.md)
+
+<!-- keepalive: 2026-12-26T23:40:29Z -->
