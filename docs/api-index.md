@@ -134,3 +134,5 @@
 | 获取账户余额 | `GET` | `/api/v1/query/manage/balance` | [查看](api/manage-balance.md) |
 | 获取赠送余额 | `GET` | `/api/v1/query/manage/points` | [查看](api/manage-points.md) |
 | 获取API信息 | `GET` | `/api/v1/query/manage/api` | [查看](api/manage-api.md) |
+
+<!-- keepalive: 2026-12-26T05:53:02Z -->
