@@ -1,6 +1,6 @@
 # 手机号 · 通配符 + 后缀模糊检索
 
-本端点属于社工库 API 的手机号查询能力，接收 number_of_placeholders、mobile_prefix，按通配符、后缀匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的手机号查询能力，接收 number_of_placeholders、mobile_prefix，按通配符 + 后缀匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -69,13 +69,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "mobile": "138****0000",
+      {
+        "mobile": "138****0000",
         "name": "张*",
         "sex": "男",
         "age": "34",
         "phone_attribution": "广东深圳",
         "carrier": "移动",
         "source_site": "batch_20240311"
+      }
     ],
     "pagination": {
       "current_page": 1,

@@ -66,13 +66,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "mobile": "138****0000",
+      {
+        "mobile": "138****0000",
         "name": "张*",
         "sex": "男",
         "age": "34",
         "phone_attribution": "广东深圳",
         "carrier": "移动",
         "source_site": "batch_20240311"
+      }
     ],
     "pagination": {
       "current_page": 1,

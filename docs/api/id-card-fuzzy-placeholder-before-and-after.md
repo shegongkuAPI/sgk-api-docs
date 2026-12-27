@@ -1,6 +1,6 @@
 # 身份证 · 通配符 + 两端模糊检索
 
-本端点属于社工库 API 的身份证号查询能力，接收 number_of_placeholders_prefix、number_of_placeholders_suffix、id_card_center，按通配符、两端匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的身份证号查询能力，接收 number_of_placeholders_prefix、number_of_placeholders_suffix、id_card_center，按通配符 + 两端匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -48,7 +48,7 @@ for item in data["items"]:
 | --- | --- | --- | --- | --- |
 | `number_of_placeholders_prefix` | integer | 是 | — | 开头占位符数量 |
 | `number_of_placeholders_suffix` | integer | 是 | — | 结尾占位符数量 |
-| `id_card_center` | string | 是 | — | 中间部分: ,仅英文数字 |
+| `id_card_center` | string | 是 | — | 中间部分：仅英文数字 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
@@ -70,7 +70,8 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "id_card_masked": "3201******1234",
+      {
+        "id_card_masked": "3201******1234",
         "name": "王*",
         "sex": "男",
         "birth_date": "1988-**-**",
@@ -78,6 +79,7 @@ for item in data["items"]:
         "city": "苏州",
         "school": "**大学",
         "source_site": "batch_20240220"
+      }
     ],
     "pagination": {
       "current_page": 1,

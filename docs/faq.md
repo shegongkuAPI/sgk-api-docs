@@ -22,7 +22,7 @@
 
 ## 通配符的位置与个数怎么控制？
 
-位置由所调用端点决定：路径中的 `/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。
+位置由所调用端点决定：路径中的 `/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。`/placeholder/custom` 与 `/placeholder/any/custom` 不使用计数参数，`*` 直接写在字段值中，位置与分段由写法决定。
 
 ## `total` 与实际可翻页数不一致时如何处理？
 

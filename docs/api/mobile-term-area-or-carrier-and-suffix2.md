@@ -1,6 +1,6 @@
 # 手机号 · 归属地 + 后两位精确检索
 
-本端点属于社工库 API 的手机号查询能力，接收 suffix、province、city、carrier，按归属地、后两位匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的手机号查询能力，接收 suffix、province、city、carrier，按归属地 + 后两位匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -69,13 +69,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "mobile": "138****0000",
+      {
+        "mobile": "138****0000",
         "name": "张*",
         "sex": "男",
         "age": "34",
         "phone_attribution": "广东深圳",
         "carrier": "移动",
         "source_site": "batch_20240311"
+      }
     ],
     "pagination": {
       "current_page": 1,
@@ -122,5 +124,3 @@ for item in data["items"]:
 - [手机号 · 前三位+后四位（精确）](mobile-term-header-and-suffix-4.md)
 - [手机号 · 前三位+归属地（精确）](mobile-term-header-and-area-or-carrier.md)
 - [手机号 · 前三位+归属地+后两位（精确）](mobile-term-header-and-area-or-carrier-and-suffix2.md)
-
-<!-- keepalive: 2026-12-23T17:17:31Z -->

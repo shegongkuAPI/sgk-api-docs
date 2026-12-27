@@ -20,7 +20,7 @@
 ## 请求示例
 
 ```bash
-curl -X GET 'https://api.example.com/api/v1/query/normal/search?query=13113228165' \
+curl -X GET 'https://api.example.com/api/v1/query/normal/search?query=%E6%B2%AAFC8562' \
   -H 'Authorization: Bearer $TOKEN'
 ```
 
@@ -28,7 +28,7 @@ curl -X GET 'https://api.example.com/api/v1/query/normal/search?query=1311322816
 import requests
 
 resp = requests.get(
-    "https://api.example.com/api/v1/query/normal/search?query=13113228165",
+    "https://api.example.com/api/v1/query/normal/search?query=%E6%B2%AAFC8562",
     headers={"Authorization": "Bearer $TOKEN"},
     timeout=15,
 )
@@ -41,10 +41,10 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `query` | integer | 是 | — | 查询内容 |
-| `page` | integer | 否 | 1 | 页码() |
-| `size` | integer | 否 | 10 | 条数() |
-| `index` | string | 否 | data_0001 | 指定index数据库() |
+| `query` | string | 是 | — | 查询内容 |
+| `page` | integer | 否 | — | 页码 |
+| `size` | integer | 否 | — | 条数 |
+| `index` | string | 否 | — | 指定index数据库 |
 
 其中 `index` 用于把检索限定在指定库列表，空数组表示全部库；`page` 与 `size` 分别控制页码与每页条数，二者相互独立。
 
@@ -63,11 +63,13 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "孙*",
+      {
+        "name": "孙*",
         "mobile": "137****6677",
         "province": "山东",
         "city": "青岛",
         "source_site": "batch_20240418"
+      }
     ],
     "pagination": {
       "current_page": 1,

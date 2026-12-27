@@ -10,6 +10,16 @@
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/about/</guid>
     </item>
     <item>
+      <title>账户管理：获取地区映射表</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/area-mapping-json/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/area-mapping-json/</guid>
+    </item>
+    <item>
+      <title>账户管理：获取字段映射表</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/field-json/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/field-json/</guid>
+    </item>
+    <item>
       <title>身份证 · 归属地 + 出生日期 + 性别模糊检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-area-and-birthday-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-area-and-birthday-and-sex/</guid>
@@ -150,6 +160,11 @@
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-placeholder-center/</guid>
     </item>
     <item>
+      <title>身份证 · 通配符 + 任意位置模糊检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-placeholder-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-placeholder-custom/</guid>
+    </item>
+    <item>
       <title>身份证 · 通配符 + 前缀模糊检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-placeholder-prefix/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/id-card-fuzzy-placeholder-prefix/</guid>
@@ -193,6 +208,11 @@
       <title>手机号 · 通配符 + 包含模糊检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/mobile-fuzzy-placeholder-center/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/mobile-fuzzy-placeholder-center/</guid>
+    </item>
+    <item>
+      <title>手机号 · 通配符 + 任意位置模糊检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/mobile-fuzzy-placeholder-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/mobile-fuzzy-placeholder-custom/</guid>
     </item>
     <item>
       <title>手机号 · 通配符 + 前缀模糊检索</title>
@@ -365,207 +385,267 @@
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-fuzzy-suffix-pin-yin/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生日期 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生日期 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-birthday-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-birthday-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生日期模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生日期检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-birthday/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-birthday/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份 + 月份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份 + 月份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份 + 月份 + 天数 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份 + 月份 + 天数 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-day-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-day-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份 + 月份 + 天数模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份 + 月份 + 天数检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-day/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month-day/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份 + 月份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份 + 月份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year-month/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号归属地 + 出生年份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 归属地 + 出生年份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-area-and-year/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 出生日期 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 出生日期 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份 + 月份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份 + 月份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份 + 月份 + 天数 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份 + 月份 + 天数 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-day-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-day-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份 + 月份 + 天数模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份 + 月份 + 天数检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-day/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month-day/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份 + 月份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份 + 月份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year-month/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 年份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 年份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range-year/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期区间 + 出生日期模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期区间 + 出生日期检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday-range/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生日期模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生日期检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-birthday/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份 + 月份 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份 + 月份 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份 + 月份 + 天数 + 性别模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份 + 月份 + 天数 + 性别检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-day-and-sex/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-day-and-sex/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份 + 月份 + 天数模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份 + 月份 + 天数检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-day/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month-day/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份 + 月份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份 + 月份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year-month/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 出生年份模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 出生年份检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-fuzzy-year/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号通配符 + 两端模糊检索</title>
+      <title>模糊姓名 + 模糊身份证 · 双通配符 + 两端检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-before-and-after/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-before-and-after/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊身份证 · 双通配符 + 包含检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-center/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-center/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊身份证 · 双通配符 + 任意位置检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-custom/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊身份证 · 双通配符 + 前缀检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-prefix/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-prefix/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊身份证 · 双通配符 + 后缀检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-suffix/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-any-suffix/</guid>
+    </item>
+    <item>
+      <title>精确姓名 + 模糊身份证 · 通配符 + 两端检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-before-and-after/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-before-and-after/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号通配符 + 包含模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 通配符 + 包含检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-center/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-center/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号通配符 + 前缀模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 通配符 + 任意位置检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-custom/</guid>
+    </item>
+    <item>
+      <title>精确姓名 + 模糊身份证 · 通配符 + 前缀检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-prefix/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-prefix/</guid>
     </item>
     <item>
-      <title>姓名与身份证 · 证号通配符 + 后缀模糊检索</title>
+      <title>精确姓名 + 模糊身份证 · 通配符 + 后缀检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-suffix/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-placeholder-suffix/</guid>
     </item>
     <item>
-      <title>姓名与身份证精确检索</title>
+      <title>精确姓名 + 精确身份证组合检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-term-name-id-card/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-id-card-term-name-id-card/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 手机号地区 + 后两位模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确归属地 + 精确后两位检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-area-and-suffix2/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-area-and-suffix2/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 手机号地区 + 后四位模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 模糊归属地 + 精确后四位检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-area-and-suffix4/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-area-and-suffix4/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 前三位 + 后两位 + 归属地模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确前三位 + 精确后两位 + 模糊归属地检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area-and-suffix2/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area-and-suffix2/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 前三位 + 后四位 + 归属地模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确前三位 + 精确后四位 + 模糊归属地检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area-and-suffix4/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area-and-suffix4/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 前三位 + 归属地模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确前三位 + 模糊归属地检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-area/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 前三位 + 后两位模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确前三位 + 精确后两位检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-suffix-2/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-suffix-2/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 前三位 + 后四位模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 精确前三位 + 精确后四位检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-suffix-4/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-header-and-suffix-4/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 号码通配符 + 两端模糊检索</title>
+      <title>模糊姓名 + 模糊手机号 · 双通配符 + 两端检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-before-and-after/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-before-and-after/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊手机号 · 双通配符 + 包含检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-center/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-center/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊手机号 · 双通配符 + 任意位置检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-custom/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊手机号 · 双通配符 + 前缀检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-prefix/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-prefix/</guid>
+    </item>
+    <item>
+      <title>模糊姓名 + 模糊手机号 · 双通配符 + 后缀检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-suffix/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-any-suffix/</guid>
+    </item>
+    <item>
+      <title>精确姓名 + 模糊手机号 · 通配符 + 两端检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-before-and-after/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-before-and-after/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 号码通配符 + 包含模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 通配符 + 包含检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-center/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-center/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 号码通配符 + 前缀模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 通配符 + 任意位置检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-custom/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-custom/</guid>
+    </item>
+    <item>
+      <title>精确姓名 + 模糊手机号 · 通配符 + 前缀检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-prefix/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-prefix/</guid>
     </item>
     <item>
-      <title>姓名与手机号 · 号码通配符 + 后缀模糊检索</title>
+      <title>精确姓名 + 模糊手机号 · 通配符 + 后缀检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-suffix/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-fuzzy-placeholder-suffix/</guid>
     </item>
     <item>
-      <title>姓名与手机号精确检索</title>
+      <title>精确姓名 + 精确手机号组合检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-term-name-mobile/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/name-mobile-term-name-mobile/</guid>
     </item>
@@ -595,37 +675,42 @@
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/normal-search-post/</guid>
     </item>
     <item>
-      <title>平台账号 · 银行卡号精确检索</title>
+      <title>其他标识 · 银行卡号精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-bank-card/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-bank-card/</guid>
     </item>
     <item>
-      <title>平台账号 · 邮箱精确检索</title>
+      <title>其他标识 · 车牌号精确检索</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-license-plate/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-license-plate/</guid>
+    </item>
+    <item>
+      <title>其他标识 · 邮箱精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-mail/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-mail/</guid>
     </item>
     <item>
-      <title>平台账号 · 护照精确检索</title>
+      <title>其他标识 · 护照精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-passport/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-passport/</guid>
     </item>
     <item>
-      <title>平台账号 · QQ号精确检索</title>
+      <title>其他标识 · QQ号精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-qq/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-qq/</guid>
     </item>
     <item>
-      <title>平台账号 · 用户名精确检索</title>
+      <title>其他标识 · 用户名精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-username/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-username/</guid>
     </item>
     <item>
-      <title>平台账号 · 微博ID精确检索</title>
+      <title>其他标识 · 微博ID精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-weibo/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-weibo/</guid>
     </item>
     <item>
-      <title>平台账号 · 微信ID精确检索</title>
+      <title>其他标识 · 微信ID精确检索</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api/other-term-wxid/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/other-term-wxid/</guid>
     </item>
@@ -660,9 +745,14 @@
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api/verify-name-and-mobile/</guid>
     </item>
     <item>
-      <title>接口总览（130 个端点）</title>
+      <title>接口总览（147 个端点）</title>
       <link>https://shegongkuapi.github.io/sgk-api-docs/api-index/</link>
       <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/api-index/</guid>
+    </item>
+    <item>
+      <title>更新记录</title>
+      <link>https://shegongkuapi.github.io/sgk-api-docs/changelog/</link>
+      <guid isPermaLink="true">https://shegongkuapi.github.io/sgk-api-docs/changelog/</guid>
     </item>
     <item>
       <title>常见问题</title>

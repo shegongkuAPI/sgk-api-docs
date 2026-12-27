@@ -1,6 +1,6 @@
 # 身份证 · 归属地 + 性别模糊检索
 
-本端点属于社工库 API 的身份证号查询能力，接收 sex、province、city、district，按归属地、性别匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的身份证号查询能力，接收 sex、province、city、district，按归属地 + 性别匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `sex` | integer | 是 | — | 性别: ,0=女,1=男 |
+| `sex` | integer | 是 | — | 性别：0=女，1=男 |
 | `province` | string | 是 | — | 省份 |
 | `city` | string | 否 | 见说明 | 市区 |
 | `district` | string | 否 | 见说明 | 县 |
@@ -69,7 +69,8 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "id_card_masked": "3201******1234",
+      {
+        "id_card_masked": "3201******1234",
         "name": "王*",
         "sex": "男",
         "birth_date": "1988-**-**",
@@ -77,6 +78,7 @@ for item in data["items"]:
         "city": "苏州",
         "school": "**大学",
         "source_site": "batch_20240220"
+      }
     ],
     "pagination": {
       "current_page": 1,

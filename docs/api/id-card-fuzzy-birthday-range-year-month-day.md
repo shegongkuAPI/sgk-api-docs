@@ -1,6 +1,6 @@
 # 身份证 · 出生日期区间 + 年份 + 月份 + 天数模糊检索
 
-本端点属于社工库 API 的身份证号查询能力，接收 year_start、year_end、month_start、month_end、day_start、day_end，按出生日期区间、年份、月份、天数匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的身份证号查询能力，接收 year_start、year_end、month_start、month_end、day_start、day_end，按出生日期区间 + 年份 + 月份 + 天数匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -71,7 +71,8 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "id_card_masked": "3201******1234",
+      {
+        "id_card_masked": "3201******1234",
         "name": "王*",
         "sex": "男",
         "birth_date": "1988-**-**",
@@ -79,6 +80,7 @@ for item in data["items"]:
         "city": "苏州",
         "school": "**大学",
         "source_site": "batch_20240220"
+      }
     ],
     "pagination": {
       "current_page": 1,

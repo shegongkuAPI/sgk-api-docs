@@ -52,6 +52,6 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \
 | --- | --- |
 | `page` / `size` | 页码与每页条数，默认 1 / 100 |
 | `index` | 限定库列表，`[]` 表示全部 |
-| `number_of_placeholders` | 通配符 `*` 的个数，仅通配符类端点可传；位置由端点路径决定 |
+| `number_of_placeholders` | 固定位置的通配符端点的通配符 `*` 个数，位置由端点路径决定；自由组合端点（`/placeholder/custom`）不需要此参数，`*` 直接写在字段值中 |
 
 下一步：[接口总览](api-index.md) · [字段字典](fields/index.md)

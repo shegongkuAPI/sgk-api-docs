@@ -1,6 +1,6 @@
 # 手机号 · 通配符 + 包含模糊检索
 
-本端点属于社工库 API 的手机号查询能力，接收 number_of_placeholders、mobile_prefix、mobile_suffix，按通配符、包含匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的手机号查询能力，接收 number_of_placeholders、mobile_prefix、mobile_suffix，按通配符 + 包含匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -25,7 +25,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/mobile/fuzzy/placeholder/center' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"number_of_placeholders": 4, "mobile_prefix": "181", "mobile_suffix": "8926", "page": 1, "size": 10, "index": []}'
+  -d '{"number_of_placeholders": 4, "mobile_prefix": "187", "mobile_suffix": "8926", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -34,7 +34,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/mobile/fuzzy/placeholder/center",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"number_of_placeholders": 4, "mobile_prefix": "181", "mobile_suffix": "8926", "page": 1, "size": 10, "index": []},
+    json={"number_of_placeholders": 4, "mobile_prefix": "187", "mobile_suffix": "8926", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -70,13 +70,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "mobile": "138****0000",
+      {
+        "mobile": "138****0000",
         "name": "张*",
         "sex": "男",
         "age": "34",
         "phone_attribution": "广东深圳",
         "carrier": "移动",
         "source_site": "batch_20240311"
+      }
     ],
     "pagination": {
       "current_page": 1,

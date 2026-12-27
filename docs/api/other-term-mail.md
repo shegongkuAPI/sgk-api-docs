@@ -1,6 +1,6 @@
-# 平台账号 · 邮箱精确检索
+# 其他标识 · 邮箱精确检索
 
-本端点属于社工库 API 的社交账号查询能力，接收 mail，按邮箱匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的其他标识查询能力，接收 mail，按邮箱匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -13,7 +13,7 @@
 
 ## 适用场景
 
-平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。
+其他查询覆盖平台账号（QQ、微信 ID、用户名、邮箱、护照、银行卡号）与车牌号等标识，适用于以单一标识反查关联记录。
 
 通过 `index` 指定库列表，可将检索限定在指定数据集，减少无效扫描。
 
@@ -37,7 +37,7 @@ resp = requests.post(
 )
 data = resp.json()["data"]
 for item in data["items"]:
-    print(item["name"], item.get("mobile"))
+    print(item)
 ```
 
 ## 请求参数
@@ -66,11 +66,13 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "qq_id": "100****01",
+      {
+        "qq_id": "100****01",
         "wechat_id": "wxid_****",
         "username": "user****",
         "nickname": "小*",
         "source_site": "batch_20231205"
+      }
     ],
     "pagination": {
       "current_page": 1,
@@ -112,8 +114,8 @@ for item in data["items"]:
 
 ## 相关端点
 
-- [平台账号 · QQ号（精确）](other-term-qq.md)
-- [平台账号 · 用户名（精确）](other-term-username.md)
-- [平台账号 · 微信ID（精确）](other-term-wxid.md)
-- [平台账号 · 微博ID（精确）](other-term-weibo.md)
-- [平台账号 · 护照（精确）](other-term-passport.md)
+- [其他标识 · QQ号（精确）](other-term-qq.md)
+- [其他标识 · 用户名（精确）](other-term-username.md)
+- [其他标识 · 微信ID（精确）](other-term-wxid.md)
+- [其他标识 · 微博ID（精确）](other-term-weibo.md)
+- [其他标识 · 护照（精确）](other-term-passport.md)

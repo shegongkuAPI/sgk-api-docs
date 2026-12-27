@@ -66,11 +66,13 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "孙*",
+      {
+        "name": "孙*",
         "mobile": "137****6677",
         "province": "山东",
         "city": "青岛",
         "source_site": "batch_20240418"
+      }
     ],
     "pagination": {
       "current_page": 1,

@@ -13,7 +13,7 @@
 
 ## 适用场景
 
-账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。
+账户管理用于查询账户信息、余额与 API 配额，也用于获取字段映射表与地区映射表。服务检测用于确认接口连通性与 Token 状态。
 
 ## 请求示例
 
@@ -56,6 +56,6 @@ print(resp.json())
 
 - [账户管理 · 服务检测+Ping（GET）](ping-get.md)
 - [账户管理 · 服务检测+Ping（POST）](ping-post.md)
+- [账户管理 · 获取字段映射表](field-json.md)
+- [账户管理 · 获取地区映射表](area-mapping-json.md)
 - [账户管理 · 获取账户信息](manage-account.md)
-- [账户管理 · 获取账户余额](manage-balance.md)
-- [账户管理 · 获取赠送余额](manage-points.md)

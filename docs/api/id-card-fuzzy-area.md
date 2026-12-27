@@ -68,7 +68,8 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "id_card_masked": "3201******1234",
+      {
+        "id_card_masked": "3201******1234",
         "name": "王*",
         "sex": "男",
         "birth_date": "1988-**-**",
@@ -76,6 +77,7 @@ for item in data["items"]:
         "city": "苏州",
         "school": "**大学",
         "source_site": "batch_20240220"
+      }
     ],
     "pagination": {
       "current_page": 1,

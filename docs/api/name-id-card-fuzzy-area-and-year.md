@@ -1,6 +1,6 @@
-# 姓名与身份证 · 证号归属地 + 出生年份模糊检索
+# 精确姓名 + 模糊身份证 · 归属地 + 出生年份检索
 
-本端点属于社工库 API 的姓名与身份证组合查询能力，接收 name、year、province、city、district，按证号归属地、出生年份匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的姓名-身份证组合查询能力，接收 name、year、province、city、district，按归属地 + 出生年份匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | 是 | — | 混合精确搜索: ,自适应中文/拼音 |
+| `name` | string | 是 | — | 混合精确搜索：自适应中文/拼音 |
 | `year` | integer | 是 | — | 出生年份 |
 | `province` | string | 是 | — | 省份 |
 | `city` | string | 否 | 见说明 | 市区 |
@@ -70,12 +70,14 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "赵*",
+      {
+        "name": "赵*",
         "id_card_masked": "5101******5678",
         "sex": "女",
         "mobile": "159****2233",
         "province": "四川",
         "city": "成都"
+      }
     ],
     "pagination": {
       "current_page": 1,
@@ -117,8 +119,8 @@ for item in data["items"]:
 
 ## 相关端点
 
-- [姓名与身份证 · 完整值（精确）](name-id-card-term-name-id-card.md)
-- [姓名与身份证 · 证号归属地+出生年份+性别（模糊）](name-id-card-fuzzy-area-and-year-and-sex.md)
-- [姓名与身份证 · 证号归属地+出生年份+月份（模糊）](name-id-card-fuzzy-area-and-year-month.md)
-- [姓名与身份证 · 证号归属地+出生年份+月份+性别（模糊）](name-id-card-fuzzy-area-and-year-month-and-sex.md)
-- [姓名与身份证 · 证号归属地+出生年份+月份+天数（模糊）](name-id-card-fuzzy-area-and-year-month-day.md)
+- [姓名-身份证 · 精确姓名+模糊身份证（通配符+任意位置）](name-id-card-placeholder-custom.md)
+- [姓名-身份证 · 模糊姓名+模糊身份证（双通配符+任意位置）](name-id-card-placeholder-any-custom.md)
+- [姓名-身份证 · 精确姓名+模糊身份证（归属地+出生日期）](name-id-card-fuzzy-area-and-birthday.md)
+- [姓名-身份证 · 精确姓名+模糊身份证（归属地+出生日期+性别）](name-id-card-fuzzy-area-and-birthday-and-sex.md)
+- [姓名-身份证 · 精确姓名+模糊身份证（归属地+出生年份+性别）](name-id-card-fuzzy-area-and-year-and-sex.md)

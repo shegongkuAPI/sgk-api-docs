@@ -1,6 +1,6 @@
 # 姓名 · 两端 + 中文 + 通配符模糊检索
 
-本端点属于社工库 API 的姓名查询能力，接收 number_of_placeholders_prefix、number_of_placeholders_suffix、name，按两端、中文、通配符匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的姓名查询能力，接收 number_of_placeholders_prefix、number_of_placeholders_suffix、name，按两端 + 中文 + 通配符匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -48,7 +48,7 @@ for item in data["items"]:
 | --- | --- | --- | --- | --- |
 | `number_of_placeholders_prefix` | integer | 是 | — | 开头占位符数量 |
 | `number_of_placeholders_suffix` | integer | 是 | — | 结尾占位符数量 |
-| `name` | string | 是 | — | 中间部分: ,仅中文 |
+| `name` | string | 是 | — | 中间部分：仅中文 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
@@ -70,13 +70,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "李*华",
+      {
+        "name": "李*华",
         "sex": "女",
         "birth_date": "1990-**-**",
         "province": "江苏",
         "city": "南京",
         "id_card_masked": "3201******1234",
         "source_site": "batch_20240102"
+      }
     ],
     "pagination": {
       "current_page": 1,
@@ -127,5 +129,3 @@ for item in data["items"]:
 - [姓名 · 混合（精确）](name-term-hybrid.md)
 - [姓名 · 前缀+中文（模糊）](name-fuzzy-prefix-name.md)
 - [姓名 · 前缀+拼音（模糊）](name-fuzzy-prefix-pin-yin.md)
-
-<!-- keepalive: 2026-12-24T00:22:15Z -->

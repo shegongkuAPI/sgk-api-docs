@@ -1,6 +1,6 @@
 # 身份证 · 通配符 + 后缀模糊检索
 
-本端点属于社工库 API 的身份证号查询能力，接收 number_of_placeholders、id_card_prefix，按通配符、后缀匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的身份证号查询能力，接收 number_of_placeholders、id_card_prefix，按通配符 + 后缀匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -25,7 +25,7 @@
 curl -X POST 'https://api.example.com/api/v1/query/id_card/fuzzy/placeholder/suffix' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer $TOKEN' \
-  -d '{"number_of_placeholders": 8, "id_card_prefix": "4453231994", "page": 1, "size": 10, "index": []}'
+  -d '{"number_of_placeholders": 8, "id_card_prefix": "4453231996", "page": 1, "size": 10, "index": []}'
 ```
 
 ```python
@@ -34,7 +34,7 @@ import requests
 resp = requests.post(
     "https://api.example.com/api/v1/query/id_card/fuzzy/placeholder/suffix",
     headers={"Authorization": "Bearer $TOKEN"},
-    json={"number_of_placeholders": 8, "id_card_prefix": "4453231994", "page": 1, "size": 10, "index": []},
+    json={"number_of_placeholders": 8, "id_card_prefix": "4453231996", "page": 1, "size": 10, "index": []},
     timeout=15,
 )
 data = resp.json()["data"]
@@ -47,7 +47,7 @@ for item in data["items"]:
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
 | `number_of_placeholders` | integer | 是 | — | 结尾占位符数量 |
-| `id_card_prefix` | string | 是 | — | 开头部分: ,仅英文数字 |
+| `id_card_prefix` | string | 是 | — | 开头部分：仅英文数字 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
@@ -69,7 +69,8 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "id_card_masked": "3201******1234",
+      {
+        "id_card_masked": "3201******1234",
         "name": "王*",
         "sex": "男",
         "birth_date": "1988-**-**",
@@ -77,6 +78,7 @@ for item in data["items"]:
         "city": "苏州",
         "school": "**大学",
         "source_site": "batch_20240220"
+      }
     ],
     "pagination": {
       "current_page": 1,

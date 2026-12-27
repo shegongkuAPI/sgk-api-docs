@@ -1,6 +1,6 @@
 # 姓名 · 两端 + 中文模糊检索
 
-本端点属于社工库 API 的姓名查询能力，接收 name，按两端、中文匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的姓名查询能力，接收 name，按两端 + 中文匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | 是 | — | 中文-前后-模糊搜索: ,仅中文 |
+| `name` | string | 是 | — | 中文-前后-模糊搜索：仅中文 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
 | `index` | array | 否 | 所有 | 只查询指定数据库列表 |
@@ -66,13 +66,15 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "李*华",
+      {
+        "name": "李*华",
         "sex": "女",
         "birth_date": "1990-**-**",
         "province": "江苏",
         "city": "南京",
         "id_card_masked": "3201******1234",
         "source_site": "batch_20240102"
+      }
     ],
     "pagination": {
       "current_page": 1,

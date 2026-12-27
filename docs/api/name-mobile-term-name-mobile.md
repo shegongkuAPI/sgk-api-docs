@@ -1,6 +1,6 @@
-# 姓名与手机号精确检索
+# 精确姓名 + 精确手机号组合检索
 
-本端点属于社工库 API 的姓名与手机号组合查询能力，接收 name、mobile，按完整条件匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的姓名-手机号组合查询能力，接收 name、mobile，按完整条件匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | 是 | — | 混合精确搜索: ,自适应中文/拼音 |
+| `name` | string | 是 | — | 混合精确搜索：自适应中文/拼音 |
 | `mobile` | string | 是 | — | 精确手机号 |
 | `page` | integer | 否 | 1 | 页码 |
 | `size` | integer | 否 | 100 | 条数 |
@@ -67,11 +67,13 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "name": "陈*",
+      {
+        "name": "陈*",
         "mobile": "186****7788",
         "phone_attribution": "浙江杭州",
         "province": "浙江",
         "city": "杭州"
+      }
     ],
     "pagination": {
       "current_page": 1,
@@ -113,8 +115,8 @@ for item in data["items"]:
 
 ## 相关端点
 
-- [姓名与手机号 · 前三位+后两位（模糊）](name-mobile-fuzzy-header-and-suffix-2.md)
-- [姓名与手机号 · 前三位+后四位（模糊）](name-mobile-fuzzy-header-and-suffix-4.md)
-- [姓名与手机号 · 前三位+归属地（模糊）](name-mobile-fuzzy-header-and-area.md)
-- [姓名与手机号 · 前三位+后两位+归属地（模糊）](name-mobile-fuzzy-header-and-area-and-suffix2.md)
-- [姓名与手机号 · 前三位+后四位+归属地（模糊）](name-mobile-fuzzy-header-and-area-and-suffix4.md)
+- [姓名-手机号 · 精确姓名+模糊手机号（通配符+任意位置）](name-mobile-fuzzy-placeholder-custom.md)
+- [姓名-手机号 · 模糊姓名+模糊手机号（双通配符+任意位置）](name-mobile-fuzzy-placeholder-any-custom.md)
+- [姓名-手机号 · 精确姓名+模糊手机号（精确前三位+精确后两位）](name-mobile-fuzzy-header-and-suffix-2.md)
+- [姓名-手机号 · 精确姓名+模糊手机号（精确前三位+精确后四位）](name-mobile-fuzzy-header-and-suffix-4.md)
+- [姓名-手机号 · 精确姓名+模糊手机号（精确前三位+模糊归属地）](name-mobile-fuzzy-header-and-area.md)

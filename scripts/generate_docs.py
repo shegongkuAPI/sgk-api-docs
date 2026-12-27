@@ -20,6 +20,7 @@ FIELD_DIR = DOCS / "fields"
 
 SITE_URL = "https://shegongkuapi.github.io/sgk-api-docs"
 BASE_HOST = "https://api.example.com"  # 落地时替换成真实 API 域名
+SAMPLE_TIMESTAMP = "1767225600"  # 文档示例中替换 Bruno 的 {{$timestamp}}
 
 # 联系与获取 API 的入口（概览页、README、快速开始、关于页共用）
 CONTACT = {
@@ -68,22 +69,22 @@ FAMILIES = {
         "use": "完整证号定位单条记录，或按行政区划与出生信息筛选人群",
     },
     "name_id_card": {
-        "prefix": "姓名与身份证",
-        "title": "姓名与身份证组合查询",
+        "prefix": "姓名-身份证",
+        "title": "姓名-身份证组合查询",
         "dir": "name-id-card",
         "use": "同时提供姓名与证号条件，收窄候选记录范围",
     },
     "name_mobile": {
-        "prefix": "姓名与手机号",
-        "title": "姓名与手机号组合查询",
+        "prefix": "姓名-手机号",
+        "title": "姓名-手机号组合查询",
         "dir": "name-mobile",
         "use": "姓名与号码片段互查，适用于仅掌握部分号码的情形",
     },
     "other": {
-        "prefix": "平台账号",
-        "title": "社交账号查询",
+        "prefix": "其他标识",
+        "title": "其他标识查询",
         "dir": "other",
-        "use": "以 QQ 号、微信 ID、用户名等平台标识反查关联记录",
+        "use": "以 QQ 号、微信 ID、用户名、邮箱、护照、银行卡号、车牌号等标识反查关联记录",
     },
     "verify": {
         "prefix": "多要素核验",
@@ -101,7 +102,7 @@ FAMILIES = {
         "prefix": "账户管理",
         "title": "账户管理与服务检测",
         "dir": "account",
-        "use": "账户信息、余额与 API 配额查询，以及服务连通性检测",
+        "use": "账户信息、余额与 API 配额查询，字段映射表与地区映射表获取，以及服务连通性检测",
     },
 }
 
@@ -192,9 +193,41 @@ TOKEN_MAP = {
     "出生年份": "出生年份", "出生年份+月份": "出生年月", "出生年份+月份+天数": "精确生日",
     "前3位": "前三位", "前3": "前三位", "后2位": "后两位", "后2": "后两位",
     "后4位": "后四位", "后4": "后四位", "开头": "前缀", "结尾": "后缀",
-    "前后": "两端", "中间": "包含", "身份证号": "身份证号", "身份证占位符": "证号通配符",
+    "前后": "两端", "首尾": "两端", "中间": "包含", "自由": "任意位置",
+    "双占位符": "双通配符", "身份证号": "身份证号", "身份证占位符": "证号通配符",
     "手机号占位符": "号码通配符", "身份证地区": "证号归属地",
 }
+
+COMBINED_HEAD_RE = re.compile(r"^(精确|模糊)姓名\+(精确|模糊)(手机号|身份证)$")
+
+COMBINED_TAIL_MAP = {
+    "占位符": "通配符", "双占位符": "双通配符",
+    "模糊自由": "任意位置", "模糊开头": "前缀", "模糊结尾": "后缀",
+    "模糊首尾": "两端", "模糊中间": "包含",
+    "精确前3": "精确前三位", "精确后2": "精确后两位", "精确后4": "精确后四位",
+    "精确地区": "精确归属地", "模糊地区": "模糊归属地", "地区": "归属地",
+    "生日": "出生日期", "生日范围": "出生日期区间",
+}
+
+
+def combined_parts(label: str) -> tuple[str, list[str]] | None:
+    """'精确姓名+模糊手机号 (占位符-模糊开头)' -> ('精确姓名 + 模糊手机号', ['通配符', '前缀'])。"""
+    m = re.match(r"^\s*([^()（）]+?)\s*[（(]\s*([^()（）]+?)\s*[）)]\s*$", label or "")
+    if m:
+        head, tail = m.group(1).strip(), m.group(2).strip()
+    else:
+        head, tail = (label or "").strip(), ""
+    hm = COMBINED_HEAD_RE.match(head)
+    if not hm:
+        return None
+    cond: list[str] = []
+    for t in (x.strip() for x in tail.split("-")):
+        if not t:
+            continue
+        mapped = COMBINED_TAIL_MAP.get(t, t)
+        if mapped not in cond:
+            cond.append(mapped)
+    return f"{hm.group(1)}姓名 + {hm.group(2)}{hm.group(3)}", cond
 
 
 def _map_tok(t: str) -> str:
@@ -205,6 +238,9 @@ def _map_tok(t: str) -> str:
 
 def split_label(label: str) -> tuple[str, list[str]]:
     """'精确搜索-前3位-后2位' 或 '中文-精确搜索' -> ('精确', ['前三位','后两位'])。"""
+    parts = combined_parts(label)
+    if parts is not None:
+        return "", parts[1]
     toks = [t.strip() for t in (label or "").split("-") if t.strip()]
     stype = ""
     cleaned = []
@@ -227,7 +263,7 @@ def split_label(label: str) -> tuple[str, list[str]]:
 
 def _dedupe(cond: list[str], fam: str) -> list[str]:
     prefix = FAMILIES[fam]["prefix"]
-    words = set(w for w in re.split(r"[+·与/\s]+", prefix) if w)
+    words = set(w for w in re.split(r"[+＋·与/\s-]+", prefix) if w)
     out = []
     for c in cond:
         base = re.sub(r"(号码|号)$", "", c)
@@ -239,6 +275,11 @@ def _dedupe(cond: list[str], fam: str) -> list[str]:
 
 def cn_title(label: str, fam: str) -> str:
     """链接与列表里的短标题。"""
+    parts = combined_parts(label)
+    if parts is not None:
+        head, tail = parts
+        short = head.replace(" + ", "+")
+        return f"{short}（{'+'.join(tail)}）" if tail else short
     stype, cond = split_label(label)
     cond = _dedupe(cond, fam)
     core = "+".join(cond) if cond else "完整值"
@@ -249,6 +290,10 @@ def cn_title(label: str, fam: str) -> str:
 
 def h1_title(label: str, fam: str) -> str:
     """H1：族词 + 条件短语，自然、不含堆砌。"""
+    parts = combined_parts(label)
+    if parts is not None:
+        head, tail = parts
+        return f"{head} · {' + '.join(tail)}检索" if tail else f"{head}组合检索"
     stype, cond = split_label(label)
     cond = _dedupe(cond, fam)
     prefix = FAMILIES[fam]["prefix"]
@@ -263,7 +308,9 @@ def h1_title(label: str, fam: str) -> str:
 def slugify(url: str) -> str:
     s = url.split("?")[0]
     s = s.replace("{{API_URL}}/api/v1/query/", "").replace("{{API_URL}}/api/v1/", "")
-    s = s.replace("/", "-").replace("_", "-")
+    if s.startswith("{{API_URL}}/"):
+        s = s[len("{{API_URL}}/"):]
+    s = s.replace("/", "-").replace("_", "-").replace(".", "-")
     s = re.sub(r"[^a-zA-Z0-9\-]", "", s)
     return s.strip("-").lower()
 
@@ -271,6 +318,8 @@ def slugify(url: str) -> str:
 def family_of(url: str) -> str:
     s = url.split("?")[0].replace("{{API_URL}}", "")
     if s.startswith("/api/v1/ping") or s.startswith("/api/v1/query/manage/"):
+        return "manage"
+    if not s.startswith("/api/v1/query/"):
         return "manage"
     p = s.replace("/api/v1/query/", "").strip("/").split("/")
     return p[0] if p[0] in FAMILIES else "normal"
@@ -328,14 +377,19 @@ def parse_params(raw) -> list[dict]:
             continue
         val = str(p.get("value") if p.get("value") is not None else "")
         desc = str(p.get("description") or "")
-        note = re.sub(r"[，,]?\s*(必填|可选)", "", desc).strip(" ,，:：") or "—"
+        if key == "t" and val == "{{$timestamp}}":
+            val = SAMPLE_TIMESTAMP
+            desc = desc or "时间戳，由客户端在每次请求时生成"
+        note = re.sub(r"[，,]?\s*(必填|可选)", "", desc).strip(" ,，:：")
+        note = re.sub(r"[（(]\s*[)）]", "", note).strip() or "—"
+        dm = re.search(r"默认\s*[=:：]\s*([^,，\s]+)", desc)
         rows.append({
             "key": key,
             "sample": val,
             "note": note,
             "dtype": _dtype(val, desc)["dtype"],
             "required": "是" if "必填" in desc else "否",
-            "default": val if "可选" in desc else "—",
+            "default": dm.group(1) if dm else "—",
         })
     return rows
 
@@ -343,11 +397,26 @@ def parse_params(raw) -> list[dict]:
 def clean_note(note: str) -> str:
     n = re.sub(r"(必填|可选)", "", note)
     n = re.sub(r"[，,]?\s*默认\s*=\s*\S+", "", n)
-    n = re.sub(r"^\s*[:：]\s*", "", n)
-    return n.strip(" ,，:：") or "—"
+    n = re.sub(r"[:：]\s*[,，、;；\s]*", "：", n)
+    n = n.replace("：：", "：").replace(";", "；").replace(",", "，")
+    n = re.sub(r"[：]\s*$", "", n)
+    return n.strip(" ，、；:：") or "—"
+
+
+def _public_url(full: str) -> str:
+    u = full.replace("{{$timestamp}}", SAMPLE_TIMESTAMP)
+    return quote(u, safe="/:?&=#%+,;@!$'()*[]~-._")
+
+
+def _rel_url(r: dict) -> str:
+    full = r["url"].replace("{{API_URL}}", "")
+    return full[len("/api/v1/query/"):] if full.startswith("/api/v1/query/") else full.lstrip("/")
 
 
 # ---------------------------------------------------------------- 读取源数据
+PLACEHOLDER_LABELS = {"等待提交中", "引擎设计中"}
+
+
 def load_collection() -> list[dict]:
     import yaml
 
@@ -360,18 +429,27 @@ def load_collection() -> list[dict]:
             name, typ = info.get("name"), info.get("type")
             p = path + (name,) if name else path
             if "http" in it or typ == "http":
-                h = it.get("http", {}) or {}
-                reqs.append({
-                    "label": name,
-                    "path": list(p),
-                    "method": h.get("method", "POST"),
-                    "url": h.get("url", ""),
-                    "body": (h.get("body") or {}).get("data"),
-                    "params": h.get("params") or [],
-                })
+                if name not in PLACEHOLDER_LABELS:
+                    h = it.get("http", {}) or {}
+                    reqs.append({
+                        "label": name,
+                        "path": list(p),
+                        "method": h.get("method", "POST"),
+                        "url": h.get("url", ""),
+                        "body": (h.get("body") or {}).get("data"),
+                        "params": h.get("params") or [],
+                    })
             walk(it, p)
 
     walk(data)
+    # 导出文件会把同一个端点在多个文件夹里重复登记，保留路径最深的一份
+    dedup: dict[tuple[str, str], dict] = {}
+    for r in reqs:
+        k = (r["method"], r["url"])
+        cur = dedup.get(k)
+        if cur is None or len(r["path"]) >= len(cur["path"]):
+            dedup[k] = r
+    reqs = list(dedup.values())
     counts: dict[str, int] = {}
     for r in reqs:
         b = slugify(r["url"])
@@ -411,6 +489,9 @@ SAMPLE_ITEMS = {
                     "province": "浙江", "city": "杭州"},
     "other": {"qq_id": "100****01", "wechat_id": "wxid_****", "username": "user****",
               "nickname": "小*", "source_site": "batch_20231205"},
+    "license_plate": {"plate_no": "沪F****2", "vehicle_type": "小型轿车", "vehicle_color": "白",
+                      "vehicle_brand": "大*", "vehicle_status": "正常", "reg_date": "2018-**-**",
+                      "source_site": "batch_20240516"},
     "verify": {"matched": True, "name": "刘*", "id_card_masked": "4401******9012",
                "mobile": "135****4455", "confidence": 1.0},
     "normal": {"name": "孙*", "mobile": "137****6677", "province": "山东", "city": "青岛",
@@ -430,7 +511,9 @@ RESP_TPL = """\
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-      {items}
+      {{
+{items}
+      }}
     ],
     "pagination": {{
       "current_page": 1,
@@ -442,8 +525,8 @@ RESP_TPL = """\
 }}"""
 
 
-def sample_item(fam: str) -> str:
-    obj = SAMPLE_ITEMS.get(fam, SAMPLE_ITEMS["normal"])
+def sample_item(fam: str, url: str = "") -> str:
+    obj = SAMPLE_ITEMS["license_plate"] if "license_plate" in url else SAMPLE_ITEMS.get(fam, SAMPLE_ITEMS["normal"])
     lines = []
     for k, v in obj.items():
         val = "true" if v is True else "false" if v is False else (
@@ -458,32 +541,37 @@ def render_endpoint(r: dict, fields: list[dict], siblings: list[dict]) -> tuple[
     fam_cfg = FAMILIES[fam]
     slug = slug_of(r)
     full = r["url"].replace("{{API_URL}}", "")
-    url_path = full[len("/api/v1/query/"):] if full.startswith("/api/v1/query/") else full.lstrip("/")
+    doc_full = _public_url(full)
+    url_path = _rel_url(r)
     params = parse_body(r["body"]) or parse_params(r.get("params"))
-    h1 = h1_title(r["label"] or url_path, fam)
-    if fam == "manage" and "Ping" in (r["label"] or ""):
+    label = r["label"] or url_path
+    h1 = h1_title(label, fam)
+    if fam == "manage" and "Ping" in label:
         h1 = f"{fam_cfg['prefix']}：服务检测（{r['method']}）"
-    elif "GET" in (r["label"] or "") or "POST" in (r["label"] or ""):
+    elif "GET" in label or "POST" in label:
         h1 = f"{h1}（{r['method']}）"
 
     keys = "、".join(p["key"] for p in params if p["key"] not in ("page", "size", "index")) or "参数"
     stype, cond = split_label(r["label"] or url_path)
     cond = _dedupe(cond, fam)
-    target = "、".join(cond) if cond else "完整条件"
+    target = " + ".join(cond) if cond else "完整条件"
 
     if fam == "manage":
-        definition = (
-            "本端点用于检测接口连通性，携带 Token 时同时校验鉴权状态。"
-            if "Ping" in (r["label"] or "")
-            else "本端点返回账户相关信息，请求需携带 Token。"
-        )
+        if "Ping" in label:
+            definition = "本端点用于检测接口连通性，携带 Token 时同时校验鉴权状态。"
+        elif "字段映射" in label:
+            definition = "本端点返回字段映射表，请求需携带 Token。"
+        elif "地区映射" in label:
+            definition = "本端点返回地区映射表，请求需携带 Token。"
+        else:
+            definition = "本端点返回账户相关信息，请求需携带 Token。"
     else:
         definition = (
             f"本端点属于社工库 API 的{fam_cfg['title']}能力，接收 {keys}，按{target}匹配记录，"
             f"返回命中的分页结果。"
         )
 
-    scenes = _scenes(fam, params)
+    scenes = _scenes(fam, params, url_path)
 
     rows = ["| 参数 | 类型 | 必填 | 默认 | 说明 |", "| --- | --- | --- | --- | --- |"]
     for p in params:
@@ -492,33 +580,36 @@ def render_endpoint(r: dict, fields: list[dict], siblings: list[dict]) -> tuple[
     curl_body = _clean_json(r["body"])
     if r["method"] == "GET":
         curl = (
-            f"curl -X GET '{BASE_HOST}{full}' \\\n"
+            f"curl -X GET '{BASE_HOST}{doc_full}' \\\n"
             f"  -H 'Authorization: Bearer $TOKEN'"
         )
         py_req = (
-            f'resp = requests.get(\n    "{BASE_HOST}{full}",\n'
+            f'resp = requests.get(\n    "{BASE_HOST}{doc_full}",\n'
             f'    headers={{"Authorization": "Bearer $TOKEN"}},\n    timeout=15,\n)'
         )
     else:
         curl = (
-            f"curl -X {r['method']} '{BASE_HOST}{full}' \\\n"
+            f"curl -X {r['method']} '{BASE_HOST}{doc_full}' \\\n"
             f"  -H 'Content-Type: application/json' \\\n"
             f"  -H 'Authorization: Bearer $TOKEN' \\\n"
             f"  -d '{curl_body}'"
         )
         python_body = _clean_json(r["body"]).replace("true", "True").replace("false", "False").replace("null", "None")
         py_req = (
-            f'resp = requests.post(\n    "{BASE_HOST}{full}",\n'
+            f'resp = requests.post(\n    "{BASE_HOST}{doc_full}",\n'
             f'    headers={{"Authorization": "Bearer $TOKEN"}},\n'
             f'    json={python_body},\n    timeout=15,\n)'
         )
-    py_tail = (
-        "print(resp.json())"
-        if fam == "manage"
-        else 'data = resp.json()["data"]\nfor item in data["items"]:\n    print(item["name"], item.get("mobile"))'
-    )
+    if fam == "manage":
+        py_tail = "print(resp.json())"
+    elif "license_plate" in r["url"]:
+        py_tail = 'data = resp.json()["data"]\nfor item in data["items"]:\n    print(item.get("plate_no"), item.get("vehicle_type"))'
+    elif fam == "other":
+        py_tail = 'data = resp.json()["data"]\nfor item in data["items"]:\n    print(item)'
+    else:
+        py_tail = 'data = resp.json()["data"]\nfor item in data["items"]:\n    print(item["name"], item.get("mobile"))'
 
-    resp = RESP_TPL.format(items=sample_item(fam))
+    resp = RESP_TPL.format(items=sample_item(fam, r["url"]))
 
     faq = _faq(fam, h1, params, url_path)
 
@@ -528,15 +619,24 @@ def render_endpoint(r: dict, fields: list[dict], siblings: list[dict]) -> tuple[
         f"({slug_of(s)}.md)" for s in rel
     )
 
-    params_md = (
-        f"{chr(10).join(rows)}\n\n其中 `index` 用于把检索限定在指定库列表，空数组表示全部库；"
-        "`page` 与 `size` 分别控制页码与每页条数，二者相互独立。"
-        if params
-        else "本端点不需要请求参数。"
-    )
+    param_keys = {p["key"] for p in params}
+    if not params:
+        params_md = "本端点不需要请求参数。"
+    else:
+        params_md = chr(10).join(rows)
+        if param_keys & {"index", "page", "size"}:
+            params_md += (
+                "\n\n其中 `index` 用于把检索限定在指定库列表，空数组表示全部库；"
+                "`page` 与 `size` 分别控制页码与每页条数，二者相互独立。"
+            )
     if fam == "manage":
         ret_md = "| 返回 | JSON |"
-        resp_md = "## 响应\n\n返回 JSON，`code` 为状态码，`msg` 为提示信息，`data` 为返回内容。"
+        if "字段映射表" in label:
+            resp_md = "## 响应\n\n返回 JSON 格式的字段映射表，字段含义见[字段字典](../fields/index.md)。"
+        elif "地区映射表" in label:
+            resp_md = "## 响应\n\n返回 JSON 格式的地区映射表。"
+        else:
+            resp_md = "## 响应\n\n返回 JSON，`code` 为状态码，`msg` 为提示信息，`data` 为返回内容。"
     else:
         ret_md = "| 返回 | JSON，`data.items` 记录数组 + `data.pagination` 分页信息 |"
         resp_md = f"""## 响应示例
@@ -605,22 +705,34 @@ import requests
     return slug, body
 
 
-def _scenes(fam: str, params: list[dict]) -> str:
+def _scenes(fam: str, params: list[dict], url_path: str = "") -> str:
     base = {
         "mobile": "手机号既可按键完整号码定位，也可在仅掌握部分号码时组合收窄：给出前三位与尾号，或给出归属地，均可将结果控制在可翻页的范围。",
         "name": "中文姓名存在同音与多写法的问题。本族端点支持中文、拼音、中英混合三种写法，避免因写法不一致而遗漏记录。",
         "id_card": "身份证号前六位为行政区划、中间八位为出生日期，本身即结构化线索。在仅掌握地区与出生信息、无法提供完整证号时，可按这些条件筛选。",
         "name_id_card": "姓名与证号单独使用时，前者命中过多、后者范围过窄。两者组合可收窄候选记录。",
         "name_mobile": "姓名与手机号常成对出现，使用者常只掌握其一。本族端点支持从任一侧出发，用另一侧的片段交叉匹配。",
-        "other": "平台账号（QQ、微信 ID、用户名）是公开身份之外的标识，可用于关联查询。",
+        "other": "其他查询覆盖平台账号（QQ、微信 ID、用户名、邮箱、护照、银行卡号）与车牌号等标识，适用于以单一标识反查关联记录。",
         "verify": "核验不返回完整记录，只回答多个要素是否指向同一条记录，适用于已掌握多个要素时的确认。",
         "normal": "在字段归属不确定时，通用查询可用单参数跨库匹配。",
-        "manage": "账户管理用于查询账户信息、余额与 API 配额。服务检测用于确认接口连通性与 Token 状态。",
+        "manage": "账户管理用于查询账户信息、余额与 API 配额，也用于获取字段映射表与地区映射表。服务检测用于确认接口连通性与 Token 状态。",
     }
     extra = []
+    keys = {p["key"] for p in params}
     if any("占位符" in (p["note"] or "") for p in params):
-        extra.append("通配符的位置由所调用的端点决定：`/placeholder/prefix`、`/placeholder/suffix`、`/placeholder/center`、`/placeholder/before_and_after` 分别对应前缀、后缀、中间与两端；请求体中的 `number_of_placeholders` 只指定占位符的个数。")
-    if any(p["key"] == "index" for p in params):
+        if url_path.rstrip("/").endswith("/custom"):
+            extra.append("通配符 `*` 的位置与分段由字段值直接给出，可出现在任意位置并连续出现，不需要 `number_of_placeholders` 计数参数。")
+        elif any(k.startswith("name_number_of_placeholders") for k in keys):
+            side = "手机号" if fam == "name_mobile" else "身份证号"
+            extra.append(
+                "通配符的位置由端点路径决定：`prefix`、`suffix`、`center`、`before_and_after` 分别对应前缀、后缀、中间与两端。"
+                f"姓名侧的个数由 `name_number_of_placeholders` 指定，{side}侧的个数由 `number_of_placeholders` 指定；"
+                "首尾两端改用 `name_number_of_placeholders_prefix`、`name_number_of_placeholders_suffix` 与 "
+                "`number_of_placeholders_prefix`、`number_of_placeholders_suffix` 分别计数。"
+            )
+        else:
+            extra.append("通配符的位置由所调用的端点决定：`/placeholder/prefix`、`/placeholder/suffix`、`/placeholder/center`、`/placeholder/before_and_after` 分别对应前缀、后缀、中间与两端；请求体中的 `number_of_placeholders` 只指定占位符的个数。")
+    if "index" in keys:
         extra.append("通过 `index` 指定库列表，可将检索限定在指定数据集，减少无效扫描。")
     body = base[fam]
     if extra:
@@ -630,14 +742,20 @@ def _scenes(fam: str, params: list[dict]) -> str:
 
 def _faq(fam: str, h1: str, params: list[dict], url_path: str) -> str:
     if fam == "manage":
+        resp_ans = "返回 JSON，`code` 为状态码，`msg` 为提示信息，`data` 为返回内容。"
+        if "字段映射表" in h1:
+            resp_ans = "返回 JSON 格式的字段映射表。"
+        elif "地区映射表" in h1:
+            resp_ans = "返回 JSON 格式的地区映射表。"
         qs = [
             ("这个端点需要什么鉴权？",
              "请求头携带 `Authorization: Bearer $TOKEN`，使用与查询端点相同的 Token。"),
             ("响应是什么结构？",
-             "返回 JSON，`code` 为状态码，`msg` 为提示信息，`data` 为返回内容。"),
+             resp_ans),
         ]
         return "\n".join(f"### {q}\n\n{a}\n" for q, a in qs)
     required = "、".join(f"`{p['key']}`" for p in params if p["required"] == "是") or "无"
+    keys = {p["key"] for p in params}
     qs = [
         ("这个端点需要哪些参数？",
          f"必需参数为 {required}；分页参数 `page`、`size` 与库过滤 `index` 均可选，不传时走默认值。"),
@@ -649,7 +767,14 @@ def _faq(fam: str, h1: str, params: list[dict], url_path: str) -> str:
     if fam == "verify":
         qs.append(("核验端点和查询端点有什么区别？",
                    "核验只回答「是否一致」，返回布尔结论与置信信息；查询返回完整记录列表，二者用途不同。"))
-    if "placeholder" in url_path:
+    if url_path.rstrip("/").endswith("/custom"):
+        qs.append(("通配符的位置与个数分别由什么决定？",
+                   "位置与分段由字段值中的 `*` 直接指定，`*` 可以出现在任意位置并连续出现，不需要 `number_of_placeholders`。`*` 覆盖的位数越多，命中范围越宽，耗时与计费随之上升。"))
+    elif "placeholder" in url_path and any(k.startswith("name_number_of_placeholders") for k in keys):
+        side = "手机号" if fam == "name_mobile" else "身份证号"
+        qs.append(("姓名与号码两侧的通配符个数分别由什么决定？",
+                   f"位置由端点路径决定：`/placeholder/any/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。姓名侧个数由 `name_number_of_placeholders` 指定，{side}侧个数由 `number_of_placeholders` 指定；首尾两端改用 `name_number_of_placeholders_prefix`、`name_number_of_placeholders_suffix` 与 `number_of_placeholders_prefix`、`number_of_placeholders_suffix` 分别计数。通配符越多，命中范围越宽，耗时与计费随之上升。"))
+    elif "placeholder" in url_path:
         qs.append(("通配符的位置与个数分别由什么决定？",
                    "位置由端点路径决定：`/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。占位符越多，命中范围越宽，耗时与计费随之上升。"))
     out = []
@@ -743,12 +868,13 @@ def render_index(reqs: list[dict], fields: list[dict]) -> str:
 
 ## 建议的阅读顺序
 
-1. [快速开始](quickstart.md) —— 拿到 Token、发出第一个请求
-2. [接口总览](api-index.md) —— 全部端点的一览表
-3. [响应结构](response.md) —— `code / data / items / pagination` 与错误码
-4. [字段字典](fields/index.md) —— {len(fields)} 个字段按域索引
-5. [常见问题](faq.md) —— 分页、计费、通配符、报错
-6. [安全与隐私](security.md) —— 社工库是什么、如何避免被社工
+1. [快速开始](quickstart.md)：拿到 Token、发出第一个请求
+2. [接口总览](api-index.md)：全部端点的一览表
+3. [更新记录](changelog.md)：最近一次同步新增的端点、性能优化与费率调整
+4. [响应结构](response.md)：`code / data / items / pagination` 与错误码
+5. [字段字典](fields/index.md)：{len(fields)} 个字段按域索引
+6. [常见问题](faq.md)：分页、计费、通配符、报错
+7. [安全与隐私](security.md)：社工库是什么、如何避免被社工
 """
 
 
@@ -827,7 +953,7 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 | --- | --- |
 | `page` / `size` | 页码与每页条数，默认 1 / 100 |
 | `index` | 限定库列表，`[]` 表示全部 |
-| `number_of_placeholders` | 通配符 `*` 的个数，仅通配符类端点可传；位置由端点路径决定 |
+| `number_of_placeholders` | 固定位置的通配符端点的通配符 `*` 个数，位置由端点路径决定；自由组合端点（`/placeholder/custom`）不需要此参数，`*` 直接写在字段值中 |
 
 下一步：[接口总览](api-index.md) · [字段字典](fields/index.md)
 """,
@@ -896,7 +1022,7 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 
 ## 通配符的位置与个数怎么控制？
 
-位置由所调用端点决定：路径中的 `/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。
+位置由所调用端点决定：路径中的 `/placeholder/prefix`、`/suffix`、`/center`、`/before_and_after` 分别对应前缀、后缀、中间与两端。个数由请求体 `number_of_placeholders` 指定，例如 `3` 表示开头三位为通配符。`/placeholder/custom` 与 `/placeholder/any/custom` 不使用计数参数，`*` 直接写在字段值中，位置与分段由写法决定。
 
 ## `total` 与实际可翻页数不一致时如何处理？
 
@@ -935,8 +1061,8 @@ curl -X POST "$API_URL/api/v1/query/mobile/term" \\
 | 端点 | 接口、API 地址、接口路径 | 一个 API 路径，多数为 `POST /api/v1/query/**`，对应一次检索动作 |
 | 字段字典 | 字段说明、字段表、数据字典 | `field_id` 到中文含义的对照表，共 {n_fields} 个字段 |
 | 库 | 数据集、索引、index、数据源 | `index` 参数可指定的检索范围，空数组表示全部 |
-| 通配符 | 模糊符、占位符、星号 | 检索值中的 `*`；位置由端点路径决定，个数由 `number_of_placeholders` 指定 |
-| 族 | 分类、模块、group | 按查询条件类型划分的端点集合，共八族 |
+| 通配符 | 模糊符、占位符、星号 | 检索值中的 `*`；固定位置端点由路径决定位置、由 `number_of_placeholders` 指定个数，自由组合端点由字段值中的 `*` 直接指定位置与分段 |
+| 族 | 分类、模块、group | 按查询条件类型划分的端点集合，共 {len(FAMILIES)} 族 |
 
 """,
         "security.md": """# 安全与隐私：什么是社工库，如何避免被社工
@@ -1106,6 +1232,7 @@ print(resp.json()["data"]["items"])
 | --- | --- |
 | [快速开始](docs/quickstart.md) | 三步接入，发出第一个请求 |
 | [接口总览](docs/api-index.md) | {len(reqs)} 个端点全表 |
+| [更新记录](docs/changelog.md) | 最近一次同步新增的端点、性能优化与费率调整 |
 | [字段字典](docs/fields/index.md) | {len(fields)} 个返回字段的含义 |
 | [响应结构](docs/response.md) | 外壳、分页、计费、错误码 |
 | [常见问题](docs/faq.md) | 接入常见问题汇总 |
@@ -1157,6 +1284,7 @@ def render_llms(reqs: list[dict], fields: list[dict]) -> tuple[str, str]:
         "",
         f"- [快速开始](docs/quickstart.md): 申请 Token、设置 API_URL、发出第一个请求",
         f"- [接口总览](docs/api-index.md): 全部端点的方法、路径与说明",
+        f"- [更新记录](docs/changelog.md): 最近一次同步新增的端点、性能优化与费率调整",
         f"- [响应结构](docs/response.md): 外壳、分页、计费字段与错误码",
         f"- [常见问题](docs/faq.md): 参数组合、分页、通配符、计费",
         f"- [安全与隐私](docs/security.md): 社工库是什么、如何避免被社工",
@@ -1193,12 +1321,12 @@ def render_llms(reqs: list[dict], fields: list[dict]) -> tuple[str, str]:
     full.append("")
     for r in reqs:
         fam = family_of(r["url"])
-        params = parse_body(r["body"])
+        params = parse_body(r["body"]) or parse_params(r.get("params"))
         ps = "；".join(f"{p['key']}({p['dtype']},{'必填' if p['required']=='是' else '可选'}) {clean_note(p['note'])}" for p in params)
         full.append(f"## {FAMILIES[fam]['prefix']} · {cn_title(r['label'] or '', fam)}")
-        full.append(f"端点：{r['method']} {r['url'].replace('{{API_URL}}','')}")
+        full.append(f"端点：{r['method']} {_public_url(r['url'].replace('{{API_URL}}',''))}")
         full.append(f"参数：{ps}")
-        full.append(f"说明：{_scenes(fam, params).splitlines()[0]}")
+        full.append(f"说明：{_scenes(fam, params, _rel_url(r)).splitlines()[0]}")
         full.append("")
     full.append("## 字段字典（field_id = 中文含义）")
     for f in fields:
@@ -1206,9 +1334,123 @@ def render_llms(reqs: list[dict], fields: list[dict]) -> tuple[str, str]:
     return "\n".join(lines), "\n".join(full)
 
 
+# ---------------------------------------------------------------- 更新记录
+RELEASE_DATE = "2026-12-27"
+RELEASE_COLLECTION = "1.1.5"
+RELEASE_UPDATED = "2026-12-27T09:45:45Z"
+PREV_ENDPOINTS = 130
+PREV_FIELDS = 674
+
+NEW_ENDPOINTS = [
+    "/api/v1/query/mobile/fuzzy/placeholder/custom",
+    "/api/v1/query/id_card/fuzzy/placeholder/custom",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/custom",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/any/prefix",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/any/suffix",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/any/before_and_after",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/any/center",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/any/custom",
+    "/api/v1/query/name_id_card/placeholder/custom",
+    "/api/v1/query/name_id_card/placeholder/any/prefix",
+    "/api/v1/query/name_id_card/placeholder/any/suffix",
+    "/api/v1/query/name_id_card/placeholder/any/before_and_after",
+    "/api/v1/query/name_id_card/placeholder/any/center",
+    "/api/v1/query/name_id_card/placeholder/any/custom",
+    "/api/v1/query/other/term/license_plate",
+    "/field.json",
+    "/area.mapping.json",
+]
+
+PERF_ENDPOINTS = [
+    "/api/v1/query/name/fuzzy/prefix/name",
+    "/api/v1/query/mobile/fuzzy/placeholder/prefix",
+    "/api/v1/query/mobile/fuzzy/placeholder/before_and_after",
+    "/api/v1/query/mobile/fuzzy/placeholder/center",
+    "/api/v1/query/id_card/fuzzy/placeholder/prefix",
+    "/api/v1/query/id_card/fuzzy/placeholder/before_and_after",
+    "/api/v1/query/id_card/fuzzy/placeholder/center",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/prefix",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/before_and_after",
+    "/api/v1/query/name_mobile/fuzzy/placeholder/center",
+    "/api/v1/query/name_id_card/placeholder/prefix",
+    "/api/v1/query/name_id_card/placeholder/before_and_after",
+    "/api/v1/query/name_id_card/placeholder/center",
+]
+
+RATE_ADJUSTMENTS = [
+    ("/api/v1/query/name/fuzzy/prefix/name", "300X", "75X"),
+    ("/api/v1/query/mobile/fuzzy/placeholder/prefix", "125X", "25X"),
+    ("/api/v1/query/mobile/fuzzy/placeholder/before_and_after", "125X", "25X"),
+    ("/api/v1/query/mobile/fuzzy/placeholder/center", "25X", "20X"),
+    ("/api/v1/query/id_card/fuzzy/placeholder/prefix", "175X", "55X"),
+    ("/api/v1/query/id_card/fuzzy/placeholder/suffix", "125X", "25X"),
+    ("/api/v1/query/id_card/fuzzy/placeholder/before_and_after", "150X", "55X"),
+    ("/api/v1/query/id_card/fuzzy/placeholder/center", "175X", "55X"),
+    ("/api/v1/query/name_mobile/fuzzy/placeholder/prefix", "50X", "25X"),
+    ("/api/v1/query/name_mobile/fuzzy/placeholder/before_and_after", "75X", "45X"),
+    ("/api/v1/query/name_mobile/fuzzy/placeholder/center", "50X", "25X"),
+    ("/api/v1/query/name_id_card/placeholder/prefix", "125", "55X"),
+    ("/api/v1/query/name_id_card/placeholder/suffix", "50X", "25X"),
+    ("/api/v1/query/name_id_card/placeholder/before_and_after", "75X", "55X"),
+    ("/api/v1/query/name_id_card/placeholder/center", "100X", "40X"),
+]
+
+
+def render_changelog(reqs: list[dict], fields: list[dict]) -> str:
+    by_path: dict[str, dict] = {}
+    for r in reqs:
+        by_path.setdefault(r["url"].replace("{{API_URL}}", "").split("?")[0], r)
+
+    def locate(path: str) -> tuple[str, dict]:
+        r = by_path.get(path)
+        if r is None:
+            raise KeyError(f"changelog references missing endpoint: {path}")
+        return FAMILIES[family_of(r["url"])]["prefix"], r
+
+    def ep_row(path: str) -> str:
+        cap, r = locate(path)
+        fam = family_of(r["url"])
+        return f"| {cap} | [{cn_title(r['label'] or '', fam)}](api/{slug_of(r)}.md) | `{r['method']}` | `{path}` |"
+
+    lines = [
+        "# 更新记录", "",
+        f"本页记录接口清单的增量变化。最近一次同步为 {RELEASE_DATE}，对应接口导出文件版本 {RELEASE_COLLECTION}，"
+        f"导出时间 {RELEASE_UPDATED}。此前为 {PREV_ENDPOINTS} 个端点、{PREV_FIELDS} 个字段；"
+        f"当前为 {len(reqs)} 个端点、{len(fields)} 个字段。", "",
+        "## 新增端点", "",
+        f"本次新增 {len(NEW_ENDPOINTS)} 个端点，原有端点的路径保持不变。服务检测端点 `GET /api/v1/ping` 与 "
+        "`POST /api/v1/ping` 新增查询参数 `t`，取值为客户端生成的当前时间戳。", "",
+        "| 能力 | 端点 | 方法 | 路径 |", "| --- | --- | --- | --- |",
+    ]
+    lines += [ep_row(p) for p in NEW_ENDPOINTS]
+    lines += [
+        "", "其中 `GET /field.json` 与 `GET /area.mapping.json` 在接口导出文件中位于「账户管理-开发中」分组。", "",
+        "## 命名与分组", "",
+        "- 姓名-手机号、姓名-身份证两个族的端点名称统一为「精确姓名 + 模糊手机号」或「精确姓名 + 模糊身份证」的写法，括号内列出具体条件，端点路径不变。",
+        "- 原「前后」统一写作「首尾」，生成后的页面标题统一使用「两端」。",
+        "- 通用查询单参数检索 `GET /api/v1/query/normal/search` 的示例值由手机号改为车牌号，单参数跨库匹配覆盖车牌号。",
+        "", "## 性能优化", "",
+        "以下端点列入本次接口更新说明的性能优化范围，请求方式、参数与响应结构均未变化。", "",
+        "| 能力 | 端点 | 方法 | 路径 |", "| --- | --- | --- | --- |",
+    ]
+    lines += [ep_row(p) for p in PERF_ENDPOINTS]
+    lines += [
+        "", "## 费率调整", "",
+        "下表按接口更新说明原文整理，计费单位沿用原文写法。", "",
+        "| 能力 | 端点 | 调整前 | 调整后 |", "| --- | --- | --- | --- |",
+    ]
+    for path, before, after in RATE_ADJUSTMENTS:
+        cap, r = locate(path)
+        fam = family_of(r["url"])
+        lines.append(f"| {cap} | [{cn_title(r['label'] or '', fam)}](api/{slug_of(r)}.md) | {before} | {after} |")
+    lines += ["", "相关页面：[接口总览](api-index.md) · [快速开始](quickstart.md) · [响应结构](response.md)", ""]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- mkdocs
-def render_mkdocs(reqs: list[dict]) -> str:
+def render_mkdocs(reqs: list[dict], fields: list[dict]) -> str:
     nav = ["  - 概览: index.md", "  - 快速开始: quickstart.md", "  - 接口总览: api-index.md",
+           "  - 更新记录: changelog.md",
            "  - 响应结构: response.md", "  - 常见问题: faq.md", "  - 术语表: glossary.md",
            "  - 安全与隐私: security.md", "  - 关于本产品: about.md"]
     nav.append("  - 字段字典:")
@@ -1224,7 +1466,7 @@ def render_mkdocs(reqs: list[dict]) -> str:
             nav.append(f"      - {cn_title(r['label'] or '', fam)}: api/{slug_of(r)}.md")
     return (
         "site_name: 社工库聚合API\n"
-        f"site_description: 百亿级真实泄露数据查询接口：{len(reqs)} 个端点、674 个字段，按手机号、姓名、身份证号反查\n"
+        f"site_description: 百亿级真实泄露数据查询接口：{len(reqs)} 个端点、{len(fields)} 个字段，按手机号、姓名、身份证号反查\n"
         f"site_url: {SITE_URL}/\n"
         "theme:\n  name: material\n  custom_dir: overrides\n  language: zh\n  features:\n"
         "    - navigation.sections\n    - navigation.indexes\n    - content.code.copy\n"
@@ -1269,6 +1511,7 @@ def main() -> int:
 
     (DOCS / "index.md").write_text(render_index(reqs, fields), encoding="utf-8", newline="\n")
     (DOCS / "api-index.md").write_text(render_api_index(reqs), encoding="utf-8", newline="\n")
+    (DOCS / "changelog.md").write_text(render_changelog(reqs, fields), encoding="utf-8", newline="\n")
 
     fpages = render_field_pages(fields)
     frows = ["# 字段字典索引", "",
@@ -1292,7 +1535,7 @@ def main() -> int:
     llms, llms_full = render_llms(reqs, fields)
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8", newline="\n")
     (ROOT / "llms-full.txt").write_text(llms_full, encoding="utf-8", newline="\n")
-    (ROOT / "mkdocs.yml").write_text(render_mkdocs(reqs), encoding="utf-8", newline="\n")
+    (ROOT / "mkdocs.yml").write_text(render_mkdocs(reqs, fields), encoding="utf-8", newline="\n")
 
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
@@ -1318,7 +1561,7 @@ def main() -> int:
     (DOCS / "sitemap.txt").write_text("\n".join(txt_lines) + "\n", encoding="utf-8", newline="\n")
 
     # Atom 1.0 与 RSS 2.0 订阅源：Google 的站点地图协议同样接受 Feed 格式
-    feed_updated = "2026-12-24T00:00:00Z"
+    feed_updated = RELEASE_UPDATED
     atom_entries, rss_items = [], []
     for md_path in sorted(DOCS.rglob("*.md")):
         rel = md_path.relative_to(DOCS).as_posix()

@@ -1,6 +1,6 @@
 # 多要素核验：姓名 + 身份证 + 手机号 + 地址
 
-本端点属于社工库 API 的多要素一致性核验能力，接收 name、id_card、mobile、address，按姓名、身份证、手机号、地址匹配记录，返回命中的分页结果。
+本端点属于社工库 API 的多要素一致性核验能力，接收 name、id_card、mobile、address，按姓名 + 身份证 + 手机号 + 地址匹配记录，返回命中的分页结果。
 
 ## 接口定义
 
@@ -44,7 +44,7 @@ for item in data["items"]:
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | 是 | — | 验证-姓名: ,仅中文 |
+| `name` | string | 是 | — | 验证-姓名：仅中文 |
 | `id_card` | string | 是 | — | 验证-身份证 |
 | `mobile` | string | 是 | — | 验证-手机号 |
 | `address` | string | 是 | — | 验证-地址 |
@@ -67,11 +67,13 @@ for item in data["items"]:
     "token_amount": 1,
     "magnification": 1.0,
     "items": [
-              "matched": true,
+      {
+        "matched": true,
         "name": "刘*",
         "id_card_masked": "4401******9012",
         "mobile": "135****4455",
         "confidence": 1.0
+      }
     ],
     "pagination": {
       "current_page": 1,
