@@ -119,3 +119,5 @@ for item in data["items"]:
 - [其他标识 · 微信ID（精确）](other-term-wxid.md)
 - [其他标识 · 微博ID（精确）](other-term-weibo.md)
 - [其他标识 · 邮箱（精确）](other-term-mail.md)
+
+<!-- keepalive: 2026-12-31T06:21:43Z -->
